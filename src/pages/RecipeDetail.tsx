@@ -43,7 +43,9 @@ function RecipeDetail() {
       </p>
       <div className="row g-4 mb-4">
         <div className="col-md-5">
-          <CategoryImage category={recipe.category} className="img-fluid rounded" />
+          <div className="index-card">
+            <CategoryImage category={recipe.category} />
+          </div>
         </div>
         <div className="col-md-7">
           <PageHeader title={recipe.title} description={recipe.description} />
@@ -52,15 +54,15 @@ function RecipeDetail() {
       </div>
       <div className="row g-4">
         <section className="col-md-5" aria-labelledby="ingredients-heading">
-          <h2 id="ingredients-heading">Ingredients</h2>
-          <ul>
+          <h2 id="ingredients-heading" className="card-heading">Ingredients</h2>
+          <ul className="ingredient-list">
             {recipe.ingredients.map((ingredient, index) => (
               <li key={index}>{ingredient}</li>
             ))}
           </ul>
         </section>
         <section className="col-md-7" aria-labelledby="steps-heading">
-          <h2 id="steps-heading">Method</h2>
+          <h2 id="steps-heading" className="card-heading mb-3">Method</h2>
           <ol className="recipe-steps">
             {recipe.steps.map((step, index) => (
               <li key={index}>{step}</li>

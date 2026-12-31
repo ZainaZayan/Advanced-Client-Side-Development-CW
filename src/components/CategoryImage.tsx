@@ -15,13 +15,12 @@ const IMAGES: Record<Category, { src: string; alt: string }> = {
 
 interface CategoryImageProps {
   category: Category
-  className?: string
 }
 
-function CategoryImage({ category, className }: CategoryImageProps) {
+function CategoryImage({ category }: CategoryImageProps) {
   const { src, alt } = IMAGES[category]
 
-  return <img src={src} alt={alt} width={400} height={225} className={className} />
+  return <img src={src} alt={alt} width={400} height={225} className="category-image" />
 }
 
 export default CategoryImage

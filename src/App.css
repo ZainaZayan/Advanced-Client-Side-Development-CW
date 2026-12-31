@@ -1,46 +1,48 @@
 :root {
-  --app-brand: #9a3412;
-  --app-brand-dark: #7c2d12;
-  --app-tint: #fff4ec;
-  --bs-link-color-rgb: 154, 52, 18;
-  --bs-link-hover-color-rgb: 124, 45, 18;
+  --ink: #1f2a44;
+  --tomato: #c81e3a;
+  --butter: #ffd84d;
+  --rule: #c9d6ea;
+
+  --bs-body-color: var(--ink);
+  --bs-link-color-rgb: 31, 42, 68;
+  --bs-link-hover-color-rgb: 200, 30, 58;
 }
 
-.btn-primary {
-  --bs-btn-bg: var(--app-brand);
-  --bs-btn-border-color: var(--app-brand);
-  --bs-btn-hover-bg: var(--app-brand-dark);
-  --bs-btn-hover-border-color: var(--app-brand-dark);
-  --bs-btn-active-bg: var(--app-brand-dark);
-  --bs-btn-active-border-color: var(--app-brand-dark);
-  --bs-btn-disabled-bg: var(--app-brand);
-  --bs-btn-disabled-border-color: var(--app-brand);
+h1,
+h2,
+h3,
+.navbar-brand {
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-weight: 700;
 }
 
-.app-navbar {
-  --bs-navbar-color: #fff;
-  --bs-navbar-hover-color: #fff;
-  --bs-navbar-active-color: #fff;
-  --bs-navbar-brand-color: #fff;
-  --bs-navbar-brand-hover-color: #fff;
-  --bs-navbar-toggler-border-color: #fff;
-  background-color: var(--app-brand);
-}
-
-.app-navbar .nav-link:hover,
-.app-navbar .nav-link.active {
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
-}
-
-.app-navbar .nav-link.active {
-  font-weight: 600;
-}
-
-.app-navbar :focus-visible {
-  outline: 3px solid #fff;
+:focus-visible {
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
-  box-shadow: none;
+}
+
+/* Focus is moved here by code after navigation, so it needs no outline. */
+main:focus {
+  outline: none;
+}
+
+/* Buttons */
+.btn-primary {
+  --bs-btn-bg: var(--butter);
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-bg: var(--ink);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-border-color: var(--ink);
+  --bs-btn-active-bg: var(--ink);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-border-color: var(--ink);
+  --bs-btn-disabled-bg: var(--butter);
+  --bs-btn-disabled-color: var(--ink);
+  --bs-btn-disabled-border-color: var(--ink);
+  --bs-btn-border-width: 2px;
+  --bs-btn-font-weight: 700;
 }
 
 .skip-button:focus {
@@ -50,26 +52,126 @@
   left: 0.5rem;
 }
 
-.data-notice {
-  background-color: var(--app-tint);
-  border-bottom: 1px solid #f3d5c3;
+/* Tablecloth check along the top and bottom of every page */
+.app-navbar::before,
+.app-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 24px;
+  background:
+    linear-gradient(90deg, rgb(200 30 58 / 55%) 50%, transparent 50%) 0 0 / 16px 16px,
+    linear-gradient(rgb(200 30 58 / 55%) 50%, transparent 50%) 0 0 / 16px 16px;
 }
 
-/* Focus is moved here by code after navigation, so it needs no outline. */
-main:focus {
-  outline: none;
+/* Menu */
+.app-navbar {
+  --bs-navbar-color: var(--ink);
+  --bs-navbar-hover-color: var(--ink);
+  --bs-navbar-active-color: var(--ink);
+  --bs-navbar-brand-color: var(--ink);
+  --bs-navbar-brand-hover-color: var(--ink);
+  --bs-navbar-toggler-border-color: var(--ink);
+  padding-top: calc(24px + 0.75rem);
+  padding-bottom: 0.75rem;
+}
+
+.app-navbar .navbar-brand {
+  font-size: 1.5rem;
+}
+
+.app-navbar .nav-link {
+  width: fit-content;
+}
+
+.app-navbar .nav-link:hover {
+  text-decoration: underline;
+}
+
+/* The current page looks like it was marked with a highlighter pen */
+.app-navbar .nav-link.active {
+  font-weight: 700;
+  background: linear-gradient(transparent 45%, var(--butter) 45% 85%, transparent 85%);
+}
+
+.data-notice {
+  border-block: 1px solid var(--rule);
+  font-size: 0.9375rem;
 }
 
 .app-footer {
-  background-color: var(--app-tint);
+  position: relative;
+  padding-top: calc(24px + 1rem);
+  padding-bottom: 1rem;
 }
 
-.recipe-card:hover {
-  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 15%);
+/* Recipe cards, made to look like cards from a recipe box */
+.recipe-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
-.recipe-card img {
+.card-tab {
+  align-self: flex-start;
+  margin: 0 0 -2px 1rem;
+  padding: 0.25rem 1rem;
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  font-weight: 700;
+}
+
+.tab-breakfast {
+  background-color: #fde7c2;
+}
+
+.tab-lunch {
+  background-color: #dcecd3;
+}
+
+.tab-dinner {
+  background-color: #d6e2ee;
+}
+
+.tab-dessert {
+  background-color: #f8dbe3;
+}
+
+.tab-snack {
+  background-color: #efe0f3;
+}
+
+.index-card {
+  flex: 1;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.recipe-card:hover .index-card {
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.category-image {
+  width: 100%;
   height: auto;
+}
+
+.recipe-card a {
+  text-decoration: none;
+}
+
+.recipe-card:hover a {
+  text-decoration: underline;
+}
+
+/* The red line under the title, like a real index card */
+.card-heading {
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--tomato);
 }
 
 .recipe-facts {
@@ -80,16 +182,46 @@ main:focus {
 }
 
 .recipe-facts dt {
-  color: var(--bs-secondary-color);
   font-size: 0.875rem;
   font-weight: 400;
 }
 
 .recipe-facts dd {
   margin: 0;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+/* Recipe page */
+.ingredient-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ingredient-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.recipe-steps {
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
 }
 
 .recipe-steps li {
-  margin-bottom: 0.75rem;
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  counter-increment: step;
+}
+
+.recipe-steps li::before {
+  content: counter(step);
+  flex: 0 0 1.5rem;
+  color: var(--tomato);
+  font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
 }

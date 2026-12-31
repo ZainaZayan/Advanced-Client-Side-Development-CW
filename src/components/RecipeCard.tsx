@@ -5,22 +5,21 @@ import RecipeFacts from './RecipeFacts'
 
 interface RecipeCardProps {
   recipe: Recipe
-  /** The level that follows the heading above the card, so headings stay in order. */
-  headingLevel: 'h2' | 'h3'
 }
 
-function RecipeCard({ recipe, headingLevel: Heading }: RecipeCardProps) {
+function RecipeCard({ recipe }: RecipeCardProps) {
   return (
-    <article className="card recipe-card h-100">
-      <CategoryImage category={recipe.category} className="card-img-top" />
-      <div className="card-body d-flex flex-column">
-        <Heading className="card-title h5">
-          <Link className="stretched-link" to={`/recipes/${recipe.id}`}>
-            {recipe.title}
-          </Link>
-        </Heading>
-        <p className="card-text">{recipe.description}</p>
-        <div className="mt-auto">
+    <article className="recipe-card">
+      <span className={`card-tab tab-${recipe.category.toLowerCase()}`}>{recipe.category}</span>
+      <div className="index-card">
+        <CategoryImage category={recipe.category} />
+        <div className="p-3">
+          <h3 className="card-heading h5">
+            <Link className="stretched-link" to={`/recipes/${recipe.id}`}>
+              {recipe.title}
+            </Link>
+          </h3>
+          <p>{recipe.description}</p>
           <RecipeFacts recipe={recipe} />
         </div>
       </div>

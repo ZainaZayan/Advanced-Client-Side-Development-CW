@@ -16,24 +16,18 @@ function Home() {
     <>
       <PageHeader
         title="Recipe Collection"
-        description="Find something to cook, from quick snacks to weekend projects."
+        description="What are we cooking today? Pick a card from the recipe box."
       >
         <Link className="btn btn-primary" to="/recipes">
-          Browse all recipes
+          See all the recipes
         </Link>
       </PageHeader>
 
       <section aria-labelledby="quick-heading">
         <h2 id="quick-heading" className="mb-3">
-          Quickest to make
+          Short on time?
         </h2>
-        <RecipeResults
-          recipes={quickRecipes}
-          loading={loading}
-          error={error}
-          onRetry={retry}
-          headingLevel="h3"
-        />
+        <RecipeResults recipes={quickRecipes} loading={loading} error={error} onRetry={retry} />
       </section>
     </>
   )
