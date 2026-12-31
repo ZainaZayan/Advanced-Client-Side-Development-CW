@@ -180,9 +180,12 @@ main:focus {
   box-shadow: 5px 5px 0 var(--ink);
 }
 
+/* Crops photos of any shape to the same size */
 .recipe-image {
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 .recipe-card a {

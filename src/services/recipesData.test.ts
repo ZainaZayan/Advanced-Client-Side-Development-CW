@@ -15,7 +15,7 @@ const FIELDS = [
   'image',
 ].sort()
 
-const imageFiles = Object.keys(import.meta.glob('../../public/images/*.svg'))
+const imageFiles = Object.keys(import.meta.glob('../../public/images/*'))
 
 function isWholeNumberBetween(value: number, min: number, max: number) {
   return Number.isInteger(value) && value >= min && value <= max

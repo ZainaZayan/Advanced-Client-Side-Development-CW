@@ -6,7 +6,7 @@ describe('RecipeImage', () => {
   it("shows the recipe's own picture", () => {
     render(<RecipeImage recipe={{ ...testRecipes[0], image: 'images/test-soup.svg' }} />)
 
-    const image = screen.getByRole('img', { name: 'Drawing of Test Soup' })
+    const image = screen.getByRole('img', { name: 'Picture of Test Soup' })
     expect(image.getAttribute('src')).toMatch(/\/images\/test-soup\.svg$/)
   })
 

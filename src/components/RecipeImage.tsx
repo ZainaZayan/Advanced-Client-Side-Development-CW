@@ -22,7 +22,7 @@ function RecipeImage({ recipe }: RecipeImageProps) {
 
   if (recipe.image) {
     src = `${import.meta.env.BASE_URL}${recipe.image}`
-    alt = `Drawing of ${recipe.title}`
+    alt = `Picture of ${recipe.title}`
   }
 
   return (
