@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225"><rect width="400" height="225" fill="#fde7c2"/>
+<g stroke="#1f2a44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <ellipse cx="200" cy="178" rx="120" ry="16" fill="#fff"/>
 <rect x="125" y="150" width="150" height="20" rx="10" fill="#c9803a"/>
 <rect x="130" y="128" width="140" height="20" rx="10" fill="#dd9a4e"/>
 <rect x="125" y="106" width="150" height="20" rx="10" fill="#c9803a"/>
 <path d="M140 106q60-24 120 0v10q-8 14-16 0-10-6-16 8-8 14-16 0-26-8-40 0-10 8-16-2-8-6-16-2z" fill="#8a4513"/>
 <rect x="185" y="84" width="30" height="16" rx="4" fill="#fff3b0"/>
+</g>
 </svg>
