@@ -13,23 +13,24 @@ Read this file first, whichever account or computer you are working from. It say
 ## Where we are
 
 - **Stage:** 0, study. No application code exists yet.
-- **Waiting on:** approval of the data model (decision D2), and Section 14 of the original brief from Blackboard, which is missing from our copy.
+- **Waiting on:** approval of the tools (D3, D5 to D10); the Week 08 files for D4; and Section 14 of the original brief from Blackboard, which is missing from our copy.
 - **Requirements and marking checklist:** docs/02-brief-in-full.md. Check work against Part D before calling any stage finished.
-- **Next step:** once D2 is approved, study the package versions and test runner (D8, D9).
+- **Next step:** once the tools are approved and Section 14 has been checked, set up the project (stage 1).
 
 ## Decisions
 
 | No. | Decision | Status | Study |
 |---|---|---|---|
 | D1 | Application domain | **Decided: Recipe Collection** (student, 2026-12-31) | docs/01-brief-study.md |
-| D2 | Data model and JSON file | Studied, waiting for the student | docs/03-data-model-study.md |
-| D3 | Styling: Bootstrap or custom CSS | Not started | |
-| D4 | Server state: service layer with hooks, TanStack Query or Zustand | Not started | |
-| D5 | Forms: useState or React Hook Form with Zod | Not started | |
-| D6 | Token storage | Not started | |
-| D7 | Routing strategy on GitHub Pages | Not started | |
-| D8 | Test runner: Vitest or Jest | Not started | |
-| D9 | Package versions | Not started | |
+| D2 | Data model and JSON file | **Decided: recommended model** (student, 2026-12-31) | docs/03-data-model-study.md |
+| D3 | Styling: Bootstrap or custom CSS | Studied, waiting for the student | docs/04-tools-study.md |
+| D4 | Server state: service layer with hooks, TanStack Query or Zustand | Waiting for the Week 08 material | |
+| D5 | Forms: useState or React Hook Form with Zod | Studied, waiting for the student | docs/04-tools-study.md |
+| D6 | Token storage | Studied, waiting for the student | docs/04-tools-study.md |
+| D7 | Routing strategy on GitHub Pages | Studied, waiting for the student | docs/04-tools-study.md |
+| D8 | Test runner: Vitest or Jest | Studied, waiting for the student | docs/04-tools-study.md |
+| D9 | Package versions | Studied, waiting for the student | docs/04-tools-study.md |
+| D10 | Deployment method: gh-pages package or GitHub Actions | Studied, waiting for the student | docs/04-tools-study.md |
 
 ## Plan
 
@@ -67,4 +68,11 @@ Read this file first, whichever account or computer you are working from. It say
 
 - The student chose Recipe Collection (D1).
 - Wrote docs/03-data-model-study.md, with a proposed recipe model for approval (D2).
+- No application code written.
+
+### 2026-12-31, session 1, fourth part
+
+- The student approved the recommended data model (D2).
+- Tested the current package versions together in a throwaway project: tests, build, base path, routes and console were all clean.
+- Wrote docs/04-tools-study.md, with recommendations for D3 and D5 to D10.
 - No application code written.
