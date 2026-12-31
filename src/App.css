@@ -111,6 +111,12 @@ main:focus {
   padding-bottom: 1rem;
 }
 
+.recipe-box {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
 /* Recipe cards, made to look like cards from a recipe box */
 .recipe-card {
   position: relative;

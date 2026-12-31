@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import recipeBox from '../assets/recipe-box.svg'
 import PageHeader from '../components/PageHeader'
 import RecipeResults from '../components/RecipeResults'
 import { useRecipes } from '../hooks/useRecipes'
@@ -14,14 +15,27 @@ function Home() {
 
   return (
     <>
-      <PageHeader
-        title="Recipe Collection"
-        description="What are we cooking today? Pick a card from the recipe box."
-      >
-        <Link className="btn btn-primary" to="/recipes">
-          See all the recipes
-        </Link>
-      </PageHeader>
+      <div className="row align-items-center mb-4">
+        <div className="col-md-7">
+          <PageHeader
+            title="Recipe Collection"
+            description="What are we cooking today? Pick a card from the recipe box."
+          >
+            <Link className="btn btn-primary" to="/recipes">
+              See all the recipes
+            </Link>
+          </PageHeader>
+        </div>
+        <div className="col-md-5 text-center">
+          <img
+            src={recipeBox}
+            alt="Drawing of a yellow recipe box full of cards"
+            width={360}
+            height={260}
+            className="recipe-box"
+          />
+        </div>
+      </div>
 
       <section aria-labelledby="quick-heading">
         <h2 id="quick-heading" className="mb-3">
