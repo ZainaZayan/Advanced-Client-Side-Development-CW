@@ -11,7 +11,7 @@ function DataNotice() {
     <aside className="data-notice" aria-label="About your changes">
       <div className="container d-flex align-items-center justify-content-between gap-3 py-2">
         <p className="mb-0">
-          This is a demonstration. Recipes you add, edit or delete are lost when you refresh the page.
+          Heads up: anything you add, edit or delete is lost when you refresh the page.
         </p>
         <button
           type="button"
