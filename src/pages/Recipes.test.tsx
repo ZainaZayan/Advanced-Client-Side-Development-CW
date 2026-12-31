@@ -42,5 +42,6 @@ describe('Recipes page', () => {
 
     expect(await screen.findAllByRole('article')).toHaveLength(2)
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getByRole('main')).toHaveFocus()
   })
 })
