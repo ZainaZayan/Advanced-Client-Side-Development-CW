@@ -1,0 +1,65 @@
+:root {
+  --app-brand: #9a3412;
+  --app-brand-dark: #7c2d12;
+  --app-tint: #fff4ec;
+  --bs-link-color-rgb: 154, 52, 18;
+  --bs-link-hover-color-rgb: 124, 45, 18;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--app-brand);
+  --bs-btn-border-color: var(--app-brand);
+  --bs-btn-hover-bg: var(--app-brand-dark);
+  --bs-btn-hover-border-color: var(--app-brand-dark);
+  --bs-btn-active-bg: var(--app-brand-dark);
+  --bs-btn-active-border-color: var(--app-brand-dark);
+  --bs-btn-disabled-bg: var(--app-brand);
+  --bs-btn-disabled-border-color: var(--app-brand);
+}
+
+.app-navbar {
+  --bs-navbar-color: #fff;
+  --bs-navbar-hover-color: #fff;
+  --bs-navbar-active-color: #fff;
+  --bs-navbar-brand-color: #fff;
+  --bs-navbar-brand-hover-color: #fff;
+  --bs-navbar-toggler-border-color: #fff;
+  background-color: var(--app-brand);
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link.active {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.app-navbar .nav-link.active {
+  font-weight: 600;
+}
+
+.app-navbar :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.skip-button:focus {
+  position: absolute;
+  z-index: 10;
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.data-notice {
+  background-color: var(--app-tint);
+  border-bottom: 1px solid #f3d5c3;
+}
+
+/* Focus is moved here by code after navigation, so it needs no outline. */
+main:focus {
+  outline: none;
+}
+
+.app-footer {
+  background-color: var(--app-tint);
+}
