@@ -74,4 +74,11 @@ describe('App routes', () => {
       'Recipe 40',
     ])
   })
+
+  it('says on the home page when there are no recipes', async () => {
+    vi.spyOn(recipeService, 'list').mockResolvedValue([])
+    renderApp('/')
+
+    expect(await screen.findByText('There are no recipes yet.')).toBeInTheDocument()
+  })
 })

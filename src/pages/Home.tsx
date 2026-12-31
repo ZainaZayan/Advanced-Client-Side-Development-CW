@@ -1,8 +1,6 @@
 import { Link } from 'react-router-dom'
-import ErrorMessage from '../components/ErrorMessage'
-import LoadingMessage from '../components/LoadingMessage'
 import PageHeader from '../components/PageHeader'
-import RecipeGrid from '../components/RecipeGrid'
+import RecipeResults from '../components/RecipeResults'
 import { useRecipes } from '../hooks/useRecipes'
 import { totalMinutes } from '../utils/totalMinutes'
 
@@ -25,16 +23,18 @@ function Home() {
         </Link>
       </PageHeader>
 
-      {loading && <LoadingMessage text="Loading recipes…" />}
-      {!loading && error && <ErrorMessage message={error} onRetry={retry} />}
-      {quickRecipes.length > 0 && (
-        <section aria-labelledby="quick-heading">
-          <h2 id="quick-heading" className="mb-3">
-            Quickest to make
-          </h2>
-          <RecipeGrid recipes={quickRecipes} headingLevel="h3" />
-        </section>
-      )}
+      <section aria-labelledby="quick-heading">
+        <h2 id="quick-heading" className="mb-3">
+          Quickest to make
+        </h2>
+        <RecipeResults
+          recipes={quickRecipes}
+          loading={loading}
+          error={error}
+          onRetry={retry}
+          headingLevel="h3"
+        />
+      </section>
     </>
   )
 }
