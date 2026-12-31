@@ -12,10 +12,11 @@ Read this file first, whichever account or computer you are working from. It say
 
 ## Where we are
 
-- **Stage:** 2, types, data and service layer: finished. Work happens on the `develop` branch.
+- **Stage:** 3, layout, routes and not-found page: finished. Work happens on the `develop` branch.
+- **Live site:** https://zainazayan.github.io/Advanced-Client-Side-Development-CW/ (publish with `npm run deploy`)
 - **Taught methods and tools:** docs/05-taught-methods.md. Follow it when writing code.
 - **Requirements and marking checklist:** docs/02-brief-in-full.md. Check work against Part D before calling any stage finished.
-- **Next step:** stage 3, layout, routes and not-found page.
+- **Next step:** stage 4, recipe list and detail pages with loading, error and empty states.
 
 ## Decisions
 
@@ -96,3 +97,9 @@ Read this file first, whichever account or computer you are working from. It say
 - Published the starter page to the `gh-pages` branch with `npm run deploy`. The live page still has to be checked in a browser.
 - Added the recipe types, 12 recipes in `public/data/recipes.json`, and `recipeService` (list, get, create, update, remove) with tests written first.
 - The JSON path is defined once, in `src/services/recipeService.ts`. Changes are kept in memory, so they are lost on refresh; the app must tell the user this (stage 3).
+
+### 2026-12-31, session 1, eighth part
+
+- Added the shared layout (navigation bar, footer, skip button, notice that changes are lost on refresh), page titles, and routes for home, recipes and not found, using `HashRouter`.
+- Checked at 375 px and 1280 px: no sideways scrolling, no console errors, and every route survives a refresh.
+- The recipes page only has a heading. Its list comes in stage 4.

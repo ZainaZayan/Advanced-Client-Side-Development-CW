@@ -2,7 +2,9 @@
 
 A responsive single page application for browsing, adding and managing recipes. Built with React and TypeScript.
 
-> In development. Features, screenshots and the live link are added as each stage is finished. See [STATUS.md](STATUS.md) for progress.
+**Live site:** https://zainazayan.github.io/Advanced-Client-Side-Development-CW/
+
+> In development. Features and screenshots are added as each stage is finished. See [STATUS.md](STATUS.md) for progress.
 
 ## Set up and run
 
