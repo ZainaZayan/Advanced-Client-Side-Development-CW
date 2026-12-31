@@ -76,7 +76,7 @@ For each part: build it and commit each change, check it against the brief and l
 | 8 | `useState` and Zustand | `useState` done. Zustand favourites on day 2 |
 | 9 | Responsive design | Done for the current pages, full check on day 4 |
 | 10 | Accessibility | Done for the current pages, full check on day 4 |
-| 11 | Reusable components in two or more places | Done: PageHeader, RecipeResults, RecipeFacts, CategoryImage, CategoryTab, LoadingMessage, ErrorMessage |
+| 11 | Reusable components in two or more places | Done: PageHeader, RecipeResults, RecipeFacts, RecipeImage, CategoryTab, LoadingMessage, ErrorMessage |
 | 12 | Tests | Done for the current pages, added to each day |
 | 13 | Commit history | Ongoing |
 | 14 | GitHub Pages | Live, published again each day |
@@ -160,3 +160,8 @@ On day 5, once `develop` is merged into `main`, remove `-b develop` from the REA
 - Read every file again and compared it with the brief, the marking scheme and docs/05-taught-methods.md.
 - Fixed: faint focus outline on buttons and menu links, category shown differently on the recipe page, uneven card layout, plain home page, and a README clone command that fetched the empty `main` branch.
 - Added the feature list and JSON explanation to the README, and the table of required features above.
+
+### 2026-12-31, session 1, twelfth part
+
+- Gave each of the 12 recipes its own drawing in `public/images/`, with an optional `image` field in the data. Recipes without one show the picture for their category.
+- For day 3: the edit form has no image field, so saving an edit must keep the recipe's `image`.

@@ -41,7 +41,8 @@ The recipes are in `public/data/recipes.json`, which is a list of 12 recipes. Th
   "cookMinutes": 0,
   "servings": 2,
   "ingredients": ["400 g tin of chickpeas, drained", "Half a cucumber, diced"],
-  "steps": ["Put the chickpeas and vegetables in a large bowl.", "Add the dressing and toss well."]
+  "steps": ["Put the chickpeas and vegetables in a large bowl.", "Add the dressing and toss well."],
+  "image": "images/chickpea-and-herb-salad.svg"
 }
 ```
 
@@ -54,6 +55,7 @@ The recipes are in `public/data/recipes.json`, which is a list of 12 recipes. Th
 | `prepMinutes`, `cookMinutes` | number | In minutes. The app adds them up for the total time |
 | `servings` | number | How many people it feeds |
 | `ingredients`, `steps` | list of text | In the order they are shown |
+| `image` | text | Optional. A drawing in `public/images/`. Recipes without one show the picture for their category |
 
 The app can't write to this file, so changes are lost when the page is refreshed. The app tells the user this.
 

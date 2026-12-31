@@ -53,6 +53,9 @@ Anyone can browse. Signed-in users can add, edit and delete. Recording an owner 
 | `servings` | number | Whole number, 1 to 50 |
 | `ingredients` | list of strings | At least one, none blank |
 | `steps` | list of strings | At least one, none blank |
+| `image` | string, optional | Not in the form. Added later on 31 December 2026, see below |
+
+**Change to question 2:** with one picture per category, some did not match the food, such as a bowl of soup on a salad. The 12 recipes in the file now each have their own drawing, made for this project. Recipes added by users have no `image` and show the picture for their category.
 
 Total time is calculated from the two times, not stored, so the two can never disagree.
 
