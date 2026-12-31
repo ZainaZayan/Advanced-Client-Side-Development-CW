@@ -1,14 +1,12 @@
-import type { MouseEvent } from 'react'
-
 interface ErrorMessageProps {
   message: string
   onRetry: () => void
 }
 
 function ErrorMessage({ message, onRetry }: ErrorMessageProps) {
-  function handleRetry(event: MouseEvent<HTMLButtonElement>) {
-    // This button disappears while loading, so keyboard focus moves to the page content.
-    event.currentTarget.closest('main')?.focus()
+  function handleRetry() {
+    // The button disappears while loading, so move keyboard focus to the page content.
+    document.querySelector('main')?.focus()
     onRetry()
   }
 

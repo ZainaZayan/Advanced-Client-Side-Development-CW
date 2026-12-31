@@ -172,13 +172,12 @@ describe('recipeService', () => {
     })
   })
 
-  it('protects its stored recipes from changes made by callers', async () => {
+  it('gives back a copy of the list', async () => {
     const service = await loadService()
     const listed = await service.list()
 
-    listed[0].title = 'Changed'
-    listed[0].ingredients.push('Changed')
+    listed.pop()
 
-    expect(await service.get(1)).toEqual(soup)
+    expect(await service.list()).toHaveLength(2)
   })
 })

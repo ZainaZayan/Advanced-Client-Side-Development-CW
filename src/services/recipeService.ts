@@ -4,66 +4,69 @@ import { ApiError, request } from './api'
 
 const RECIPES_PATH = 'data/recipes.json'
 
-interface RecipeStore {
-  recipes: Recipe[]
-  nextId: number
+// We can't write to the JSON file, so changes are kept here until the page is refreshed.
+let recipes: Recipe[] = []
+let nextId = 1
+let loading: Promise<void> | null = null
+
+async function loadRecipes() {
+  recipes = await request<Recipe[]>(RECIPES_PATH)
+  const ids = recipes.map((recipe) => recipe.id)
+  nextId = Math.max(0, ...ids) + 1
 }
 
-// The JSON file is read-only, so changes are kept here until the page is refreshed.
-let store: Promise<RecipeStore> | null = null
+// Reads the file the first time only, so a refetch doesn't wipe the changes.
+async function loadOnce() {
+  if (loading === null) {
+    loading = loadRecipes()
+  }
 
-async function loadStore(): Promise<RecipeStore> {
-  const recipes = await request<Recipe[]>(RECIPES_PATH)
-  return { recipes, nextId: Math.max(0, ...recipes.map((recipe) => recipe.id)) + 1 }
-}
-
-function getStore(): Promise<RecipeStore> {
-  store ??= loadStore().catch((error: unknown) => {
-    store = null // lets the next call try again
+  try {
+    await loading
+  } catch (error) {
+    loading = null // so the next call can try again
     throw error
-  })
-  return store
+  }
 }
 
-function findIndex(recipes: Recipe[], id: number): number {
-  const index = recipes.findIndex((recipe) => recipe.id === id)
-  if (index === -1) {
+function findRecipe(id: number) {
+  const recipe = recipes.find((item) => item.id === id)
+  if (!recipe) {
     throw new ApiError('This recipe could not be found.', 404)
   }
-  return index
+  return recipe
 }
 
-/** The only place that reads or changes recipes. Callers always receive copies. */
 export const recipeService = {
   async list(): Promise<Recipe[]> {
-    const { recipes } = await getStore()
-    return structuredClone(recipes)
+    await loadOnce()
+    return [...recipes]
   },
 
   async get(id: number): Promise<Recipe> {
-    const { recipes } = await getStore()
-    return structuredClone(recipes[findIndex(recipes, id)])
+    await loadOnce()
+    return findRecipe(id)
   },
 
   async create(dto: RecipeDto): Promise<Recipe> {
-    const current = await getStore()
-    const recipe: Recipe = { ...structuredClone(dto), id: current.nextId }
-    current.nextId += 1
-    current.recipes = [...current.recipes, recipe]
-    return structuredClone(recipe)
+    await loadOnce()
+    const newRecipe = { ...dto, id: nextId }
+    nextId = nextId + 1
+    recipes = [...recipes, newRecipe]
+    return newRecipe
   },
 
   async update(id: number, dto: RecipeDto): Promise<Recipe> {
-    const current = await getStore()
-    const index = findIndex(current.recipes, id)
-    const recipe: Recipe = { ...structuredClone(dto), id }
-    current.recipes = current.recipes.with(index, recipe)
-    return structuredClone(recipe)
+    await loadOnce()
+    findRecipe(id)
+    const updatedRecipe = { ...dto, id }
+    recipes = recipes.map((recipe) => (recipe.id === id ? updatedRecipe : recipe))
+    return updatedRecipe
   },
 
   async remove(id: number): Promise<void> {
-    const current = await getStore()
-    findIndex(current.recipes, id)
-    current.recipes = current.recipes.filter((recipe) => recipe.id !== id)
+    await loadOnce()
+    findRecipe(id)
+    recipes = recipes.filter((recipe) => recipe.id !== id)
   },
 }
