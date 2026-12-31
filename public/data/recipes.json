@@ -1,0 +1,317 @@
+[
+  {
+    "id": 1,
+    "title": "Banana Oat Pancakes",
+    "description": "Soft pancakes made with ripe bananas and oats, ready in under half an hour.",
+    "category": "Breakfast",
+    "difficulty": "Easy",
+    "prepMinutes": 10,
+    "cookMinutes": 15,
+    "servings": 2,
+    "ingredients": [
+      "2 ripe bananas",
+      "2 eggs",
+      "100 g rolled oats",
+      "1 tsp baking powder",
+      "1 pinch of salt",
+      "1 tbsp sunflower oil"
+    ],
+    "steps": [
+      "Blend the bananas, eggs, oats, baking powder and salt until smooth.",
+      "Leave the batter to stand for 5 minutes so that it thickens.",
+      "Heat a little of the oil in a non-stick pan over a medium heat.",
+      "Pour in small rounds of batter and cook for 2 minutes on each side, until golden.",
+      "Repeat with the rest of the oil and batter, then serve warm."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Spiced Tomato Baked Eggs",
+    "description": "Eggs cooked gently in a thick tomato and pepper sauce with cumin and paprika.",
+    "category": "Breakfast",
+    "difficulty": "Medium",
+    "prepMinutes": 10,
+    "cookMinutes": 25,
+    "servings": 2,
+    "ingredients": [
+      "1 tbsp olive oil",
+      "1 onion, sliced",
+      "1 red pepper, sliced",
+      "2 garlic cloves, crushed",
+      "1 tsp ground cumin",
+      "1 tsp paprika",
+      "400 g tin of chopped tomatoes",
+      "4 eggs",
+      "Salt and black pepper"
+    ],
+    "steps": [
+      "Heat the oil in a wide pan and soften the onion and pepper for 8 minutes.",
+      "Stir in the garlic, cumin and paprika and cook for 1 minute.",
+      "Add the tomatoes, season with salt and pepper, and simmer for 10 minutes until thick.",
+      "Make four hollows in the sauce and crack an egg into each one.",
+      "Cover and cook for about 6 minutes, until the whites are set."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Red Lentil Soup",
+    "description": "A smooth, filling soup made mostly from store cupboard ingredients.",
+    "category": "Lunch",
+    "difficulty": "Easy",
+    "prepMinutes": 10,
+    "cookMinutes": 30,
+    "servings": 4,
+    "ingredients": [
+      "1 tbsp olive oil",
+      "1 onion, chopped",
+      "2 carrots, chopped",
+      "2 garlic cloves, crushed",
+      "1 tsp ground cumin",
+      "200 g red lentils, rinsed",
+      "1.2 litres vegetable stock",
+      "Juice of half a lemon"
+    ],
+    "steps": [
+      "Heat the oil in a large pan and cook the onion and carrots for 7 minutes.",
+      "Stir in the garlic and cumin and cook for 1 minute.",
+      "Add the lentils and stock and bring to the boil.",
+      "Simmer for 20 minutes, until the lentils are completely soft.",
+      "Blend until smooth, then stir in the lemon juice."
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Chickpea and Herb Salad",
+    "description": "A fresh salad with crunchy vegetables and a lemon dressing. No cooking needed.",
+    "category": "Lunch",
+    "difficulty": "Easy",
+    "prepMinutes": 15,
+    "cookMinutes": 0,
+    "servings": 2,
+    "ingredients": [
+      "400 g tin of chickpeas, drained",
+      "Half a cucumber, diced",
+      "10 cherry tomatoes, halved",
+      "Half a small red onion, finely sliced",
+      "1 handful of parsley, chopped",
+      "2 tbsp olive oil",
+      "Juice of half a lemon",
+      "Salt and black pepper"
+    ],
+    "steps": [
+      "Put the chickpeas, cucumber, tomatoes, onion and parsley in a large bowl.",
+      "Whisk the oil and lemon juice together and season with salt and pepper.",
+      "Pour the dressing over the salad and toss well before serving."
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Mushroom and Spinach Tart",
+    "description": "Crisp puff pastry topped with garlic mushrooms, spinach and soft cheese.",
+    "category": "Lunch",
+    "difficulty": "Medium",
+    "prepMinutes": 20,
+    "cookMinutes": 30,
+    "servings": 4,
+    "ingredients": [
+      "1 sheet of ready-rolled puff pastry",
+      "1 tbsp olive oil",
+      "300 g mushrooms, sliced",
+      "2 garlic cloves, crushed",
+      "100 g spinach",
+      "150 g soft cheese",
+      "1 egg, beaten"
+    ],
+    "steps": [
+      "Heat the oven to 200°C and line a baking tray with baking paper.",
+      "Heat the oil and fry the mushrooms for 8 minutes, until dry and golden.",
+      "Add the garlic and spinach and stir until the spinach wilts, then leave to cool.",
+      "Unroll the pastry on the tray, mark a 2 cm border and spread the cheese inside it.",
+      "Spoon the mushrooms and spinach over the cheese and brush the border with egg.",
+      "Bake for 20 minutes, until the pastry is risen and golden."
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Coconut Vegetable Curry",
+    "description": "A mild, creamy curry that works with almost any vegetables you have.",
+    "category": "Dinner",
+    "difficulty": "Easy",
+    "prepMinutes": 15,
+    "cookMinutes": 25,
+    "servings": 4,
+    "ingredients": [
+      "1 tbsp sunflower oil",
+      "1 onion, chopped",
+      "2 garlic cloves, crushed",
+      "2 tbsp mild curry powder",
+      "400 ml tin of coconut milk",
+      "1 sweet potato, diced",
+      "1 small cauliflower, cut into florets",
+      "150 g green beans, trimmed",
+      "Salt, to taste"
+    ],
+    "steps": [
+      "Heat the oil in a large pan and soften the onion for 5 minutes.",
+      "Stir in the garlic and curry powder and cook for 1 minute.",
+      "Add the coconut milk and sweet potato, cover and simmer for 5 minutes.",
+      "Add the cauliflower and simmer for 7 minutes.",
+      "Add the green beans and cook for 5 minutes, until everything is tender, then season with salt."
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Lemon Herb Roast Chicken",
+    "description": "A whole roast chicken with lemon, garlic and thyme, served with its own juices.",
+    "category": "Dinner",
+    "difficulty": "Medium",
+    "prepMinutes": 15,
+    "cookMinutes": 90,
+    "servings": 4,
+    "ingredients": [
+      "1 whole chicken, about 1.5 kg",
+      "1 lemon, halved",
+      "4 garlic cloves, lightly crushed",
+      "1 small bunch of thyme",
+      "2 tbsp olive oil",
+      "Salt and black pepper"
+    ],
+    "steps": [
+      "Heat the oven to 190°C and place the chicken in a roasting tin.",
+      "Put the lemon, garlic and thyme inside the chicken.",
+      "Rub the skin with the oil and season well with salt and pepper.",
+      "Roast for about 1 hour 20 minutes, until the juices run clear and the thickest part reaches 75°C.",
+      "Rest the chicken for 10 minutes, then carve and serve with the juices from the tin."
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Handmade Mushroom Ravioli",
+    "description": "Fresh egg pasta filled with mushrooms and ricotta. A rewarding weekend project.",
+    "category": "Dinner",
+    "difficulty": "Hard",
+    "prepMinutes": 75,
+    "cookMinutes": 20,
+    "servings": 4,
+    "ingredients": [
+      "300 g strong white flour, plus extra for dusting",
+      "3 eggs",
+      "25 g butter",
+      "250 g mushrooms, finely chopped",
+      "1 garlic clove, crushed",
+      "150 g ricotta",
+      "30 g hard cheese, grated",
+      "Salt and black pepper"
+    ],
+    "steps": [
+      "Mix the flour and eggs into a dough, knead for 10 minutes, then wrap and rest for 30 minutes.",
+      "Melt the butter and cook the mushrooms and garlic for 10 minutes, until dry, then leave to cool.",
+      "Stir the ricotta and grated cheese into the mushrooms and season with salt and pepper.",
+      "Dust the work surface with flour and roll the dough into thin sheets.",
+      "Place teaspoons of filling along one sheet, brush around them with water and cover with a second sheet.",
+      "Press out the air, cut into squares and seal the edges.",
+      "Boil in salted water for 3 to 4 minutes, then drain and serve."
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Dark Chocolate Mousse",
+    "description": "A rich, airy mousse made with just four ingredients. Contains raw egg.",
+    "category": "Dessert",
+    "difficulty": "Medium",
+    "prepMinutes": 20,
+    "cookMinutes": 5,
+    "servings": 4,
+    "ingredients": [
+      "150 g dark chocolate, chopped",
+      "4 eggs, separated",
+      "2 tbsp caster sugar",
+      "1 pinch of salt"
+    ],
+    "steps": [
+      "Melt the chocolate in a bowl over gently simmering water, then cool for 5 minutes.",
+      "Whisk the egg whites with the salt until they form soft peaks, then whisk in the sugar.",
+      "Stir the egg yolks quickly into the melted chocolate.",
+      "Fold in the egg whites a third at a time, keeping as much air as possible.",
+      "Spoon into four glasses and chill for at least 2 hours before serving."
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Layered Raspberry Cream Cake",
+    "description": "A light sponge in two layers with whipped cream and fresh raspberries.",
+    "category": "Dessert",
+    "difficulty": "Hard",
+    "prepMinutes": 45,
+    "cookMinutes": 30,
+    "servings": 10,
+    "ingredients": [
+      "200 g butter, softened",
+      "200 g caster sugar",
+      "4 eggs",
+      "200 g self-raising flour",
+      "1 tsp vanilla extract",
+      "300 ml double cream",
+      "4 tbsp raspberry jam",
+      "200 g raspberries"
+    ],
+    "steps": [
+      "Heat the oven to 180°C and line two 20 cm cake tins.",
+      "Beat the butter and sugar until pale and fluffy.",
+      "Beat in the eggs one at a time, then fold in the flour and vanilla.",
+      "Divide between the tins and bake for 25 to 30 minutes, until springy.",
+      "Cool the cakes completely on a wire rack.",
+      "Whip the cream until it just holds its shape.",
+      "Spread one cake with the jam, half the cream and half the raspberries, then add the second cake.",
+      "Finish with the rest of the cream and raspberries."
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Roasted Paprika Chickpeas",
+    "description": "Crunchy chickpeas with smoked paprika. A good alternative to crisps.",
+    "category": "Snack",
+    "difficulty": "Easy",
+    "prepMinutes": 5,
+    "cookMinutes": 35,
+    "servings": 4,
+    "ingredients": [
+      "400 g tin of chickpeas, drained",
+      "1 tbsp olive oil",
+      "1 tsp smoked paprika",
+      "Half a tsp of salt"
+    ],
+    "steps": [
+      "Heat the oven to 200°C.",
+      "Dry the chickpeas well with a clean tea towel.",
+      "Spread on a baking tray, toss with the oil and roast for 35 minutes, shaking the tray halfway.",
+      "Toss with the paprika and salt while hot, then leave to cool and crisp."
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Cheese and Chive Scones",
+    "description": "Savoury scones with a golden top, best eaten warm with butter.",
+    "category": "Snack",
+    "difficulty": "Medium",
+    "prepMinutes": 15,
+    "cookMinutes": 15,
+    "servings": 8,
+    "ingredients": [
+      "225 g self-raising flour, plus extra for dusting",
+      "1 pinch of salt",
+      "50 g cold butter, cubed",
+      "100 g mature cheddar, grated",
+      "2 tbsp chives, chopped",
+      "150 ml milk"
+    ],
+    "steps": [
+      "Heat the oven to 210°C and line a baking tray with baking paper.",
+      "Rub the butter into the flour and salt until it looks like breadcrumbs.",
+      "Stir in the chives and most of the cheese.",
+      "Add the milk and bring together into a soft dough without overworking it.",
+      "Pat out to 2 cm thick on a floured surface and cut into 8 rounds.",
+      "Top with the rest of the cheese and bake for 12 to 15 minutes, until golden."
+    ]
+  }
+]
