@@ -9,6 +9,8 @@ Read this file first, whichever account or computer you are working from. It say
 3. Work goes one step at a time, with an explanation of what was done and why.
 4. The coursework brief (5COSC026W CW1, 2026/27) is the source of truth. Check every change against it.
 5. Commit every change with a short, clear message. Update this log at the end of every session.
+6. Keep the code simple, close to the lecture style, so it is easy to learn from.
+7. Keep the recipe box look: index cards with category tabs, a red checked tablecloth strip, navy text, yellow highlights. Colours are at the top of `src/App.css`.
 
 ## Where we are
 
@@ -124,3 +126,9 @@ For each part: build it and commit each change, check it against the brief and l
 - Check against the brief and lecture notes: clearer picture descriptions, chilling time added to the mousse, keyboard focus kept after "Try again".
 - Check against the marking scheme (criteria 1 to 3): moved the repeated loading, error and empty messages into one component.
 - Results: 56 tests pass. Lighthouse accessibility is 100 on Home and Recipes in a local run. The final screenshots still have to be taken in Chrome.
+
+### 2026-12-31, session 1, tenth part
+
+- Gave the site its own look: a recipe box with index cards, category tabs and a checked tablecloth strip. All of it is CSS in `src/App.css` on top of Bootstrap.
+- Simplified the recipe service and removed props that were not needed, so the code is easier to follow.
+- Checked again at 375 px and 1280 px: no sideways scrolling, no console errors, no accessibility problems found by axe.
