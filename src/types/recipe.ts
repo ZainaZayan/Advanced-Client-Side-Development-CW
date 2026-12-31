@@ -15,4 +15,6 @@ export interface Recipe {
   servings: number
   ingredients: string[]
   steps: string[]
+  /** File in `public/`. Recipes without one show the picture for their category. */
+  image?: string
 }

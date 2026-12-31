@@ -12,7 +12,10 @@ const FIELDS = [
   'servings',
   'ingredients',
   'steps',
+  'image',
 ].sort()
+
+const imageFiles = Object.keys(import.meta.glob('../../public/images/*.svg'))
 
 function isWholeNumberBetween(value: number, min: number, max: number) {
   return Number.isInteger(value) && value >= min && value <= max
@@ -28,6 +31,10 @@ describe('recipes.json', () => {
   it('covers every category and difficulty, so each filter has results', () => {
     expect(new Set(recipes.map((recipe) => recipe.category))).toEqual(new Set(CATEGORIES))
     expect(new Set(recipes.map((recipe) => recipe.difficulty))).toEqual(new Set(DIFFICULTIES))
+  })
+
+  it.each(recipes)('has a picture file for $title', (recipe) => {
+    expect(imageFiles).toContain(`../../public/${recipe.image}`)
   })
 
   it.each(recipes)('follows the data model: $title', (recipe) => {

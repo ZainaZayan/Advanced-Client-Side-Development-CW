@@ -22,7 +22,8 @@
       "Heat a little of the oil in a non-stick pan over a medium heat.",
       "Pour in small rounds of batter and cook for 2 minutes on each side, until golden.",
       "Repeat with the rest of the oil and batter, then serve warm."
-    ]
+    ],
+    "image": "images/banana-oat-pancakes.svg"
   },
   {
     "id": 2,
@@ -50,7 +51,8 @@
       "Add the tomatoes, season with salt and pepper, and simmer for 10 minutes until thick.",
       "Make four hollows in the sauce and crack an egg into each one.",
       "Cover and cook for about 6 minutes, until the whites are set."
-    ]
+    ],
+    "image": "images/spiced-tomato-baked-eggs.svg"
   },
   {
     "id": 3,
@@ -77,7 +79,8 @@
       "Add the lentils and stock and bring to the boil.",
       "Simmer for 20 minutes, until the lentils are completely soft.",
       "Blend until smooth, then stir in the lemon juice."
-    ]
+    ],
+    "image": "images/red-lentil-soup.svg"
   },
   {
     "id": 4,
@@ -102,7 +105,8 @@
       "Put the chickpeas, cucumber, tomatoes, onion and parsley in a large bowl.",
       "Whisk the oil and lemon juice together and season with salt and pepper.",
       "Pour the dressing over the salad and toss well before serving."
-    ]
+    ],
+    "image": "images/chickpea-and-herb-salad.svg"
   },
   {
     "id": 5,
@@ -129,7 +133,8 @@
       "Unroll the pastry on the tray, mark a 2 cm border and spread the cheese inside it.",
       "Spoon the mushrooms and spinach over the cheese and brush the border with egg.",
       "Bake for 20 minutes, until the pastry is risen and golden."
-    ]
+    ],
+    "image": "images/mushroom-and-spinach-tart.svg"
   },
   {
     "id": 6,
@@ -157,7 +162,8 @@
       "Add the coconut milk and sweet potato, cover and simmer for 5 minutes.",
       "Add the cauliflower and simmer for 7 minutes.",
       "Add the green beans and cook for 5 minutes, until everything is tender, then season with salt."
-    ]
+    ],
+    "image": "images/coconut-vegetable-curry.svg"
   },
   {
     "id": 7,
@@ -182,7 +188,8 @@
       "Rub the skin with the oil and season well with salt and pepper.",
       "Roast for about 1 hour 20 minutes, until the juices run clear and the thickest part reaches 75°C.",
       "Rest the chicken for 10 minutes, then carve and serve with the juices from the tin."
-    ]
+    ],
+    "image": "images/lemon-herb-roast-chicken.svg"
   },
   {
     "id": 8,
@@ -211,7 +218,8 @@
       "Place teaspoons of filling along one sheet, brush around them with water and cover with a second sheet.",
       "Press out the air, cut into squares and seal the edges.",
       "Boil in salted water for 3 to 4 minutes, then drain and serve."
-    ]
+    ],
+    "image": "images/handmade-mushroom-ravioli.svg"
   },
   {
     "id": 9,
@@ -234,7 +242,8 @@
       "Stir the egg yolks quickly into the melted chocolate.",
       "Fold in the egg whites a third at a time, keeping as much air as possible.",
       "Spoon into four glasses and chill for at least 2 hours before serving."
-    ]
+    ],
+    "image": "images/dark-chocolate-mousse.svg"
   },
   {
     "id": 10,
@@ -264,7 +273,8 @@
       "Whip the cream until it just holds its shape.",
       "Spread one cake with the jam, half the cream and half the raspberries, then add the second cake.",
       "Finish with the rest of the cream and raspberries."
-    ]
+    ],
+    "image": "images/layered-raspberry-cream-cake.svg"
   },
   {
     "id": 11,
@@ -286,7 +296,8 @@
       "Dry the chickpeas well with a clean tea towel.",
       "Spread on a baking tray, toss with the oil and roast for 35 minutes, shaking the tray halfway.",
       "Toss with the paprika and salt while hot, then leave to cool and crisp."
-    ]
+    ],
+    "image": "images/roasted-paprika-chickpeas.svg"
   },
   {
     "id": 12,
@@ -312,6 +323,7 @@
       "Add the milk and bring together into a soft dough without overworking it.",
       "Pat out to 2 cm thick on a floured surface and cut into 8 rounds.",
       "Top with the rest of the cheese and bake for 12 to 15 minutes, until golden."
-    ]
+    ],
+    "image": "images/cheese-and-chive-scones.svg"
   }
 ]

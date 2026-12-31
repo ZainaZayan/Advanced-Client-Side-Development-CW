@@ -180,7 +180,7 @@ main:focus {
   box-shadow: 5px 5px 0 var(--ink);
 }
 
-.category-image {
+.recipe-image {
   width: 100%;
   height: auto;
 }

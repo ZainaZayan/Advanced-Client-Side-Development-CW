@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import type { Recipe } from '../types/recipe'
-import CategoryImage from './CategoryImage'
 import CategoryTab from './CategoryTab'
 import RecipeFacts from './RecipeFacts'
+import RecipeImage from './RecipeImage'
 
 interface RecipeCardProps {
   recipe: Recipe
@@ -13,7 +13,7 @@ function RecipeCard({ recipe }: RecipeCardProps) {
     <article className="recipe-card">
       <CategoryTab category={recipe.category} />
       <div className="index-card">
-        <CategoryImage category={recipe.category} />
+        <RecipeImage recipe={recipe} />
         <div className="card-text-area p-3">
           <h3 className="card-heading h5">
             <Link className="stretched-link" to={`/recipes/${recipe.id}`}>
