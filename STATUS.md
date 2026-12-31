@@ -12,11 +12,11 @@ Read this file first, whichever account or computer you are working from. It say
 
 ## Where we are
 
-- **Stage:** 3, layout, routes and not-found page: finished. Work happens on the `develop` branch.
+- **Stage:** 4, recipe list and recipe pages: finished. This completes day 1. Work happens on the `develop` branch.
 - **Live site:** https://zainazayan.github.io/Advanced-Client-Side-Development-CW/ (publish with `npm run deploy`)
 - **Taught methods and tools:** docs/05-taught-methods.md. Follow it when writing code.
 - **Requirements and marking checklist:** docs/02-brief-in-full.md. Check work against Part D before calling any stage finished.
-- **Next step:** stage 4, recipe list and detail pages with loading, error and empty states.
+- **Next step:** day 2, 1 January 2027: login, protected routes, logout, and favourites in Zustand.
 
 ## Decisions
 
@@ -115,3 +115,12 @@ For each part: build it and commit each change, check it against the brief and l
 - Added the shared layout (navigation bar, footer, skip button, notice that changes are lost on refresh), page titles, and routes for home, recipes and not found, using `HashRouter`.
 - Checked at 375 px and 1280 px: no sideways scrolling, no console errors, and every route survives a refresh.
 - The recipes page only has a heading. Its list comes in stage 4.
+
+### 2026-12-31, session 1, ninth part (end of day 1)
+
+- Split the remaining work into five days (see the five-day plan).
+- Added TanStack Query hooks, recipe cards, the recipe list, a page for each recipe and the three quickest recipes on the home page.
+- Loading, error, empty and not-found states tested, and checked in a browser with a slow, failing and empty JSON file.
+- Check against the brief and lecture notes: clearer picture descriptions, chilling time added to the mousse, keyboard focus kept after "Try again".
+- Check against the marking scheme (criteria 1 to 3): moved the repeated loading, error and empty messages into one component.
+- Results: 56 tests pass. Lighthouse accessibility is 100 on Home and Recipes in a local run. The final screenshots still have to be taken in Chrome.
