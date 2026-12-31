@@ -165,3 +165,9 @@ On day 5, once `develop` is merged into `main`, remove `-b develop` from the REA
 
 - Gave each of the 12 recipes its own drawing in `public/images/`, with an optional `image` field in the data. Recipes without one show the picture for their category.
 - For day 3: the edit form has no image field, so saving an edit must keep the recipe's `image`.
+
+### 2026-12-31, session 1, thirteenth part
+
+- The drawings will be replaced with food photos, which the student is choosing. Until then the drawings stay.
+- The site is ready for them: photos of any shape are cropped to fit. To add one, put a small `.jpg` or `.webp` (about 800 px wide) in `public/images/` and set the recipe's `image` in `public/data/recipes.json`.
+- Use photos that are free to use, and list who took each one in the README.
