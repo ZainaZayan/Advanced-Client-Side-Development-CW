@@ -12,10 +12,10 @@ Read this file first, whichever account or computer you are working from. It say
 
 ## Where we are
 
-- **Stage:** 0, study. No application code exists yet.
+- **Stage:** 1, set up. The project runs, builds and tests. The first deployment is still to do.
 - **Taught methods and tools:** docs/05-taught-methods.md. Follow it when writing code.
 - **Requirements and marking checklist:** docs/02-brief-in-full.md. Check work against Part D before calling any stage finished.
-- **Next step:** stage 1, set up the project.
+- **Next step:** first deployment to GitHub Pages, then stage 2 (types, JSON data and service layer).
 
 ## Decisions
 
@@ -83,3 +83,10 @@ Read this file first, whichever account or computer you are working from. It say
 - Wrote docs/05-taught-methods.md: the taught method for each area, notes on every source, and a cross-check against the brief.
 - Decided D3 to D10 by the rule of using taught tools and the tools in the brief. Tested them together in a throwaway project.
 - No application code written.
+
+### 2026-12-31, session 1, sixth part
+
+- Set up Vite, React and TypeScript, ESLint, Vitest with a first test, and the libraries in docs/05-taught-methods.md.
+- Set the base path and the deploy script for GitHub Pages. Nothing is published yet.
+- Added set up and run instructions to the README.
+- Checked with a fresh clone: install, tests, lint and build pass, and the page opens with no console errors.
