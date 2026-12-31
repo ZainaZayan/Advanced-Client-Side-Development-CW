@@ -43,7 +43,7 @@ Anyone can browse. Signed-in users can add, edit and delete. Recording an owner 
 
 | Field | Type | Validation in the form |
 |---|---|---|
-| `id` | string | Set by the service, not the user |
+| `id` | number | Set by the service, not the user |
 | `title` | string | Required, 3 to 80 characters |
 | `description` | string | Required, 10 to 200 characters |
 | `category` | Breakfast, Lunch, Dinner, Dessert or Snack | Must be chosen |

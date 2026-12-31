@@ -1,5 +1,7 @@
 # Study 4: tools and approach (D3, D5 to D10)
 
+> Superseded where it differs by section 4 of docs/05-taught-methods.md, which follows the tools taught in the module.
+
 Each recommendation was checked against the brief, the lecture material and current documentation. The packages were also installed together in a throwaway project on 31 December 2026. That project is not part of this repository.
 
 ## Summary

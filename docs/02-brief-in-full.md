@@ -484,8 +484,8 @@ Explanations should be drafted as each feature is built, while the reasons are f
 ## Pass 5: open questions about the brief
 
 1. **Section 14 is missing from this copy.** The front page sends readers to Section 14 about vivas and authenticity, but the numbering goes from 13 to an unnumbered "Plagiarism" heading to 15, and nothing there mentions vivas. The PDF's own properties say it was created on 31 December 2026, after the hand-out date, so it may not match the Blackboard original. Check the original's Section 14 before building.
-3. **"Submit button appropriately disabled"** is open to interpretation. A disabled button with no explanation is poor usability, so the form also needs visible messages saying what is missing.
-4. **"Meaningful" tests and "genuine learning"** are the marker's judgement. A checklist can reduce the risk but cannot guarantee 100.
+2. **"Submit button appropriately disabled"** is open to interpretation. A disabled button with no explanation is poor usability, so the form also needs visible messages saying what is missing.
+3. **"Meaningful" tests and "genuine learning"** are the marker's judgement. A checklist can reduce the risk but cannot guarantee 100.
 
 ---
 

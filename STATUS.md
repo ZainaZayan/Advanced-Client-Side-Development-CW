@@ -5,17 +5,17 @@ Read this file first, whichever account or computer you are working from. It say
 ## Rules
 
 1. Study before deciding. No decision is made without a written study of the options and the evidence behind it.
-2. The student makes the decisions, based on the studies in docs/
+2. Follow the methods and tools taught in the module, and those asked for in the brief. The brief comes first where they differ.
 3. Work goes one step at a time, with an explanation of what was done and why.
-4. The coursework brief (5COSC026W CW1, 2026/27) is the source of truth. Lecture material comes second.
-5. Every session ends with an update to this log.
+4. The coursework brief (5COSC026W CW1, 2026/27) is the source of truth. Check every change against it.
+5. Commit every change with a short, clear message. Update this log at the end of every session.
 
 ## Where we are
 
 - **Stage:** 0, study. No application code exists yet.
-- **Waiting on:** approval of the tools (D3, D5 to D10); the Week 08 files for D4; and Section 14 of the original brief from Blackboard, which is missing from our copy.
+- **Taught methods and tools:** docs/05-taught-methods.md. Follow it when writing code.
 - **Requirements and marking checklist:** docs/02-brief-in-full.md. Check work against Part D before calling any stage finished.
-- **Next step:** once the tools are approved and Section 14 has been checked, set up the project (stage 1).
+- **Next step:** stage 1, set up the project.
 
 ## Decisions
 
@@ -23,14 +23,14 @@ Read this file first, whichever account or computer you are working from. It say
 |---|---|---|---|
 | D1 | Application domain | **Decided: Recipe Collection** (student, 2026-12-31) | docs/01-brief-study.md |
 | D2 | Data model and JSON file | **Decided: recommended model** (student, 2026-12-31) | docs/03-data-model-study.md |
-| D3 | Styling: Bootstrap or custom CSS | Studied, waiting for the student | docs/04-tools-study.md |
-| D4 | Server state: service layer with hooks, TanStack Query or Zustand | Waiting for the Week 08 material | |
-| D5 | Forms: useState or React Hook Form with Zod | Studied, waiting for the student | docs/04-tools-study.md |
-| D6 | Token storage | Studied, waiting for the student | docs/04-tools-study.md |
-| D7 | Routing strategy on GitHub Pages | Studied, waiting for the student | docs/04-tools-study.md |
-| D8 | Test runner: Vitest or Jest | Studied, waiting for the student | docs/04-tools-study.md |
-| D9 | Package versions | Studied, waiting for the student | docs/04-tools-study.md |
-| D10 | Deployment method: gh-pages package or GitHub Actions | Studied, waiting for the student | docs/04-tools-study.md |
+| D3 | Styling: Bootstrap or custom CSS | **Decided: Bootstrap 5 and a small App.css** (2026-12-31) | docs/05-taught-methods.md |
+| D4 | Server state: service layer with hooks, TanStack Query or Zustand | **Decided: TanStack Query over a service layer** (2026-12-31) | docs/05-taught-methods.md |
+| D5 | Forms: useState or React Hook Form with Zod | **Decided: React Hook Form and Zod, controlled** (2026-12-31) | docs/05-taught-methods.md |
+| D6 | Token storage | **Decided: localStorage through AuthContext, risks explained** (2026-12-31) | docs/05-taught-methods.md |
+| D7 | Routing strategy on GitHub Pages | **Decided: HashRouter** (2026-12-31) | docs/05-taught-methods.md |
+| D8 | Test runner: Vitest or Jest | **Decided: Vitest** (2026-12-31) | docs/05-taught-methods.md |
+| D9 | Package versions | **Decided: current releases, TypeScript 6.0** (2026-12-31) | docs/05-taught-methods.md |
+| D10 | Deployment method: gh-pages package or GitHub Actions | **Decided: gh-pages package** (2026-12-31) | docs/05-taught-methods.md |
 
 ## Plan
 
@@ -75,4 +75,11 @@ Read this file first, whichever account or computer you are working from. It say
 - The student approved the recommended data model (D2).
 - Tested the current package versions together in a throwaway project: tests, build, base path, routes and console were all clean.
 - Wrote docs/04-tools-study.md, with recommendations for D3 and D5 to D10.
+- No application code written.
+
+### 2026-12-31, session 1, fifth part
+
+- Studied all 23 lecture, tutorial and example files twice, including picture-only slides and the transcript of the Tutorial 03 recording.
+- Wrote docs/05-taught-methods.md: the taught method for each area, notes on every source, and a cross-check against the brief.
+- Decided D3 to D10 by the rule of using taught tools and the tools in the brief. Tested them together in a throwaway project.
 - No application code written.
