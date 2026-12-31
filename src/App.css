@@ -17,9 +17,15 @@ h3,
   font-weight: 700;
 }
 
-:focus-visible {
+/* Bootstrap gives these its own faint focus style, so they are named here too */
+:focus-visible,
+.btn:focus-visible,
+.btn-close:focus-visible,
+.nav-link:focus-visible,
+.navbar-toggler:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
+  box-shadow: none;
 }
 
 /* Focus is moved here by code after navigation, so it needs no outline. */
