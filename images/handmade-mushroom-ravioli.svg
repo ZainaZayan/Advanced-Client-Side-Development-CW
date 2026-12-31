@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225">
+<rect width="400" height="225" fill="#d6e2ee"/>
+<g stroke="#1f2a44" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="200" cy="112" r="98" fill="#fff" />
+<circle cx="200" cy="112" r="76" fill="#eef2f6" stroke="#c9d6ea"/>
+<g transform="translate(166 84) rotate(-12)"><path d="M-28-28l7-5 7 5l7-5 7 5l7-5 7 5l7-5 7 5l5 7-5 7l5 7-5 7l5 7-5 7l5 7-5 7l-7 5-7-5l-7 5-7-5l-7 5-7-5l-7 5-7-5l-5-7 5-7l-5-7 5-7l-5-7 5-7l-5-7 5-7z" fill="#f8dd8c" /><rect x="-15" y="-15" width="30" height="30" rx="9" fill="#fbe9b0" stroke-width="3" stroke="#c79a3a"/></g>
+<g transform="translate(238 92) rotate(14)"><path d="M-28-28l7-5 7 5l7-5 7 5l7-5 7 5l7-5 7 5l5 7-5 7l5 7-5 7l5 7-5 7l5 7-5 7l-7 5-7-5l-7 5-7-5l-7 5-7-5l-7 5-7-5l-5-7 5-7l-5-7 5-7l-5-7 5-7l-5-7 5-7z" fill="#f8dd8c" /><rect x="-15" y="-15" width="30" height="30" rx="9" fill="#fbe9b0" stroke-width="3" stroke="#c79a3a"/></g>
+<g transform="translate(160 146) rotate(10)"><path d="M-28-28l7-5 7 5l7-5 7 5l7-5 7 5l7-5 7 5l5 7-5 7l5 7-5 7l5 7-5 7l5 7-5 7l-7 5-7-5l-7 5-7-5l-7 5-7-5l-7 5-7-5l-5-7 5-7l-5-7 5-7l-5-7 5-7l-5-7 5-7z" fill="#f8dd8c" /><rect x="-15" y="-15" width="30" height="30" rx="9" fill="#fbe9b0" stroke-width="3" stroke="#c79a3a"/></g>
+<g transform="translate(228 152) rotate(-8)"><path d="M-28-28l7-5 7 5l7-5 7 5l7-5 7 5l7-5 7 5l5 7-5 7l5 7-5 7l5 7-5 7l5 7-5 7l-7 5-7-5l-7 5-7-5l-7 5-7-5l-7 5-7-5l-5-7 5-7l-5-7 5-7l-5-7 5-7l-5-7 5-7z" fill="#f8dd8c" /><rect x="-15" y="-15" width="30" height="30" rx="9" fill="#fbe9b0" stroke-width="3" stroke="#c79a3a"/></g>
+<path transform="translate(186 116) rotate(-30) scale(1)" d="M0 0q12-16 28 0-14 14-28 0z" fill="#5d9c4b" stroke-width="3"/>
+<path transform="translate(200 122) rotate(20) scale(0.9)" d="M0 0q12-16 28 0-14 14-28 0z" fill="#5d9c4b" stroke-width="3"/>
+</g>
+</svg>
