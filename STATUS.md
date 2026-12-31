@@ -1,0 +1,55 @@
+# Status log
+
+Read this file first, whichever account or computer you are working from. It says where the project is, what has been decided, and what comes next. Update it at the end of every work session.
+
+## Rules
+
+1. Study before deciding. No decision is made without a written study of the options and the evidence behind it.
+2. The student makes the decisions, based on the studies in docs/
+3. Work goes one step at a time, with an explanation of what was done and why.
+4. The coursework brief (5COSC026W CW1, 2026/27) is the source of truth. Lecture material comes second.
+5. Every session ends with an update to this log.
+
+## Where we are
+
+- **Stage:** 0, study. No application code exists yet.
+- **Waiting on:** the choice of domain (decision D1).
+- **Next step:** study the data model for the chosen domain, then set up the project.
+
+## Decisions
+
+| No. | Decision | Status | Study |
+|---|---|---|---|
+| D1 | Application domain | Open | docs/01-brief-study.md |
+| D2 | Data model and JSON file | Not started, needs D1 | |
+| D3 | Styling: Bootstrap or custom CSS | Not started | |
+| D4 | Server state: service layer with hooks, TanStack Query or Zustand | Not started | |
+| D5 | Forms: useState or React Hook Form with Zod | Not started | |
+| D6 | Token storage | Not started | |
+| D7 | Routing strategy on GitHub Pages | Not started | |
+| D8 | Test runner: Vitest or Jest | Not started | |
+| D9 | Package versions | Not started | |
+
+## Plan
+
+| Stage | Work | Criteria |
+|---|---|---|
+| 0 | Study the brief, choose the domain | all |
+| 1 | Set up Vite, React, TypeScript, tests and a first deployment | 1, 9, 10 |
+| 2 | Types, JSON data and service layer | 1, 2 |
+| 3 | Layout, routes and not-found page | 3 |
+| 4 | List and detail pages with loading, error and empty states | 2, 3 |
+| 5 | Login, protected routes and logout | 6, 7 |
+| 6 | Create, edit and delete, with validated forms | 4, 5 |
+| 7 | Search and filters, responsive and accessibility checks | 8 |
+| 8 | Complete the tests and review the code | 9 |
+| 9 | README, evidence PDF, reflection and submission.txt | 10 |
+
+## Log
+
+### 2026-12-31, session 1
+
+- Read the whole brief and the text of the 12 lecture and tutorial files received so far.
+- Wrote docs/01-brief-study.md: requirements, places where the taught material would cost marks, and a comparison of the five domains.
+- Not yet received: `campus frontend.zip`, `requiredFiles.zip`, `Vitest notes.txt`, the Week 02, 03, 04, 05, 08 and 12 material, and the tutorial 03 recording. D4 should wait for the Week 08 state management files.
+- No application code written.
