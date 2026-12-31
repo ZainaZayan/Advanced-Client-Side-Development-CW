@@ -1,0 +1,18 @@
+export const CATEGORIES = ['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Snack'] as const
+export const DIFFICULTIES = ['Easy', 'Medium', 'Hard'] as const
+
+export type Category = (typeof CATEGORIES)[number]
+export type Difficulty = (typeof DIFFICULTIES)[number]
+
+export interface Recipe {
+  id: number
+  title: string
+  description: string
+  category: Category
+  difficulty: Difficulty
+  prepMinutes: number
+  cookMinutes: number
+  servings: number
+  ingredients: string[]
+  steps: string[]
+}
