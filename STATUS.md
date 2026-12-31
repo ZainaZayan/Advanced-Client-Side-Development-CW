@@ -13,16 +13,16 @@ Read this file first, whichever account or computer you are working from. It say
 ## Where we are
 
 - **Stage:** 0, study. No application code exists yet.
-- **Waiting on:** the choice of domain (decision D1), and Section 14 of the original brief from Blackboard, which is missing from our copy.
+- **Waiting on:** approval of the data model (decision D2), and Section 14 of the original brief from Blackboard, which is missing from our copy.
 - **Requirements and marking checklist:** docs/02-brief-in-full.md. Check work against Part D before calling any stage finished.
-- **Next step:** study the data model for the chosen domain, then set up the project.
+- **Next step:** once D2 is approved, study the package versions and test runner (D8, D9).
 
 ## Decisions
 
 | No. | Decision | Status | Study |
 |---|---|---|---|
-| D1 | Application domain | Open | docs/01-brief-study.md |
-| D2 | Data model and JSON file | Not started, needs D1 | |
+| D1 | Application domain | **Decided: Recipe Collection** (student, 2026-12-31) | docs/01-brief-study.md |
+| D2 | Data model and JSON file | Studied, waiting for the student | docs/03-data-model-study.md |
 | D3 | Styling: Bootstrap or custom CSS | Not started | |
 | D4 | Server state: service layer with hooks, TanStack Query or Zustand | Not started | |
 | D5 | Forms: useState or React Hook Form with Zod | Not started | |
@@ -61,4 +61,10 @@ Read this file first, whichever account or computer you are working from. It say
 - Went through the marking scheme in five passes, each with a different question.
 - Wrote docs/02-brief-in-full.md: every requirement, the full marking scheme, the analysis, and a 100/100 checklist.
 - Found that our copy of the brief has no Section 14, although its front page refers to one for vivas and authenticity.
+- No application code written.
+
+### 2026-12-31, session 1, third part
+
+- The student chose Recipe Collection (D1).
+- Wrote docs/03-data-model-study.md, with a proposed recipe model for approval (D2).
 - No application code written.
