@@ -216,10 +216,10 @@
   {
     "id": 9,
     "title": "Dark Chocolate Mousse",
-    "description": "A rich, airy mousse made with just four ingredients. Allow 2 more hours to chill. Contains raw egg.",
+    "description": "A rich, airy mousse made with just four ingredients. Contains raw egg. The preparation time includes 2 hours to chill.",
     "category": "Dessert",
     "difficulty": "Medium",
-    "prepMinutes": 20,
+    "prepMinutes": 140,
     "cookMinutes": 5,
     "servings": 4,
     "ingredients": [
