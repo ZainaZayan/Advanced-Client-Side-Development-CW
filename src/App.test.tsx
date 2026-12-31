@@ -1,15 +1,16 @@
-import { render, screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
-import App from './App'
+import { recipeService } from './services/recipeService'
+import { testRecipes } from './test/recipes'
+import { renderApp } from './test/renderApp'
 
-function renderApp(path: string) {
-  render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
-  )
-}
+beforeEach(() => {
+  vi.spyOn(recipeService, 'list').mockResolvedValue(testRecipes)
+})
+
+afterEach(() => {
+  vi.restoreAllMocks()
+})
 
 describe('App routes', () => {
   it('shows the home page inside the shared layout', () => {
@@ -51,5 +52,26 @@ describe('App routes', () => {
     await user.keyboard('{Enter}')
 
     expect(screen.getByRole('main')).toHaveFocus()
+  })
+
+  it('shows the three quickest recipes on the home page', async () => {
+    vi.spyOn(recipeService, 'list').mockResolvedValue(
+      [50, 10, 40, 20].map((cookMinutes, index) => ({
+        ...testRecipes[0],
+        id: index + 1,
+        title: `Recipe ${cookMinutes}`,
+        prepMinutes: 0,
+        cookMinutes,
+      })),
+    )
+    renderApp('/')
+
+    const cards = await screen.findAllByRole('article')
+
+    expect(cards.map((card) => within(card).getByRole('link').textContent)).toEqual([
+      'Recipe 10',
+      'Recipe 20',
+      'Recipe 40',
+    ])
   })
 })
