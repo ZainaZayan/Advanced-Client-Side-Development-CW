@@ -62,6 +62,28 @@ Read this file first, whichever account or computer you are working from. It say
 
 For each part: build it and commit each change, check it against the brief and lecture notes and commit improvements, then check it against the marking scheme and commit improvements.
 
+## Required features and when they are built
+
+| No. | Feature (brief, section 5) | Status |
+|---|---|---|
+| 1 | React and TypeScript | Done for the current pages, checked again each day |
+| 2 | Routing | List, recipe, home and not-found done. Protected routes on day 2 |
+| 3 | Data from JSON with `fetch` | Done |
+| 4 | Loading and error states | Done for reading. Saving and deleting on day 3 |
+| 5 | Create, read, update, delete | Read done. The rest on day 3, with a short delay in the service so saving can be seen |
+| 6 | Forms and validation | Login form on day 2, recipe form on day 3 |
+| 7 | Login, protected routes, logout | Day 2, with the token storage explanation |
+| 8 | `useState` and Zustand | `useState` done. Zustand favourites on day 2 |
+| 9 | Responsive design | Done for the current pages, full check on day 4 |
+| 10 | Accessibility | Done for the current pages, full check on day 4 |
+| 11 | Reusable components in two or more places | Done: PageHeader, RecipeResults, RecipeFacts, CategoryImage, CategoryTab, LoadingMessage, ErrorMessage |
+| 12 | Tests | Done for the current pages, added to each day |
+| 13 | Commit history | Ongoing |
+| 14 | GitHub Pages | Live, published again each day |
+| 15 | Documentation and evidence | README started. Screenshots, evidence PDF and reflection on day 5 |
+
+On day 5, once `develop` is merged into `main`, remove `-b develop` from the README clone command.
+
 ## Log
 
 ### 2026-12-31, session 1
@@ -132,3 +154,9 @@ For each part: build it and commit each change, check it against the brief and l
 - Gave the site its own look: a recipe box with index cards, category tabs and a checked tablecloth strip. All of it is CSS in `src/App.css` on top of Bootstrap.
 - Simplified the recipe service and removed props that were not needed, so the code is easier to follow.
 - Checked again at 375 px and 1280 px: no sideways scrolling, no console errors, no accessibility problems found by axe.
+
+### 2026-12-31, session 1, eleventh part: full check of day 1
+
+- Read every file again and compared it with the brief, the marking scheme and docs/05-taught-methods.md.
+- Fixed: faint focus outline on buttons and menu links, category shown differently on the recipe page, uneven card layout, plain home page, and a README clone command that fetched the empty `main` branch.
+- Added the feature list and JSON explanation to the README, and the table of required features above.
