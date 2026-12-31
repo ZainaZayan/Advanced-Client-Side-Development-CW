@@ -6,11 +6,11 @@ import snack from '../assets/snack.svg'
 import type { Category } from '../types/recipe'
 
 const IMAGES: Record<Category, { src: string; alt: string }> = {
-  Breakfast: { src: breakfast, alt: 'Illustration of a stack of pancakes' },
-  Lunch: { src: lunch, alt: 'Illustration of a steaming bowl of soup' },
-  Dinner: { src: dinner, alt: 'Illustration of a full dinner plate with a fork and knife' },
-  Dessert: { src: dessert, alt: 'Illustration of a layered cake with a cherry' },
-  Snack: { src: snack, alt: 'Illustration of a cookie and an apple' },
+  Breakfast: { src: breakfast, alt: 'Breakfast category: drawing of a stack of pancakes' },
+  Lunch: { src: lunch, alt: 'Lunch category: drawing of a steaming bowl of soup' },
+  Dinner: { src: dinner, alt: 'Dinner category: drawing of a full dinner plate with a fork and knife' },
+  Dessert: { src: dessert, alt: 'Dessert category: drawing of a layered cake with a cherry' },
+  Snack: { src: snack, alt: 'Snack category: drawing of a cookie and an apple' },
 }
 
 interface CategoryImageProps {
