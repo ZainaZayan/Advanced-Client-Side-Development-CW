@@ -13,7 +13,8 @@ Read this file first, whichever account or computer you are working from. It say
 ## Where we are
 
 - **Stage:** 0, study. No application code exists yet.
-- **Waiting on:** the choice of domain (decision D1).
+- **Waiting on:** the choice of domain (decision D1), and Section 14 of the original brief from Blackboard, which is missing from our copy.
+- **Requirements and marking checklist:** docs/02-brief-in-full.md. Check work against Part D before calling any stage finished.
 - **Next step:** study the data model for the chosen domain, then set up the project.
 
 ## Decisions
@@ -52,4 +53,12 @@ Read this file first, whichever account or computer you are working from. It say
 - Read the whole brief and the text of the 12 lecture and tutorial files received so far.
 - Wrote docs/01-brief-study.md: requirements, places where the taught material would cost marks, and a comparison of the five domains.
 - Not yet received: `campus frontend.zip`, `requiredFiles.zip`, `Vitest notes.txt`, the Week 02, 03, 04, 05, 08 and 12 material, and the tutorial 03 recording. D4 should wait for the Week 08 state management files.
+- No application code written.
+
+### 2026-12-31, session 1, second part
+
+- Studied the brief in three passes: full text, every page as an image, then a word-by-word comparison of our notes against it.
+- Went through the marking scheme in five passes, each with a different question.
+- Wrote docs/02-brief-in-full.md: every requirement, the full marking scheme, the analysis, and a 100/100 checklist.
+- Found that our copy of the brief has no Section 14, although its front page refers to one for vivas and authenticity.
 - No application code written.
