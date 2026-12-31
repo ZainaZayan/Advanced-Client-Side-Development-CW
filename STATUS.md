@@ -12,10 +12,10 @@ Read this file first, whichever account or computer you are working from. It say
 
 ## Where we are
 
-- **Stage:** 1, set up. The project runs, builds and tests. The first deployment is still to do.
+- **Stage:** 2, types, data and service layer: finished. Work happens on the `develop` branch.
 - **Taught methods and tools:** docs/05-taught-methods.md. Follow it when writing code.
 - **Requirements and marking checklist:** docs/02-brief-in-full.md. Check work against Part D before calling any stage finished.
-- **Next step:** first deployment to GitHub Pages, then stage 2 (types, JSON data and service layer).
+- **Next step:** stage 3, layout, routes and not-found page.
 
 ## Decisions
 
@@ -90,3 +90,9 @@ Read this file first, whichever account or computer you are working from. It say
 - Set the base path and the deploy script for GitHub Pages. Nothing is published yet.
 - Added set up and run instructions to the README.
 - Checked with a fresh clone: install, tests, lint and build pass, and the page opens with no console errors.
+
+### 2026-12-31, session 1, seventh part
+
+- Published the starter page to the `gh-pages` branch with `npm run deploy`. The live page still has to be checked in a browser.
+- Added the recipe types, 12 recipes in `public/data/recipes.json`, and `recipeService` (list, get, create, update, remove) with tests written first.
+- The JSON path is defined once, in `src/services/recipeService.ts`. Changes are kept in memory, so they are lost on refresh; the app must tell the user this (stage 3).
