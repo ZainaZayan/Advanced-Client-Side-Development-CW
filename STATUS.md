@@ -48,6 +48,18 @@ Read this file first, whichever account or computer you are working from. It say
 | 8 | Complete the tests and review the code | 9 |
 | 9 | README, evidence PDF, reflection and submission.txt | 10 |
 
+## Five-day plan
+
+| Day | Date | Work | Criteria |
+|---|---|---|---|
+| 1 | 31 Dec 2026 | Stages 0 to 4: study, set up, data and service, layout and routes, recipe list and recipe pages | 1, 2, 3 |
+| 2 | 1 Jan 2027 | Stage 5: login, protected routes and logout. Favourites in Zustand | 6, 7 |
+| 3 | 2 Jan 2027 | Stage 6: add, edit and delete recipes, with validated forms | 4, 5 |
+| 4 | 3 Jan 2027 | Stage 7: search, filters and pages of results. Responsive and accessibility checks | 8 |
+| 5 | 4 Jan 2027 | Stages 8 and 9: complete the tests, review the code, README, evidence PDF, reflection and submission.txt | 9, 10 |
+
+For each part: build it and commit each change, check it against the brief and lecture notes and commit improvements, then check it against the marking scheme and commit improvements.
+
 ## Log
 
 ### 2026-12-31, session 1
