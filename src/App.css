@@ -63,3 +63,33 @@ main:focus {
 .app-footer {
   background-color: var(--app-tint);
 }
+
+.recipe-card:hover {
+  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 15%);
+}
+
+.recipe-card img {
+  height: auto;
+}
+
+.recipe-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+}
+
+.recipe-facts dt {
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.recipe-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.recipe-steps li {
+  margin-bottom: 0.75rem;
+}
