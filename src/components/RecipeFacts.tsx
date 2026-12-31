@@ -15,7 +15,6 @@ function RecipeFacts({ recipe, detailed = false }: RecipeFactsProps) {
 
   if (detailed) {
     facts.push(
-      { label: 'Category', value: recipe.category },
       { label: 'Preparation', value: formatMinutes(recipe.prepMinutes) },
       { label: 'Cooking', value: formatMinutes(recipe.cookMinutes) },
       { label: 'Servings', value: String(recipe.servings) },

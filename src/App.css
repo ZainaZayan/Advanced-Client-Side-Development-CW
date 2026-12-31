@@ -114,7 +114,8 @@ main:focus {
 }
 
 .card-tab {
-  align-self: flex-start;
+  display: block;
+  width: fit-content;
   margin: 0 0 -2px 1rem;
   padding: 0.25rem 1rem;
   border: 2px solid var(--ink);
@@ -149,6 +150,18 @@ main:focus {
   border: 2px solid var(--ink);
   border-radius: 8px;
   background-color: #fff;
+}
+
+/* Lines up the facts at the bottom of cards that sit side by side */
+.recipe-card .index-card,
+.card-text-area {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.card-text-area .recipe-facts {
+  margin-top: auto;
 }
 
 .recipe-card:hover .index-card {
