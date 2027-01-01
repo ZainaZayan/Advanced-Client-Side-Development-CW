@@ -95,29 +95,34 @@
   },
   {
     "id": 4,
-    "title": "Chickpea and Herb Salad",
-    "description": "A fresh salad with crunchy vegetables and a lemon dressing. No cooking needed.",
+    "title": "Prawn Fried Noodles",
+    "description": "Stir-fried egg noodles with juicy prawns, crunchy vegetables and a savoury soy sauce.",
     "category": "Lunch",
     "difficulty": "Easy",
     "prepMinutes": 15,
-    "cookMinutes": 0,
+    "cookMinutes": 10,
     "servings": 2,
     "ingredients": [
-      "400 g tin of chickpeas, drained",
-      "Half a cucumber, diced",
-      "10 cherry tomatoes, halved",
-      "Half a small red onion, finely sliced",
-      "1 handful of parsley, chopped",
-      "2 tbsp olive oil",
-      "Juice of half a lemon",
-      "Salt and black pepper"
+      "200 g dried thin egg noodles",
+      "2 tbsp sunflower oil",
+      "200 g raw king prawns, peeled",
+      "2 garlic cloves, crushed",
+      "1 red onion, sliced",
+      "100 g white cabbage, shredded",
+      "1 handful of greens, chopped",
+      "2 tbsp soy sauce",
+      "1 tbsp oyster sauce",
+      "1 tsp sesame oil"
     ],
     "steps": [
-      "Put the chickpeas, cucumber, tomatoes, onion and parsley in a large bowl.",
-      "Whisk the oil and lemon juice together and season with salt and pepper.",
-      "Pour the dressing over the salad and toss well before serving."
+      "Cook the noodles following the packet, then drain and rinse them in cold water.",
+      "Mix the soy sauce, oyster sauce and sesame oil in a small bowl.",
+      "Heat half the sunflower oil in a wok and fry the prawns for 3 minutes, until pink all the way through. Take them out.",
+      "Add the rest of the oil and stir-fry the onion, cabbage and garlic for 3 minutes.",
+      "Add the noodles, greens and sauce and toss over a high heat for 2 minutes.",
+      "Put the prawns back in, toss for 1 minute until hot, and serve straight away."
     ],
-    "image": "images/chickpea-and-herb-salad.svg"
+    "image": "images/prawn-fried-noodles.webp"
   },
   {
     "id": 5,
