@@ -14,11 +14,11 @@ Read this file first, whichever account or computer you are working from. It say
 
 ## Where we are
 
-- **Stage:** 4, recipe list and recipe pages: finished. This completes day 1. Work happens on the `develop` branch.
+- **Stage:** 5, login, protected pages, logout and favourites: finished. This completes day 2. Work happens on the `develop` branch.
 - **Live site:** https://zainazayan.github.io/Advanced-Client-Side-Development-CW/ (publish with `npm run deploy`)
 - **Taught methods and tools:** docs/05-taught-methods.md. Follow it when writing code.
 - **Requirements and marking checklist:** docs/02-brief-in-full.md. Check work against Part D before calling any stage finished.
-- **Next step:** day 2, 1 January 2027: login, protected routes, logout, and favourites in Zustand.
+- **Next step:** day 3, 2 January 2027: add, edit and delete recipes, with validated forms.
 
 ## Decisions
 
@@ -67,13 +67,13 @@ For each part: build it and commit each change, check it against the brief and l
 | No. | Feature (brief, section 5) | Status |
 |---|---|---|
 | 1 | React and TypeScript | Done for the current pages, checked again each day |
-| 2 | Routing | List, recipe, home and not-found done. Protected routes on day 2 |
+| 2 | Routing | Done. The add and edit pages on day 3 will be protected too |
 | 3 | Data from JSON with `fetch` | Done |
 | 4 | Loading and error states | Done for reading. Saving and deleting on day 3 |
 | 5 | Create, read, update, delete | Read done. The rest on day 3, with a short delay in the service so saving can be seen |
-| 6 | Forms and validation | Login form on day 2, recipe form on day 3 |
-| 7 | Login, protected routes, logout | Day 2, with the token storage explanation |
-| 8 | `useState` and Zustand | `useState` done. Zustand favourites on day 2 |
+| 6 | Forms and validation | Login form done. Recipe form on day 3 |
+| 7 | Login, protected routes, logout | Done, with the token storage explanation in the README |
+| 8 | `useState` and Zustand | Done. Explained in the README |
 | 9 | Responsive design | Done for the current pages, full check on day 4 |
 | 10 | Accessibility | Done for the current pages, full check on day 4 |
 | 11 | Reusable components in two or more places | Done: PageHeader, RecipeResults, RecipeFacts, RecipeImage, CategoryTab, LoadingMessage, ErrorMessage |
@@ -171,3 +171,12 @@ On day 5, once `develop` is merged into `main`, remove `-b develop` from the REA
 - The drawings will be replaced with food photos, which the student is choosing. Until then the drawings stay.
 - The site is ready for them: photos of any shape are cropped to fit. To add one, put a small `.jpg` or `.webp` (about 800 px wide) in `public/images/` and set the recipe's `image` in `public/data/recipes.json`.
 - Use photos that are free to use, and list who took each one in the README.
+
+### 2027-01-01, day 2
+
+- Studied login and favourites first (docs/06-login-and-favourites-study.md).
+- Added the demo login with a two-hour token, the login page with validation, protected routes, logout, and automatic logout when the token runs out.
+- Added favourites in Zustand, with a heart button on every card and recipe page and a protected favourites page. They are cleared on logout.
+- Check against the brief and lecture notes: keyboard focus kept when a card leaves the favourites page, and a greeting that uses the logged-in name.
+- Check against the marking scheme (criteria 6 and 7): token storage, XSS risk and the choice of state explained in the README.
+- For day 3: the service should refuse to add, edit or delete without a valid session, deleting a recipe should also take it out of the favourites, and the add and edit routes go inside `RequireAuth`.
