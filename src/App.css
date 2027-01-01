@@ -117,6 +117,13 @@ main:focus {
   height: auto;
 }
 
+.card-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 0 1rem -2px;
+}
+
 /* Recipe cards, made to look like cards from a recipe box */
 .recipe-card {
   position: relative;
@@ -126,9 +133,6 @@ main:focus {
 }
 
 .card-tab {
-  display: block;
-  width: fit-content;
-  margin: 0 0 -2px 1rem;
   padding: 0.25rem 1rem;
   border: 2px solid var(--ink);
   border-bottom: 0;
@@ -194,6 +198,28 @@ main:focus {
 
 .recipe-card:hover a {
   text-decoration: underline;
+}
+
+/* Sits above the link that covers the whole card */
+.favourite-button {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 0.5rem;
+  padding: 0.125rem 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background-color: #fff;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.favourite-button:hover,
+.favourite-button[aria-pressed='true'] {
+  background-color: var(--butter);
+}
+
+.favourite-button span:first-child {
+  color: var(--tomato);
 }
 
 /* The red line under the title, like a real index card */

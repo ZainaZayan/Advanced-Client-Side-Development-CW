@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Recipe } from '../types/recipe'
 import CategoryTab from './CategoryTab'
+import FavouriteButton from './FavouriteButton'
 import RecipeFacts from './RecipeFacts'
 import RecipeImage from './RecipeImage'
 
@@ -11,7 +12,10 @@ interface RecipeCardProps {
 function RecipeCard({ recipe }: RecipeCardProps) {
   return (
     <article className="recipe-card">
-      <CategoryTab category={recipe.category} />
+      <div className="card-top">
+        <CategoryTab category={recipe.category} />
+        <FavouriteButton recipe={recipe} />
+      </div>
       <div className="index-card">
         <RecipeImage recipe={recipe} />
         <div className="card-text-area p-3">
