@@ -42,6 +42,7 @@ describe('Favourites', () => {
     await user.click(await screen.findByRole('button', { name: 'Save Test Cake' }))
 
     expect(screen.getByText(/haven't saved any recipes/)).toBeInTheDocument()
+    expect(screen.getByRole('main')).toHaveFocus()
   })
 
   it('saves from the recipe page too', async () => {

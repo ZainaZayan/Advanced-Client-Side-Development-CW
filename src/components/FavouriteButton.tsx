@@ -17,6 +17,10 @@ function FavouriteButton({ recipe }: FavouriteButtonProps) {
   function handleClick() {
     if (session) {
       toggleFavourite(recipe.id)
+      if (pathname === '/favourites') {
+        // The card disappears from this page, so move keyboard focus to the page content.
+        document.querySelector('main')?.focus()
+      }
     } else {
       navigate('/login', { state: { from: pathname, message: 'Please log in to save recipes.' } })
     }
