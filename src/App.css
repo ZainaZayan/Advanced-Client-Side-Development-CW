@@ -253,3 +253,40 @@ main:focus {
   font-weight: 700;
   line-height: 1;
 }
+
+/* Login page */
+.login-page {
+  max-width: 32rem;
+  margin-inline: auto;
+}
+
+.login-message {
+  padding: 0.5rem 1rem;
+  border-left: 6px solid var(--butter);
+  background-color: #fffbe6;
+}
+
+.form-label {
+  font-weight: 700;
+}
+
+.form-control,
+.form-control:focus {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+.form-control:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.form-control.is-invalid,
+.form-control.is-invalid:focus {
+  border-color: var(--tomato);
+}
+
+.invalid-feedback {
+  color: var(--tomato);
+}
