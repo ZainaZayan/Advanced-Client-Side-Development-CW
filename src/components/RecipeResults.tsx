@@ -8,10 +8,17 @@ interface RecipeResultsProps {
   loading: boolean
   error: string
   onRetry: () => void
+  emptyMessage?: string
 }
 
 /** Shows a list of recipes, or whether it is loading, has failed or is empty. */
-function RecipeResults({ recipes, loading, error, onRetry }: RecipeResultsProps) {
+function RecipeResults({
+  recipes,
+  loading,
+  error,
+  onRetry,
+  emptyMessage = 'There are no recipes yet.',
+}: RecipeResultsProps) {
   if (loading) {
     return <LoadingMessage text="Loading recipes…" />
   }
@@ -19,7 +26,7 @@ function RecipeResults({ recipes, loading, error, onRetry }: RecipeResultsProps)
     return <ErrorMessage message={error} onRetry={onRetry} />
   }
   if (recipes.length === 0) {
-    return <p>There are no recipes yet.</p>
+    return <p>{emptyMessage}</p>
   }
   return <RecipeGrid recipes={recipes} />
 }
