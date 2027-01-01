@@ -214,4 +214,8 @@ Checked on 1 January 2027 by searching every lecture, tutorial and example proje
 | `aria-pressed` on the heart button | Tells screen reader users if a recipe is saved. The brief asks for ARIA where it is needed |
 | Small pieces of plain JavaScript (`find`, `sort`, `setTimeout`) and CSS (`transform`, counters) | Part of the languages the brief asks for, not extra tools |
 
-Moving focus after a page change uses a ref and `focus()`, as Lecture 8 advises.
+Moving focus after a page change uses a ref and `focus()`, as Lecture 8 advises. The heart and "Try again" buttons find the `main` element with `document.querySelector` instead, because the ref belongs to `AppLayout`.
+
+One small difference from the Week 05 guide: `request()` shows the error number in its message, but does not pass the status on. If the whole JSON file was missing, its 404 would look like a missing recipe. Only the services set a status (401 or 404), as a server would.
+
+Lecture 4 (Bootstrap, part 3) says to comment your code. Comments here are short, and say what a piece of code is for or why it is there. Lines that explain themselves have none.

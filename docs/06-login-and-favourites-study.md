@@ -24,6 +24,7 @@ What the brief and the lectures ask for on day 2, and how the app does it.
 3. `components/RequireAuth.tsx` wraps protected routes. Visitors go to `/login`, and the page they wanted is remembered.
 4. `store/favouritesStore.ts` holds the ids of saved recipes. Only ids are kept, so the recipes themselves stay in TanStack Query and nothing is stored twice.
 5. Favourites are cleared on logout, so the next person on the same computer does not see them.
+6. After logging out, the login page says "You are logged out." `AuthProvider` keeps this in `useState` as `justLoggedOut`, and opening any other page clears it.
 
 ## Differences from the lecture
 
