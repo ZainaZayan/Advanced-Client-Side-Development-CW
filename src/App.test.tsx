@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { recipeService } from './services/recipeService'
+import { logIn } from './test/logIn'
 import { testRecipes } from './test/recipes'
 import { renderApp } from './test/renderApp'
 
@@ -80,5 +81,12 @@ describe('App routes', () => {
     renderApp('/')
 
     expect(await screen.findByText('There are no recipes yet.')).toBeInTheDocument()
+  })
+
+  it('greets a logged-in user by name on the home page', () => {
+    logIn()
+    renderApp('/')
+
+    expect(screen.getByText(/Hi Test Cook!/)).toBeInTheDocument()
   })
 })
