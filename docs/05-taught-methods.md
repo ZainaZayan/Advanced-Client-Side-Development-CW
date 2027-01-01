@@ -198,3 +198,20 @@ The student's rule, given on 31 December 2026, is to use the tools taught in the
 These were installed together in a throwaway project. A controlled form with a disabled button, an inline error, a saved record and a refreshed list all worked in a test, and the lint and build passed.
 
 One change to the approved data model: recipe `id` is a **number**, not a string, to match how the module defines and validates ids.
+
+---
+
+## 5. What is used beyond the lectures
+
+Checked on 1 January 2027 by searching every lecture, tutorial and example project for each React, library and testing feature in the code. Anything not taught was replaced, apart from these:
+
+| Used | Why it stays |
+|---|---|
+| `vi.spyOn` and fake timers in tests | The brief asks for tests of data and API flows. They let a test choose whether loading works, fails or is empty |
+| `MemoryRouter` in tests | Lets a test open the app at one address |
+| Changes kept in memory in `recipeService` | The brief asks for create, edit and delete with a JSON file and no backend |
+| `document.title` in `usePageTitle` | Lecture 4 asks for a meaningful title on every page. In a single page app it has to change with the route |
+| `aria-pressed` on the heart button | Tells screen reader users if a recipe is saved. The brief asks for ARIA where it is needed |
+| Small pieces of plain JavaScript (`find`, `sort`, `setTimeout`) and CSS (`transform`, counters) | Part of the languages the brief asks for, not extra tools |
+
+Moving focus after a page change uses a ref and `focus()`, as Lecture 8 advises.

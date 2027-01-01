@@ -12,7 +12,7 @@ Written on 1 January 2027, before changing the design. The student shared three 
 
 | Idea | Decision | Why |
 |---|---|---|
-| Cream page and serif headings | Used | A few custom properties and one font package |
+| Cream page and serif headings | Used | A few custom properties and one Google Font |
 | Photos grouped at the top of the home page | Used, as three recipe cards held like playing cards | One small component and a few CSS rules. Each card is a link to its recipe |
 | Category buttons | Used, with our own drawings | Plain links built with `map` |
 | Big photos with a heart on top | Used | Same button as before, moved with CSS |
@@ -25,11 +25,13 @@ Kept from before, so the site has its own character: the tablecloth strip, the c
 
 ## How a category link works
 
-The link goes to `/recipes?category=Lunch`. The recipes page reads the category with `useSearchParams` from React Router and filters the list. The lectures teach `useParams` but not this hook; it is used because the category then survives a refresh and the back button, with no extra state. A category that does not exist shows every recipe.
+The link goes to `/recipes/category/Lunch`. The route is `recipes/category/:category`, and the recipes page reads the category with `useParams`, the same way the recipe page reads its `:id` (Week 05). It then filters the list with `filter`. The category survives a refresh and the back button, with no extra state. A category that does not exist shows every recipe.
+
+The first version used `useSearchParams`, which the module does not teach, so it was replaced on the same day.
 
 ## Font
 
-Young Serif, from the `@fontsource/young-serif` package (SIL Open Font License). It is part of the build, so the page does not ask another website for it.
+Young Serif from Google Fonts, linked in `index.html`. Lecture 4 uses Google Fonts the same way. If it can't load, headings use Georgia.
 
 ## Name
 

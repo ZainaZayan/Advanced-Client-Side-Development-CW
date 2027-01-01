@@ -5,7 +5,7 @@ Read this file first, whichever account or computer you are working from. It say
 ## Rules
 
 1. Study before deciding. No decision is made without a written study of the options and the evidence behind it.
-2. Follow the methods and tools taught in the module, and those asked for in the brief. The brief comes first where they differ.
+2. Use only the methods and tools taught in the module, and those asked for in the brief. The brief comes first where they differ. The few exceptions are listed at the end of docs/05-taught-methods.md; add nothing else without asking.
 3. Work goes one step at a time, with an explanation of what was done and why.
 4. The coursework brief (5COSC026W CW1, 2026/27) is the source of truth. Check every change against it.
 5. Commit every change with a short, clear message. Update this log at the end of every session.
@@ -185,6 +185,7 @@ On day 5, once `develop` is merged into `main`, remove `-b develop` from the REA
 
 - Later the same day: swapped all 12 recipes for dishes the student chose, each with its own photo.
 - Gave the site a warmer look from pictures the student liked, after checking each idea (docs/07-look-and-home-page-study.md): cream page, serif headings, bigger photos with the heart on top, three recipe cards fanned out on the home page, and a link for each category.
-- A category link opens `/recipes?category=Lunch`. The day 4 filters should use the same address.
+- A category link opens `/recipes/category/Lunch`, read with `useParams`.
 - For day 4, after the search and filters: a simple "What's in your kitchen?", where you pick ingredients and see the recipes that use them. Plain array methods, no ranking.
+- Checked all the code against the lecture files and replaced what was not taught: `useSearchParams`, `startTransition`, extra TanStack Query settings, a font package and a store shortcut. The exceptions that stay are in docs/05-taught-methods.md.
 - Still to do: find out where the photos came from and credit them in the README.
