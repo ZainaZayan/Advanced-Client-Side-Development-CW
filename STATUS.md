@@ -206,4 +206,5 @@ Days 1 and 2 were built on `develop`, which is no longer used.
 - Checked all the code against the lecture files and replaced what was not taught: `useSearchParams`, `startTransition`, extra TanStack Query settings, a font package and a store shortcut. The exceptions that stay are in docs/05-taught-methods.md.
 - Changed to one branch for each part, and merged days 1 and 2 into `main`.
 - Brought back the "You are logged out" message on the `logout-message` branch, with `useState` in `AuthProvider`.
+- Put close-ups of the recipe photos on the category buttons, on the `category-photos` branch. The drawings are still used for recipes without a photo.
 - Still to do: find out where the photos came from and credit them in the README.
