@@ -14,7 +14,7 @@ Read this file first, whichever account or computer you are working from. It say
 
 ## Where we are
 
-- **Stage:** 5, login, protected pages, logout and favourites: finished. This completes day 2. Work happens on the `develop` branch.
+- **Stage:** 5, login, protected pages, logout and favourites: finished. This completes day 2, and it is merged into `main`. Day 3 happens on the `add-edit-delete` branch.
 - **Live site:** https://zainazayan.github.io/Advanced-Client-Side-Development-CW/ (publish with `npm run deploy`)
 - **Taught methods and tools:** docs/05-taught-methods.md. Follow it when writing code.
 - **Requirements and marking checklist:** docs/02-brief-in-full.md. Check work against Part D before calling any stage finished.
@@ -84,7 +84,23 @@ For each part: build it and commit each change, check it against the brief and l
 | 14 | GitHub Pages | Live, published again each day |
 | 15 | Documentation and evidence | README started. Screenshots, evidence PDF and reflection on day 5 |
 
-On day 5, once `develop` is merged into `main`, remove `-b develop` from the README clone command.
+## Branches
+
+`main` holds finished, checked work. Each part is built on its own branch, so unfinished work never breaks `main`.
+
+1. Start a branch from `main`: `git switch main`, `git pull`, then `git switch -c add-edit-delete`.
+2. Build the part there, with a commit for every change, and push the branch.
+3. Check it: tests, lint, build, the brief and the marking scheme.
+4. When the student confirms it, merge it into `main` with `git merge --no-ff add-edit-delete`, so every commit stays in the history.
+5. Push `main`, then publish the site from `main` with `npm run deploy`.
+
+| Day | Branch |
+|---|---|
+| 3 | `add-edit-delete` |
+| 4 | `search-and-filters` |
+| 5 | `tests-and-docs` |
+
+Days 1 and 2 were built on `develop`, which is no longer used.
 
 ## Log
 
@@ -188,4 +204,5 @@ On day 5, once `develop` is merged into `main`, remove `-b develop` from the REA
 - A category link opens `/recipes/category/Lunch`, read with `useParams`.
 - For day 4, after the search and filters: a simple "What's in your kitchen?", where you pick ingredients and see the recipes that use them. Plain array methods, no ranking.
 - Checked all the code against the lecture files and replaced what was not taught: `useSearchParams`, `startTransition`, extra TanStack Query settings, a font package and a store shortcut. The exceptions that stay are in docs/05-taught-methods.md.
+- Changed to one branch for each part, and merged days 1 and 2 into `main`.
 - Still to do: find out where the photos came from and credit them in the README.
