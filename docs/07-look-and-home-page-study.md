@@ -14,7 +14,7 @@ Written on 1 January 2027, before changing the design. The student shared three 
 |---|---|---|
 | Cream page and serif headings | Used | A few custom properties and one Google Font |
 | Photos grouped at the top of the home page | Used, as three recipe cards held like playing cards | One small component and a few CSS rules. Each card is a link to its recipe |
-| Category buttons | Used, with our own drawings | Plain links built with `map` |
+| Category buttons | Used, with a picture the student chose for each category | Plain links built with `map` |
 | Big photos with a heart on top | Used | Same button as before, moved with CSS |
 | Search box | Day 4 | Already planned with the filters |
 | "What's in your kitchen?" | Day 4, a simple version | Pick ingredients from a list and see the recipes that use them, with `filter`, `some` and `includes`. No ranking. The search and filters come first |
