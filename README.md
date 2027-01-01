@@ -11,7 +11,7 @@ A responsive single page application for browsing, adding and managing recipes. 
 You need [Node.js](https://nodejs.org) 22.12 or later, or 24.
 
 ```bash
-git clone -b develop https://github.com/ZainaZayan/Advanced-Client-Side-Development-CW.git
+git clone https://github.com/ZainaZayan/Advanced-Client-Side-Development-CW.git
 cd Advanced-Client-Side-Development-CW
 npm install
 npm run dev
