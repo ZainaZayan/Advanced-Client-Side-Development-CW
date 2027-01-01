@@ -1,4 +1,4 @@
 import type { Recipe } from './recipe'
 
-/** The values sent when creating or updating a recipe. The service sets the id. */
+// what we send when adding or editing a recipe. no id, because the service sets it
 export type RecipeDto = Omit<Recipe, 'id'>

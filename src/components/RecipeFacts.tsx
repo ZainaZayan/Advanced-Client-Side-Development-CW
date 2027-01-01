@@ -13,6 +13,7 @@ function RecipeFacts({ recipe, detailed = false }: RecipeFactsProps) {
     { label: 'Total time', value: formatMinutes(totalMinutes(recipe)) },
   ]
 
+  // the recipe page shows a bit more than the cards
   if (detailed) {
     facts.push(
       { label: 'Preparation', value: formatMinutes(recipe.prepMinutes) },

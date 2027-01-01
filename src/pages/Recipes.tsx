@@ -6,7 +6,7 @@ import { CATEGORIES } from '../types/recipe'
 
 function Recipes() {
   const { recipes, loading, error, retry } = useRecipes()
-  // The category comes from the address, for example /recipes/category/Lunch.
+  // the category comes from the address, like /recipes/category/Lunch
   const params = useParams()
   const category = CATEGORIES.find((name) => name === params.category)
   const shownRecipes = category

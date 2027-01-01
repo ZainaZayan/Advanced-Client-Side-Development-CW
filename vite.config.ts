@@ -2,7 +2,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
-  // GitHub Pages serves the site from a folder named after the repository
+  // github pages puts the site in a folder named after the repo
   base: '/Advanced-Client-Side-Development-CW/',
   plugins: [react()],
   test: {

@@ -6,10 +6,11 @@ interface FavouritesState {
   clearFavourites: () => void
 }
 
-// Only the ids are kept here. The recipes themselves stay in TanStack Query.
+// only the ids are kept here, the recipes themselves stay in tanstack query
 export const useFavouritesStore = create<FavouritesState>((set) => ({
   favouriteIds: [],
 
+  // takes the id out if its already saved, adds it if its not
   toggleFavourite: (id) =>
     set((state) => ({
       favouriteIds: state.favouriteIds.includes(id)

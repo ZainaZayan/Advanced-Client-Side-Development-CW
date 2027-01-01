@@ -7,7 +7,7 @@ interface RecipePhotoProps {
   recipe: Recipe
 }
 
-/** The picture of a recipe, with its category and the save button on top. */
+// the recipe picture, with its category and the heart button on top
 function RecipePhoto({ recipe }: RecipePhotoProps) {
   return (
     <div className="recipe-photo">

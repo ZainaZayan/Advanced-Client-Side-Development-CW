@@ -13,6 +13,7 @@ function RecipeCard({ recipe }: RecipeCardProps) {
       <RecipePhoto recipe={recipe} />
       <div className="card-text-area p-3">
         <h3 className="card-heading h5">
+          {/* stretched-link makes the whole card clickable */}
           <Link className="stretched-link" to={`/recipes/${recipe.id}`}>
             {recipe.title}
           </Link>

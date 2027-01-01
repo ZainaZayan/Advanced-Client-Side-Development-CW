@@ -6,7 +6,7 @@ import { useAuth } from '../hooks/useAuth'
 import { DEMO_ACCOUNT } from '../services/authService'
 import { validateEmail, validatePassword } from '../utils/validateLogin'
 
-// Sent by the page the user came from.
+// sent by the page the user came from
 interface LoginLocationState {
   from?: string
   message?: string
@@ -19,6 +19,7 @@ function Login() {
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  // touched means they left the box, so errors dont show before they type
   const [emailTouched, setEmailTouched] = useState(false)
   const [passwordTouched, setPasswordTouched] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -29,7 +30,7 @@ function Login() {
   const formIsValid = emailError === '' && passwordError === ''
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
+    event.preventDefault() // stops the browser reloading the page
     if (!formIsValid || busy) {
       return
     }
@@ -44,7 +45,7 @@ function Login() {
     }
   }
 
-  // Also runs right after a successful login.
+  // already logged in, or just logged in now, so go back to where they came from
   if (session) {
     return <Navigate to={from} replace />
   }

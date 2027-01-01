@@ -1,3 +1,4 @@
+// the only values allowed. the types below are made from these lists
 export const CATEGORIES = ['Breakfast', 'Lunch', 'Dinner', 'Dessert', 'Snack'] as const
 export const DIFFICULTIES = ['Easy', 'Medium', 'Hard'] as const
 
@@ -15,6 +16,6 @@ export interface Recipe {
   servings: number
   ingredients: string[]
   steps: string[]
-  /** File in `public/`. Recipes without one show the picture for their category. */
+  // a file in public. recipes without one show the picture for their category
   image?: string
 }

@@ -3,7 +3,7 @@ import { ApiError } from '../services/api'
 import { recipeService } from '../services/recipeService'
 import { queryKeys } from './queryKeys'
 
-/** Loads one recipe. The id comes from the address, so it may not be a valid number. */
+// loads one recipe. the id comes from the address, so it might not be a real number
 export function useRecipe(idParam: string | undefined) {
   const id = Number(idParam)
   const validId = Number.isInteger(id) && id > 0
@@ -11,7 +11,7 @@ export function useRecipe(idParam: string | undefined) {
   const query = useQuery({
     queryKey: queryKeys.recipe(id),
     queryFn: () => recipeService.get(id),
-    enabled: validId,
+    enabled: validId, // dont ask for a recipe if the id makes no sense
   })
 
   return {

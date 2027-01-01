@@ -33,7 +33,7 @@ function respondWith(body: unknown, status = 200) {
   fetchMock.mockImplementation(async () => new Response(JSON.stringify(body), { status }))
 }
 
-// A fresh copy of the module for each test, so no test sees another's changes.
+// a fresh copy of the service for each test, so they dont mix up each others changes
 async function loadService() {
   vi.resetModules()
   const { recipeService } = await import('./recipeService')
@@ -75,11 +75,11 @@ describe('recipeService', () => {
       expect(await service.list()).toEqual([])
     })
 
-    it('reports the status when the server responds with an error', async () => {
+    it('reports a readable error when the server responds with an error', async () => {
       respondWith({}, 500)
       const service = await loadService()
 
-      await expect(service.list()).rejects.toMatchObject({ name: 'ApiError', status: 500 })
+      await expect(service.list()).rejects.toThrow(/could not be loaded \(error 500\)/i)
     })
 
     it('reports a readable error when the network fails', async () => {
@@ -112,6 +112,13 @@ describe('recipeService', () => {
       const service = await loadService()
 
       expect(await service.get(2)).toEqual(cake)
+    })
+
+    it('does not say a recipe is missing when the whole file is missing', async () => {
+      respondWith({}, 404)
+      const service = await loadService()
+
+      await expect(service.get(1)).rejects.toMatchObject({ name: 'ApiError', status: undefined })
     })
 
     it('reports 404 when the recipe does not exist', async () => {

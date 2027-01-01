@@ -10,7 +10,8 @@ Read this file first, whichever account or computer you are working from. It say
 4. The coursework brief (5COSC026W CW1, 2026/27) is the source of truth. Check every change against it.
 5. Commit every change with a short, clear message. Update this log at the end of every session.
 6. Keep the code simple, close to the lecture style, so it is easy to learn from.
-7. Keep the recipe box look: cream page, white recipe cards with a coloured category tab, a red checked tablecloth strip, navy text, yellow highlights and Young Serif headings. Colours are at the top of `src/App.css`.
+7. Comment the code (Lecture 4). Keep comments short and casual, in lower case, and skip lines that explain themselves.
+8. Keep the recipe box look: cream page, white recipe cards with a coloured category tab, a red checked tablecloth strip, navy text, yellow highlights and Young Serif headings. Colours are at the top of `src/App.css`.
 
 ## Where we are
 
@@ -208,4 +209,5 @@ Days 1 and 2 were built on `develop`, which is no longer used.
 - Brought back the "You are logged out" message on the `logout-message` branch, with `useState` in `AuthProvider`.
 - Swapped the category drawings for five pictures the student chose, on the `category-pictures` branch.
 - Put all five category pictures on the same cream and pink background, with more space around the food and a mild outline around each card.
+- Full check of days 1 and 2 against the brief, lecture notes and marking scheme, on the `full-check` branch. Fixed a recipe page that said "Recipe not found" when the whole data file was missing, and added simple comments to the code.
 - Still to do: find out where the photos and category pictures came from and credit them in the README.

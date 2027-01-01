@@ -1,7 +1,8 @@
+// something, then @, then something, a dot and something, with no spaces
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const MIN_PASSWORD_LENGTH = 8
 
-// Each function returns a message, or an empty string when the value is fine.
+// each one gives back an error message, or an empty string if its fine
 
 export function validateEmail(email: string): string {
   if (email.trim() === '') {

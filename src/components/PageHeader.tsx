@@ -4,7 +4,7 @@ import { usePageTitle } from '../hooks/usePageTitle'
 interface PageHeaderProps {
   title: string
   description?: string
-  /** Links or buttons shown below the text. */
+  // links or buttons to show under the text
   children?: ReactNode
 }
 

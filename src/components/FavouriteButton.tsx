@@ -18,10 +18,11 @@ function FavouriteButton({ recipe }: FavouriteButtonProps) {
     if (session) {
       toggleFavourite(recipe.id)
       if (pathname === '/favourites') {
-        // The card disappears from this page, so move keyboard focus to the page content.
+        // the card goes away on this page, so move the keyboard focus to the page
         document.querySelector('main')?.focus()
       }
     } else {
+      // not logged in, so go to login and come back here after
       navigate('/login', { state: { from: pathname, message: 'Please log in to save recipes.' } })
     }
   }
@@ -33,6 +34,7 @@ function FavouriteButton({ recipe }: FavouriteButtonProps) {
       aria-pressed={isFavourite}
       onClick={handleClick}
     >
+      {/* screen readers skip the heart and read the text under it */}
       <span aria-hidden="true">{isFavourite ? '♥' : '♡'}</span>
       <span className="visually-hidden">Save {recipe.title}</span>
     </button>

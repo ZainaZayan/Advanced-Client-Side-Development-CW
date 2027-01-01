@@ -13,7 +13,7 @@ afterEach(() => {
 
 async function login(email: string, password: string) {
   const result = authService.login(email, password)
-  // Stops a failed login being reported before the test looks at it.
+  // stops a failed login being reported before the test looks at it
   result.catch(() => {})
   await vi.runAllTimersAsync()
   return result

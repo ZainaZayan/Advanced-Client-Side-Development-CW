@@ -6,7 +6,7 @@ interface CardFanProps {
   recipes: Recipe[]
 }
 
-/** A few recipe cards held out like playing cards. Each one opens its recipe. */
+// a few recipe cards held out like playing cards, each one opens its recipe
 function CardFan({ recipes }: CardFanProps) {
   return (
     <ul className="card-fan">

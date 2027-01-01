@@ -1,6 +1,6 @@
 import type { Session } from '../types/session'
 
-/** Saves a session before rendering, as if the user had logged in earlier. */
+// saves a session first, as if the user logged in earlier
 export function logIn(minutesLeft = 60) {
   const session: Session = {
     token: 'test-token',

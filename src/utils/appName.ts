@@ -1,2 +1,2 @@
-/** The name of the website. The menu, footer and page titles all use it. */
+// the name of the website, used by the menu, footer and page titles
 export const APP_NAME = 'Pinch & Simmer'

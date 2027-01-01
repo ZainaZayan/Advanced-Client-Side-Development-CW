@@ -11,15 +11,18 @@ import Recipes from './pages/Recipes'
 function App() {
   return (
     <Routes>
+      {/* every page sits inside the same layout */}
       <Route element={<AppLayout />}>
         <Route index element={<Home />} />
         <Route path="recipes" element={<Recipes />} />
         <Route path="recipes/category/:category" element={<Recipes />} />
         <Route path="recipes/:id" element={<RecipeDetail />} />
         <Route path="login" element={<Login />} />
+        {/* only logged in users can open the pages in here */}
         <Route element={<RequireAuth />}>
           <Route path="favourites" element={<Favourites />} />
         </Route>
+        {/* any other address */}
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
