@@ -5,6 +5,7 @@ import { useFavouritesStore } from '../store/favouritesStore'
 import { APP_NAME } from '../utils/appName'
 
 function Navbar() {
+  // only matters on phones, where the menu is behind a button
   const [open, setOpen] = useState(false)
   const { session, logout } = useAuth()
   const favouriteCount = useFavouritesStore((state) => state.favouriteIds.length)

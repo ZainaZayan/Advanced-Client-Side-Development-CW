@@ -1,4 +1,4 @@
-/** Writes a number of minutes for people, for example 95 as "1 hr 35 min". */
+// makes minutes easier to read, like 95 becomes "1 hr 35 min"
 export function formatMinutes(totalMinutes: number): string {
   const hours = Math.floor(totalMinutes / 60)
   const minutes = totalMinutes % 60

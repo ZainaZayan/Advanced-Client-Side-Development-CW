@@ -7,6 +7,7 @@ import { useFavouritesStore } from '../store/favouritesStore'
 function Favourites() {
   const { recipes, loading, error, retry } = useRecipes()
   const favouriteIds = useFavouritesStore((state) => state.favouriteIds)
+  // the store only has ids, so find the recipes that match them
   const favourites = recipes.filter((recipe) => favouriteIds.includes(recipe.id))
 
   return (

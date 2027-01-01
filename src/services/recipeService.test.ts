@@ -33,7 +33,7 @@ function respondWith(body: unknown, status = 200) {
   fetchMock.mockImplementation(async () => new Response(JSON.stringify(body), { status }))
 }
 
-// A fresh copy of the module for each test, so no test sees another's changes.
+// a fresh copy of the service for each test, so they dont mix up each others changes
 async function loadService() {
   vi.resetModules()
   const { recipeService } = await import('./recipeService')

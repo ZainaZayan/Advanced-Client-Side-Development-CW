@@ -1,4 +1,4 @@
-/** A failed request, with the HTTP status when the server gave one. */
+// our own error type, so we can add a status like 401 or 404 to it
 export class ApiError extends Error {
   status?: number
 
@@ -9,7 +9,8 @@ export class ApiError extends Error {
   }
 }
 
-/** Fetches a file from `public/` and returns its JSON. Every failure becomes an ApiError. */
+// gets a file from the public folder and gives back its json
+// the <T> is the type we expect back, like Recipe[]
 export async function request<T>(path: string): Promise<T> {
   let response: Response
   try {
@@ -18,9 +19,9 @@ export async function request<T>(path: string): Promise<T> {
     throw new ApiError('The data could not be loaded. Check your connection and try again.')
   }
 
-  // fetch only rejects on network failure, so an error status is checked here.
+  // fetch only fails by itself when theres no connection, so we check for errors like 500 here
   if (!response.ok) {
-    // No status is passed on, because 404 would be taken to mean the recipe is missing.
+    // not passing the status on, because a 404 would look like the recipe itself is missing
     throw new ApiError(`The data could not be loaded (error ${response.status}). Please try again.`)
   }
 

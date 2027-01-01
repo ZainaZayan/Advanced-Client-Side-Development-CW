@@ -5,7 +5,7 @@ import lunch from '../assets/lunch.webp'
 import snack from '../assets/snack.webp'
 import type { Category } from '../types/recipe'
 
-/** A picture for each category, also used for recipes without a photo. */
+// a picture for each category, also used for recipes without a photo
 export const CATEGORY_IMAGES: Record<Category, { src: string; alt: string }> = {
   Breakfast: { src: breakfast, alt: 'Breakfast category: a bowl of yoghurt with fruit and oats' },
   Lunch: { src: lunch, alt: 'Lunch category: a rice bowl with chicken and vegetables' },

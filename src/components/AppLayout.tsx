@@ -11,7 +11,7 @@ function AppLayout() {
   const mainRef = useRef<HTMLElement>(null)
   const lastPathname = useRef(pathname)
 
-  // A new page starts at the top with focus on its content, as a full page load would.
+  // when the page changes, go back to the top and move the keyboard focus to the new page
   useEffect(() => {
     if (lastPathname.current !== pathname) {
       lastPathname.current = pathname
@@ -20,7 +20,7 @@ function AppLayout() {
     }
   }, [pathname])
 
-  // The login page says "You are logged out." Opening any other page clears that message.
+  // the login page says "You are logged out.", opening any other page clears that message
   useEffect(() => {
     if (pathname !== '/login') {
       setJustLoggedOut(false)
@@ -29,7 +29,7 @@ function AppLayout() {
 
   return (
     <div className="d-flex flex-column min-vh-100">
-      {/* A button, because HashRouter would treat a #main link as a page address. */}
+      {/* a button and not a link, because hashrouter would think #main is a page */}
       <button
         type="button"
         className="btn btn-light visually-hidden-focusable skip-button"
@@ -42,6 +42,7 @@ function AppLayout() {
       </header>
       <DataNotice />
       <main ref={mainRef} tabIndex={-1} className="container py-4">
+        {/* the current page goes here */}
         <Outlet />
       </main>
       <Footer />

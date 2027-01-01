@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import App from '../App'
 import { AuthProvider } from '../context/AuthProvider'
 
-/** Renders the whole application at one address, with its own empty cache. */
+// opens the whole app at one address, with nothing saved from other tests
 export function renderApp(path: string) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } })
 

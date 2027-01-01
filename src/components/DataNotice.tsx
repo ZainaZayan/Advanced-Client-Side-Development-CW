@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+// tells people their changes wont be saved, they can close it
 function DataNotice() {
   const [visible, setVisible] = useState(true)
 

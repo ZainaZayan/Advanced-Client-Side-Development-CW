@@ -11,7 +11,7 @@ interface RecipeResultsProps {
   emptyMessage?: string
 }
 
-/** Shows a list of recipes, or whether it is loading, has failed or is empty. */
+// shows the recipes, or a message if its loading, went wrong or is empty
 function RecipeResults({
   recipes,
   loading,

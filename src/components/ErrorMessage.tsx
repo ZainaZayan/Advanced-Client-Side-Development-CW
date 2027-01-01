@@ -5,7 +5,7 @@ interface ErrorMessageProps {
 
 function ErrorMessage({ message, onRetry }: ErrorMessageProps) {
   function handleRetry() {
-    // The button disappears while loading, so move keyboard focus to the page content.
+    // the button goes away while loading, so move the keyboard focus to the page
     document.querySelector('main')?.focus()
     onRetry()
   }

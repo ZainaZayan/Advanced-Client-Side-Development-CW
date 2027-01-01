@@ -7,6 +7,7 @@ import './App.css'
 import App from './App.tsx'
 import { AuthProvider } from './context/AuthProvider.tsx'
 
+// keep data fresh for 30 seconds, and try once more if loading fails
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: false },

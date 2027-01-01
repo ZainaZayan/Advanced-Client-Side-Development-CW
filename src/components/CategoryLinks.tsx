@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { CATEGORIES } from '../types/recipe'
 import { CATEGORY_IMAGES } from '../utils/categoryImages'
 
-/** One link for each category. Each opens the recipes page with only that category. */
+// one link for each category, it opens the recipes page with only that category
 function CategoryLinks() {
   return (
     <ul className="category-links">

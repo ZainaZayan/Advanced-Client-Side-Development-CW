@@ -6,6 +6,7 @@ interface RecipeImageProps {
 }
 
 function RecipeImage({ recipe }: RecipeImageProps) {
+  // start with the category picture, then use the recipes own photo if it has one
   let { src, alt } = CATEGORY_IMAGES[recipe.category]
 
   if (recipe.image) {

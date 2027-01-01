@@ -1,6 +1,6 @@
 import type { Recipe } from '../types/recipe'
 
-/** Small, predictable recipes for tests. */
+// small recipes just for the tests
 export const testRecipes: Recipe[] = [
   {
     id: 1,

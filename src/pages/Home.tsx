@@ -9,7 +9,7 @@ import { APP_NAME } from '../utils/appName'
 import { totalMinutes } from '../utils/totalMinutes'
 
 const QUICK_RECIPE_COUNT = 3
-// The recipes shown as a fan of cards at the top: pancakes, nasi goreng and tres leches.
+// the 3 cards at the top: pancakes, nasi goreng and tres leches
 const FAN_RECIPE_IDS = [1, 5, 9]
 
 function Home() {
@@ -18,6 +18,7 @@ function Home() {
   const { session } = useAuth()
   const greeting = session ? `Hi ${session.name}! ` : ''
   const fanRecipes = recipes.filter((recipe) => FAN_RECIPE_IDS.includes(recipe.id))
+  // sort a copy by time, then take the quickest 3
   const quickRecipes = [...recipes]
     .sort((a, b) => totalMinutes(a) - totalMinutes(b))
     .slice(0, QUICK_RECIPE_COUNT)

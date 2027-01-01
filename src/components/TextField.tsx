@@ -9,6 +9,7 @@ interface TextFieldProps {
   onBlur: () => void
 }
 
+// a label, a text box and its error message, all together
 function TextField({
   id,
   label,
@@ -19,6 +20,7 @@ function TextField({
   onChange,
   onBlur,
 }: TextFieldProps) {
+  // links the error message to the input, so screen readers read it out
   const errorId = `${id}-error`
 
   return (
