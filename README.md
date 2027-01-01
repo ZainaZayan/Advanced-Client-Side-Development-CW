@@ -84,7 +84,7 @@ The recipes are in `public/data/recipes.json`, which is a list of 12 recipes. Th
 | `prepMinutes`, `cookMinutes` | number | In minutes. The app adds them up for the total time |
 | `servings` | number | How many people it feeds |
 | `ingredients`, `steps` | list of text | In the order they are shown |
-| `image` | text | Optional. A drawing in `public/images/`. Recipes without one show the picture for their category |
+| `image` | text | Optional. A picture in `public/images/`. Recipes without one show the picture for their category |
 
 The app can't write to this file, so changes are lost when the page is refreshed. The app tells the user this.
 
