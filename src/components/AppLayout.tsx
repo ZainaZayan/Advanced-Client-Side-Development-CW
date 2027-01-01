@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth'
 import DataNotice from './DataNotice'
 import Footer from './Footer'
 import Navbar from './Navbar'
 
 function AppLayout() {
   const { pathname } = useLocation()
+  const { setJustLoggedOut } = useAuth()
   const mainRef = useRef<HTMLElement>(null)
   const lastPathname = useRef(pathname)
 
@@ -17,6 +19,13 @@ function AppLayout() {
       mainRef.current?.focus({ preventScroll: true })
     }
   }, [pathname])
+
+  // The login page says "You are logged out." Opening any other page clears that message.
+  useEffect(() => {
+    if (pathname !== '/login') {
+      setJustLoggedOut(false)
+    }
+  }, [pathname, setJustLoggedOut])
 
   return (
     <div className="d-flex flex-column min-vh-100">
