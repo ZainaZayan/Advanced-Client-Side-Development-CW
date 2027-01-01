@@ -57,7 +57,7 @@ Anyone can browse. Signed-in users can add, edit and delete. Recording an owner 
 
 **Change to question 2:** with one picture per category, some did not match the food, such as a bowl of soup on a salad. The 12 recipes in the file now each have their own drawing, made for this project. Recipes added by users have no `image` and show the picture for their category.
 
-**Change on 1 January 2027:** the student chose 11 dishes and photos for 10 of them. These replaced 11 of the first 12 recipes. The salad and the cookies use drawings.
+**Change on 1 January 2027:** the student chose 11 dishes and their photos. These replaced 11 of the first 12 recipes. The salad still uses a drawing.
 
 Total time is calculated from the two times, not stored, so the two can never disagree.
 
