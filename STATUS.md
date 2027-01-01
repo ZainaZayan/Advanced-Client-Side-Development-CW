@@ -207,4 +207,5 @@ Days 1 and 2 were built on `develop`, which is no longer used.
 - Changed to one branch for each part, and merged days 1 and 2 into `main`.
 - Brought back the "You are logged out" message on the `logout-message` branch, with `useState` in `AuthProvider`.
 - Swapped the category drawings for five pictures the student chose, on the `category-pictures` branch.
+- Put all five category pictures on the same cream and pink background, with more space around the food and a mild outline around each card.
 - Still to do: find out where the photos and category pictures came from and credit them in the README.
