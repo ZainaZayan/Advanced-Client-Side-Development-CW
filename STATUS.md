@@ -35,7 +35,7 @@ Read this file first, whichever account or computer you are working from. It say
 | D9 | Package versions | **Decided: current releases, TypeScript 6.0** (2026-12-31) | docs/05-taught-methods.md |
 | D10 | Deployment method: gh-pages package or GitHub Actions | **Decided: gh-pages package** (2026-12-31) | docs/05-taught-methods.md |
 | D11 | Look of the site and home page | **Decided: warmer recipe box look, card fan and category links** (2027-01-01) | docs/07-look-and-home-page-study.md |
-| D12 | Name of the website | Waiting for the student. It is set in `src/utils/appName.ts`, `index.html` and the README | docs/07-look-and-home-page-study.md |
+| D12 | Name of the website | **Decided: Pinch & Simmer** (student, 2027-01-01). Set in `src/utils/appName.ts`, `index.html` and the README | docs/07-look-and-home-page-study.md |
 
 ## Plan
 

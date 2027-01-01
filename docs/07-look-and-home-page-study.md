@@ -33,4 +33,4 @@ Young Serif, from the `@fontsource/young-serif` package (SIL Open Font License).
 
 ## Name
 
-Still to be chosen by the student. The app reads it from `src/utils/appName.ts`. `index.html` and the README title must be changed at the same time.
+Pinch & Simmer, chosen by the student on 1 January 2027. The app reads it from `src/utils/appName.ts`. `index.html` and the README title must be changed at the same time.
