@@ -13,7 +13,7 @@ interface LoginLocationState {
 }
 
 function Login() {
-  const { session, login } = useAuth()
+  const { session, justLoggedOut, login } = useAuth()
   const location = useLocation()
   const { from = '/', message } = (location.state ?? {}) as LoginLocationState
 
@@ -52,6 +52,11 @@ function Login() {
   return (
     <div className="login-page">
       <PageHeader title="Log in" description="Log in to save your favourite recipes." />
+      {justLoggedOut && !message && (
+        <p className="login-message" role="status">
+          You are logged out.
+        </p>
+      )}
       {message && (
         <p className="login-message" role="status">
           {message}

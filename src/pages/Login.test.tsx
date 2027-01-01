@@ -119,7 +119,21 @@ describe('Protected pages', () => {
     await user.click(screen.getByRole('button', { name: 'Log out' }))
 
     expect(screen.getByRole('heading', { level: 1, name: 'Log in' })).toBeInTheDocument()
+    expect(screen.getByText('You are logged out.')).toBeInTheDocument()
     expect(localStorage).toHaveLength(0)
     expect(screen.getByRole('link', { name: 'Log in' })).toBeInTheDocument()
+  })
+
+  it('stops saying the user is logged out once they open another page', async () => {
+    const user = userEvent.setup()
+    logIn()
+    renderApp('/favourites')
+    await user.click(screen.getByRole('button', { name: 'Log out' }))
+
+    await user.click(screen.getByRole('link', { name: 'Recipes' }))
+    await user.click(screen.getByRole('link', { name: 'Log in' }))
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Log in' })).toBeInTheDocument()
+    expect(screen.queryByText('You are logged out.')).not.toBeInTheDocument()
   })
 })
