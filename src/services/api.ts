@@ -1,6 +1,6 @@
 /** A failed request, with the HTTP status when the server gave one. */
 export class ApiError extends Error {
-  readonly status?: number
+  status?: number
 
   constructor(message: string, status?: number) {
     super(message)

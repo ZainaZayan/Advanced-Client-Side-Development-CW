@@ -16,7 +16,7 @@ export function useRecipe(idParam: string | undefined) {
 
   return {
     recipe: query.data,
-    loading: query.isFetching && !query.data,
+    loading: validId && query.isPending,
     notFound: !validId || (query.error instanceof ApiError && query.error.status === 404),
     error: query.error?.message ?? '',
     retry: () => void query.refetch(),

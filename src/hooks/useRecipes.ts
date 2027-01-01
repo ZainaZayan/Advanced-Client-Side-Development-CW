@@ -7,8 +7,7 @@ export function useRecipes() {
 
   return {
     recipes: query.data ?? [],
-    // Also true while trying again after a failure.
-    loading: query.isFetching && !query.data,
+    loading: query.isPending,
     error: query.error?.message ?? '',
     retry: () => void query.refetch(),
   }
