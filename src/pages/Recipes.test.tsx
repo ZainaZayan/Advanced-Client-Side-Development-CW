@@ -33,7 +33,7 @@ describe('Recipes page', () => {
   it('goes back from one category to every recipe', async () => {
     const user = userEvent.setup()
     vi.spyOn(recipeService, 'list').mockResolvedValue(testRecipes)
-    renderApp('/recipes?category=Lunch')
+    renderApp('/recipes/category/Lunch')
     expect(await screen.findAllByRole('article')).toHaveLength(1)
 
     await user.click(screen.getByRole('link', { name: 'Show all recipes' }))
@@ -43,14 +43,14 @@ describe('Recipes page', () => {
 
   it('says when a category has no recipes', async () => {
     vi.spyOn(recipeService, 'list').mockResolvedValue(testRecipes)
-    renderApp('/recipes?category=Snack')
+    renderApp('/recipes/category/Snack')
 
     expect(await screen.findByText('There are no snack recipes yet.')).toBeInTheDocument()
   })
 
   it('shows every recipe when the category in the address is not a real one', async () => {
     vi.spyOn(recipeService, 'list').mockResolvedValue(testRecipes)
-    renderApp('/recipes?category=Brunch')
+    renderApp('/recipes/category/Brunch')
 
     expect(await screen.findAllByRole('article')).toHaveLength(2)
   })

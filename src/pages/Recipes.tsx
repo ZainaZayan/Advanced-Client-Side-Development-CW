@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
 import RecipeResults from '../components/RecipeResults'
 import { useRecipes } from '../hooks/useRecipes'
@@ -6,9 +6,9 @@ import { CATEGORIES } from '../types/recipe'
 
 function Recipes() {
   const { recipes, loading, error, retry } = useRecipes()
-  // The category comes from the address, for example /recipes?category=Lunch.
-  const [searchParams] = useSearchParams()
-  const category = CATEGORIES.find((name) => name === searchParams.get('category'))
+  // The category comes from the address, for example /recipes/category/Lunch.
+  const params = useParams()
+  const category = CATEGORIES.find((name) => name === params.category)
   const shownRecipes = category
     ? recipes.filter((recipe) => recipe.category === category)
     : recipes

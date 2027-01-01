@@ -14,6 +14,7 @@ function App() {
       <Route element={<AppLayout />}>
         <Route index element={<Home />} />
         <Route path="recipes" element={<Recipes />} />
+        <Route path="recipes/category/:category" element={<Recipes />} />
         <Route path="recipes/:id" element={<RecipeDetail />} />
         <Route path="login" element={<Login />} />
         <Route element={<RequireAuth />}>
