@@ -4,6 +4,7 @@ import { recipeService } from './services/recipeService'
 import { logIn } from './test/logIn'
 import { testRecipes } from './test/recipes'
 import { renderApp } from './test/renderApp'
+import { APP_NAME } from './utils/appName'
 
 beforeEach(() => {
   vi.spyOn(recipeService, 'list').mockResolvedValue(testRecipes)
@@ -17,10 +18,10 @@ describe('App routes', () => {
   it('shows the home page inside the shared layout', () => {
     renderApp('/')
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Recipe Collection' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Pick a card, any card.' })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()
-    expect(document.title).toBe('Recipe Collection')
+    expect(document.title).toBe(APP_NAME)
   })
 
   it('opens another page and moves focus to its content', async () => {
@@ -31,7 +32,7 @@ describe('App routes', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Recipes' })).toBeInTheDocument()
     expect(screen.getByRole('main')).toHaveFocus()
-    expect(document.title).toBe('Recipes | Recipe Collection')
+    expect(document.title).toBe(`Recipes | ${APP_NAME}`)
   })
 
   it('shows a not-found page with a way back for an unknown address', async () => {
@@ -41,7 +42,7 @@ describe('App routes', () => {
 
     await user.click(screen.getByRole('link', { name: 'Go to the home page' }))
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Recipe Collection' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Pick a card, any card.' })).toBeInTheDocument()
   })
 
   it('lets keyboard users skip the menu', async () => {
@@ -74,6 +75,17 @@ describe('App routes', () => {
       'Recipe 20',
       'Recipe 40',
     ])
+  })
+
+  it('opens the recipes of one category from the home page', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+
+    await user.click(screen.getByRole('link', { name: 'Dessert' }))
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Dessert recipes' })).toBeInTheDocument()
+    expect(await screen.findAllByRole('article')).toHaveLength(1)
+    expect(screen.getByRole('link', { name: 'Test Cake' })).toBeInTheDocument()
   })
 
   it('says on the home page when there are no recipes', async () => {

@@ -4,6 +4,7 @@ import { ApiError } from '../services/api'
 import { recipeService } from '../services/recipeService'
 import { testRecipes } from '../test/recipes'
 import { renderApp } from '../test/renderApp'
+import { APP_NAME } from '../utils/appName'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -22,7 +23,7 @@ describe('Recipe page', () => {
     expect(get).toHaveBeenCalledWith(1)
     expect(screen.getByText('Salt')).toBeInTheDocument()
     expect(screen.getByText('Boil the water.')).toBeInTheDocument()
-    expect(document.title).toBe('Test Soup | Recipe Collection')
+    expect(document.title).toBe(`Test Soup | ${APP_NAME}`)
   })
 
   it('says when the recipe does not exist and links back to the list', async () => {

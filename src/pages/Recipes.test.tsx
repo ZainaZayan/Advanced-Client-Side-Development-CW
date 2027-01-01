@@ -30,6 +30,31 @@ describe('Recipes page', () => {
     expect(await screen.findByText('There are no recipes yet.')).toBeInTheDocument()
   })
 
+  it('goes back from one category to every recipe', async () => {
+    const user = userEvent.setup()
+    vi.spyOn(recipeService, 'list').mockResolvedValue(testRecipes)
+    renderApp('/recipes?category=Lunch')
+    expect(await screen.findAllByRole('article')).toHaveLength(1)
+
+    await user.click(screen.getByRole('link', { name: 'Show all recipes' }))
+
+    expect(screen.getAllByRole('article')).toHaveLength(2)
+  })
+
+  it('says when a category has no recipes', async () => {
+    vi.spyOn(recipeService, 'list').mockResolvedValue(testRecipes)
+    renderApp('/recipes?category=Snack')
+
+    expect(await screen.findByText('There are no snack recipes yet.')).toBeInTheDocument()
+  })
+
+  it('shows every recipe when the category in the address is not a real one', async () => {
+    vi.spyOn(recipeService, 'list').mockResolvedValue(testRecipes)
+    renderApp('/recipes?category=Brunch')
+
+    expect(await screen.findAllByRole('article')).toHaveLength(2)
+  })
+
   it('shows an error and loads the recipes when the user tries again', async () => {
     const user = userEvent.setup()
     vi.spyOn(recipeService, 'list')

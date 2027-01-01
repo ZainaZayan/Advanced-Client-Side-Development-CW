@@ -1,11 +1,9 @@
 import { Link, useParams } from 'react-router-dom'
-import CategoryTab from '../components/CategoryTab'
 import ErrorMessage from '../components/ErrorMessage'
-import FavouriteButton from '../components/FavouriteButton'
 import LoadingMessage from '../components/LoadingMessage'
 import PageHeader from '../components/PageHeader'
 import RecipeFacts from '../components/RecipeFacts'
-import RecipeImage from '../components/RecipeImage'
+import RecipePhoto from '../components/RecipePhoto'
 import { useRecipe } from '../hooks/useRecipe'
 
 function RecipeDetail() {
@@ -45,12 +43,8 @@ function RecipeDetail() {
       </p>
       <div className="row g-4 mb-4">
         <div className="col-md-5">
-          <div className="card-top">
-            <CategoryTab category={recipe.category} />
-            <FavouriteButton recipe={recipe} />
-          </div>
           <div className="index-card">
-            <RecipeImage recipe={recipe} />
+            <RecipePhoto recipe={recipe} />
           </div>
         </div>
         <div className="col-md-7">

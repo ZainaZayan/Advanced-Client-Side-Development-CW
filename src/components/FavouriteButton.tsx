@@ -33,8 +33,8 @@ function FavouriteButton({ recipe }: FavouriteButtonProps) {
       aria-pressed={isFavourite}
       onClick={handleClick}
     >
-      <span aria-hidden="true">{isFavourite ? '♥' : '♡'}</span> Save
-      <span className="visually-hidden"> {recipe.title}</span>
+      <span aria-hidden="true">{isFavourite ? '♥' : '♡'}</span>
+      <span className="visually-hidden">Save {recipe.title}</span>
     </button>
   )
 }
