@@ -5,6 +5,7 @@ import { HashRouter } from 'react-router-dom'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './App.css'
 import App from './App.tsx'
+import { AuthProvider } from './context/AuthProvider.tsx'
 import { createQueryClient } from './services/queryClient.ts'
 
 const queryClient = createQueryClient()
@@ -13,7 +14,9 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <HashRouter>
-        <App />
+        <AuthProvider>
+          <App />
+        </AuthProvider>
       </HashRouter>
     </QueryClientProvider>
   </StrictMode>,
