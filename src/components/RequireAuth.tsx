@@ -7,13 +7,7 @@ function RequireAuth() {
   const { pathname } = useLocation()
 
   if (!session) {
-    return (
-      <Navigate
-        to="/login"
-        state={{ from: pathname, message: 'Please log in to see that page.' }}
-        replace
-      />
-    )
+    return <Navigate to="/login" state={{ from: pathname }} replace />
   }
 
   return <Outlet />

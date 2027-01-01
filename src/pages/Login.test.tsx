@@ -77,7 +77,6 @@ describe('Protected pages', () => {
     const user = userEvent.setup()
     renderApp('/favourites')
     expect(screen.getByRole('heading', { level: 1, name: 'Log in' })).toBeInTheDocument()
-    expect(screen.getByText('Please log in to see that page.')).toBeInTheDocument()
 
     await user.type(screen.getByLabelText('Email'), DEMO_ACCOUNT.email)
     await user.type(screen.getByLabelText('Password'), DEMO_ACCOUNT.password)
@@ -120,7 +119,6 @@ describe('Protected pages', () => {
     await user.click(screen.getByRole('button', { name: 'Log out' }))
 
     expect(screen.getByRole('heading', { level: 1, name: 'Log in' })).toBeInTheDocument()
-    expect(screen.getByText('You are logged out.')).toBeInTheDocument()
     expect(localStorage).toHaveLength(0)
     expect(screen.getByRole('link', { name: 'Log in' })).toBeInTheDocument()
   })

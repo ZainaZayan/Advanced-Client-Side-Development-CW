@@ -1,4 +1,4 @@
-import { startTransition, useState } from 'react'
+import { useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { useFavouritesStore } from '../store/favouritesStore'
@@ -22,11 +22,8 @@ function Navbar() {
 
   function handleLogout() {
     closeMenu()
-    // Does both in one go, so a protected page can't redirect in between.
-    startTransition(() => {
-      logout()
-      navigate('/login', { state: { message: 'You are logged out.' } })
-    })
+    logout()
+    navigate('/login', { replace: true })
   }
 
   return (

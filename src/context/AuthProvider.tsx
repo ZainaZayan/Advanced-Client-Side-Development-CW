@@ -10,6 +10,7 @@ interface AuthProviderProps {
 export function AuthProvider({ children }: AuthProviderProps) {
   // Picks up the saved session, so a refresh doesn't log the user out.
   const [session, setSession] = useState(authService.getSession)
+  const clearFavourites = useFavouritesStore((state) => state.clearFavourites)
 
   async function login(email: string, password: string) {
     setSession(await authService.login(email, password))
@@ -17,18 +18,20 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   function logout() {
     authService.logout()
-    useFavouritesStore.getState().clearFavourites()
     setSession(null)
   }
 
-  // Logs the user out when the token runs out.
+  // Logged out: forget the favourites. Logged in: log out when the token runs out.
   useEffect(() => {
     if (!session) {
+      clearFavourites()
       return
     }
     const timer = setTimeout(logout, session.expiresAt - Date.now())
     return () => clearTimeout(timer)
-  }, [session])
+  }, [session, clearFavourites])
 
-  return <AuthContext value={{ session, login, logout }}>{children}</AuthContext>
+  return (
+    <AuthContext.Provider value={{ session, login, logout }}>{children}</AuthContext.Provider>
+  )
 }
