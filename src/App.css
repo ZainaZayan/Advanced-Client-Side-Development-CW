@@ -1,3 +1,4 @@
+/* our colours and heading font, change them here and the whole site changes */
 :root {
   --ink: #1f2a44;
   --tomato: #c81e3a;
@@ -20,7 +21,7 @@ h3,
   font-weight: 400;
 }
 
-/* Bootstrap gives these its own faint focus style, so they are named here too */
+/* bootstrap has its own faint outline for these, so they are listed here too */
 :focus-visible,
 .btn:focus-visible,
 .btn-close:focus-visible,
@@ -31,12 +32,12 @@ h3,
   box-shadow: none;
 }
 
-/* Focus is moved here by code after navigation, so it needs no outline. */
+/* our code moves the focus here when the page changes, so it needs no outline */
 main:focus {
   outline: none;
 }
 
-/* Buttons */
+/* buttons */
 .btn-primary {
   --bs-btn-bg: var(--butter);
   --bs-btn-color: var(--ink);
@@ -61,7 +62,7 @@ main:focus {
   left: 0.5rem;
 }
 
-/* Tablecloth check along the top and bottom of every page */
+/* the red checked tablecloth at the top and bottom of every page */
 .app-navbar::before,
 .app-footer::before {
   content: '';
@@ -74,7 +75,7 @@ main:focus {
     #fff;
 }
 
-/* Menu */
+/* menu */
 .app-navbar {
   --bs-navbar-color: var(--ink);
   --bs-navbar-hover-color: var(--ink);
@@ -98,7 +99,7 @@ main:focus {
   text-decoration: underline;
 }
 
-/* The current page looks like it was marked with a highlighter pen */
+/* makes the current page look highlighted with a yellow pen */
 .app-navbar .nav-link.active {
   font-weight: 700;
   background: linear-gradient(transparent 45%, var(--butter) 45% 85%, transparent 85%);
@@ -115,7 +116,7 @@ main:focus {
   padding-bottom: 1rem;
 }
 
-/* Home page */
+/* home page */
 .home-title {
   max-width: 7em;
   font-size: 2.5rem;
@@ -127,7 +128,7 @@ main:focus {
   }
 }
 
-/* Three cards held out like playing cards */
+/* 3 cards held out like playing cards */
 .card-fan {
   display: flex;
   justify-content: center;
@@ -152,7 +153,7 @@ main:focus {
   transform: translateY(1rem) rotate(8deg);
 }
 
-/* The card being pointed at comes to the front */
+/* the card you point at comes to the front */
 .card-fan li:hover,
 .card-fan li:focus-within {
   z-index: 2;
@@ -178,6 +179,7 @@ main:focus {
   line-height: 1.2;
 }
 
+/* category pictures on the home page */
 .category-links {
   display: flex;
   flex-wrap: wrap;
@@ -213,7 +215,7 @@ main:focus {
   margin-bottom: 0.5rem;
 }
 
-/* One colour for each category */
+/* one colour for each category */
 .tab-breakfast {
   background-color: #fbd58f;
 }
@@ -234,7 +236,7 @@ main:focus {
   background-color: #e3cdec;
 }
 
-/* Cards, made to look like the ones in a recipe box */
+/* cards that look like the ones in a recipe box */
 .index-card {
   overflow: hidden;
   border: 1px solid var(--rule);
@@ -242,7 +244,7 @@ main:focus {
   background-color: #fff;
 }
 
-/* Lines up the facts at the bottom of cards that sit side by side */
+/* keeps the facts at the bottom, so cards next to each other line up */
 .recipe-card,
 .card-text-area {
   display: flex;
@@ -278,7 +280,7 @@ main:focus {
   position: relative;
 }
 
-/* Crops photos of any shape to the same size */
+/* crops every photo to the same shape */
 .recipe-image {
   display: block;
   width: 100%;
@@ -287,7 +289,7 @@ main:focus {
   object-fit: cover;
 }
 
-/* The divider tab, sticking up over the bottom of the photo */
+/* the category tab, sitting on the bottom of the photo */
 .card-tab {
   position: absolute;
   bottom: 0;
@@ -297,7 +299,7 @@ main:focus {
   font-weight: 700;
 }
 
-/* Sits above the link that covers the whole card */
+/* sits above the link that covers the whole card, so it can be clicked */
 .favourite-button {
   position: absolute;
   z-index: 2;
@@ -319,7 +321,7 @@ main:focus {
   background-color: var(--butter);
 }
 
-/* The red line under the title, like a real index card */
+/* the red line under the title, like a real index card */
 .card-heading {
   padding-bottom: 0.5rem;
   border-bottom: 2px solid var(--tomato);
@@ -342,7 +344,7 @@ main:focus {
   font-weight: 700;
 }
 
-/* Recipe page */
+/* recipe page */
 .ingredient-list {
   margin: 0;
   padding: 0;
@@ -376,7 +378,7 @@ main:focus {
   line-height: 1;
 }
 
-/* Login page */
+/* login page */
 .login-page {
   max-width: 32rem;
   margin-inline: auto;
