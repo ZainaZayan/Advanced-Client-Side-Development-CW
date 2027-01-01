@@ -186,4 +186,5 @@ On day 5, once `develop` is merged into `main`, remove `-b develop` from the REA
 - Later the same day: swapped all 12 recipes for dishes the student chose, each with its own photo.
 - Gave the site a warmer look from pictures the student liked, after checking each idea (docs/07-look-and-home-page-study.md): cream page, serif headings, bigger photos with the heart on top, three recipe cards fanned out on the home page, and a link for each category.
 - A category link opens `/recipes?category=Lunch`. The day 4 filters should use the same address.
+- For day 4, after the search and filters: a simple "What's in your kitchen?", where you pick ingredients and see the recipes that use them. Plain array methods, no ranking.
 - Still to do: find out where the photos came from and credit them in the README.

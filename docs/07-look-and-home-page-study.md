@@ -17,7 +17,7 @@ Written on 1 January 2027, before changing the design. The student shared three 
 | Category buttons | Used, with our own drawings | Plain links built with `map` |
 | Big photos with a heart on top | Used | Same button as before, moved with CSS |
 | Search box | Day 4 | Already planned with the filters |
-| Search by ingredients you have, with ranking | Not used | Needs its own matching logic, and the brief does not ask for it |
+| "What's in your kitchen?" | Day 4, a simple version | Pick ingredients from a list and see the recipes that use them, with `filter`, `some` and `includes`. No ranking. The search and filters come first |
 | Sliding carousel | Not used | Hard to make accessible without extra code |
 | App-style menu along the bottom | Not used | A second menu with the same links as the one at the top |
 
