@@ -1,18 +1,23 @@
 import { startTransition, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
-
-const LINKS = [
-  { to: '/', label: 'Home' },
-  { to: '/recipes', label: 'Recipes' },
-  { to: '/favourites', label: 'Favourites' },
-]
+import { useFavouritesStore } from '../store/favouritesStore'
 
 function Navbar() {
   const [open, setOpen] = useState(false)
   const { session, logout } = useAuth()
+  const favouriteCount = useFavouritesStore((state) => state.favouriteIds.length)
   const navigate = useNavigate()
   const closeMenu = () => setOpen(false)
+
+  const links = [
+    { to: '/', label: 'Home' },
+    { to: '/recipes', label: 'Recipes' },
+    {
+      to: '/favourites',
+      label: favouriteCount > 0 ? `Favourites (${favouriteCount})` : 'Favourites',
+    },
+  ]
 
   function handleLogout() {
     closeMenu()
@@ -40,7 +45,7 @@ function Navbar() {
         </button>
         <div id="main-menu" className={`collapse navbar-collapse ${open ? 'show' : ''}`}>
           <ul className="navbar-nav ms-auto">
-            {LINKS.map((link) => (
+            {links.map((link) => (
               <li key={link.to} className="nav-item">
                 <NavLink className="nav-link" to={link.to} end={link.to === '/'} onClick={closeMenu}>
                   {link.label}
