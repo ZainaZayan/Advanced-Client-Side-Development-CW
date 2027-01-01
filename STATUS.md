@@ -180,3 +180,6 @@ On day 5, once `develop` is merged into `main`, remove `-b develop` from the REA
 - Check against the brief and lecture notes: keyboard focus kept when a card leaves the favourites page, and a greeting that uses the logged-in name.
 - Check against the marking scheme (criteria 6 and 7): token storage, XSS risk and the choice of state explained in the README.
 - For day 3: the service should refuse to add, edit or delete without a valid session, deleting a recipe should also take it out of the favourites, and the add and edit routes go inside `RequireAuth`.
+
+- Later the same day: swapped 11 recipes for dishes the student chose, with their photos (10 photos so far). The chocolate chip cookies and the chickpea salad still use drawings.
+- Still to do: find out where the photos came from and credit them in the README, and get a cookie photo.
