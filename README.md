@@ -1,4 +1,4 @@
-# Recipe Collection
+# Pinch & Simmer
 
 A responsive single page application for browsing, adding and managing recipes. Built with React and TypeScript.
 
