@@ -20,10 +20,8 @@ export async function request<T>(path: string): Promise<T> {
 
   // fetch only rejects on network failure, so an error status is checked here.
   if (!response.ok) {
-    throw new ApiError(
-      `The data could not be loaded (error ${response.status}). Please try again.`,
-      response.status,
-    )
+    // No status is passed on, because 404 would be taken to mean the recipe is missing.
+    throw new ApiError(`The data could not be loaded (error ${response.status}). Please try again.`)
   }
 
   try {
