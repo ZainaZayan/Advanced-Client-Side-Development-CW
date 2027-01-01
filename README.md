@@ -23,8 +23,37 @@ Open the address shown in the terminal, normally http://localhost:5173/Advanced-
 
 - Browse all the recipes as cards, and see the three quickest on the home page
 - Open a recipe to see its times, servings, ingredients and method
+- Log in and log out. Login lasts two hours and survives a refresh
+- Save favourite recipes and see them on a page only logged-in users can open
 - Loading, error, empty and not-found messages, with a way to try again
 - Works on phones and laptops, and with only a keyboard
+
+## Logging in
+
+This is a practice login. Don't use a real password.
+
+| Email | Password |
+|---|---|
+| `cook@example.com` | `pancakes` |
+
+### Is it secure?
+
+No, it only shows how logging in works. It does not protect anything real.
+
+- **The password is checked in the browser.** Anyone can read the code and find the password, or skip the check. A real app has to check passwords and permissions on a server.
+- **The token is kept in `localStorage`.** This keeps people logged in after a refresh, and it is simple. The risk is cross-site scripting (XSS): if an attacker gets a script to run on the page, it can read `localStorage`, copy the token and use it until it runs out.
+- **What lowers the risk here:** the token is fake and ends after two hours, the password is never saved, React escapes the text it shows, and the app never uses `dangerouslySetInnerHTML`.
+- **What a real app should do:** keep the token in an `HttpOnly`, `Secure`, `SameSite` cookie, which scripts can't read, protect against CSRF, and check every request on the server.
+- **Protected pages are only hidden.** They stop people opening a page by accident, but they are not real security.
+
+## Where the app keeps its data
+
+| Data | Kept in | Why |
+|---|---|---|
+| Recipes | TanStack Query | They are loaded from outside the app. It handles loading, errors and caching, so the same file isn't fetched on every page |
+| The logged-in user | `AuthContext` | The menu, protected pages and heart buttons all need it, and it rarely changes |
+| Favourites | Zustand | The cards, menu and favourites page share them. Only the recipe ids are kept, so recipes are never stored twice |
+| Form fields, the open menu, the closed notice | `useState` | Only one component needs each of them |
 
 ## Recipe data
 
