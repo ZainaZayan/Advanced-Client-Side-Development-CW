@@ -10,7 +10,7 @@ Read this file first, whichever account or computer you are working from. It say
 4. The coursework brief (5COSC026W CW1, 2026/27) is the source of truth. Check every change against it.
 5. Commit every change with a short, clear message. Update this log at the end of every session.
 6. Keep the code simple, close to the lecture style, so it is easy to learn from.
-7. Keep the recipe box look: index cards with category tabs, a red checked tablecloth strip, navy text, yellow highlights. Colours are at the top of `src/App.css`.
+7. Keep the recipe box look: cream page, white recipe cards with a coloured category tab, a red checked tablecloth strip, navy text, yellow highlights and Young Serif headings. Colours are at the top of `src/App.css`.
 
 ## Where we are
 
@@ -34,6 +34,8 @@ Read this file first, whichever account or computer you are working from. It say
 | D8 | Test runner: Vitest or Jest | **Decided: Vitest** (2026-12-31) | docs/05-taught-methods.md |
 | D9 | Package versions | **Decided: current releases, TypeScript 6.0** (2026-12-31) | docs/05-taught-methods.md |
 | D10 | Deployment method: gh-pages package or GitHub Actions | **Decided: gh-pages package** (2026-12-31) | docs/05-taught-methods.md |
+| D11 | Look of the site and home page | **Decided: warmer recipe box look, card fan and category links** (2027-01-01) | docs/07-look-and-home-page-study.md |
+| D12 | Name of the website | Waiting for the student. It is set in `src/utils/appName.ts`, `index.html` and the README | docs/07-look-and-home-page-study.md |
 
 ## Plan
 
@@ -76,7 +78,7 @@ For each part: build it and commit each change, check it against the brief and l
 | 8 | `useState` and Zustand | Done. Explained in the README |
 | 9 | Responsive design | Done for the current pages, full check on day 4 |
 | 10 | Accessibility | Done for the current pages, full check on day 4 |
-| 11 | Reusable components in two or more places | Done: PageHeader, RecipeResults, RecipeFacts, RecipeImage, CategoryTab, LoadingMessage, ErrorMessage |
+| 11 | Reusable components in two or more places | Done: PageHeader, RecipeResults, RecipeFacts, RecipeImage, RecipePhoto, LoadingMessage, ErrorMessage |
 | 12 | Tests | Done for the current pages, added to each day |
 | 13 | Commit history | Ongoing |
 | 14 | GitHub Pages | Live, published again each day |
@@ -182,4 +184,6 @@ On day 5, once `develop` is merged into `main`, remove `-b develop` from the REA
 - For day 3: the service should refuse to add, edit or delete without a valid session, deleting a recipe should also take it out of the favourites, and the add and edit routes go inside `RequireAuth`.
 
 - Later the same day: swapped all 12 recipes for dishes the student chose, each with its own photo.
+- Gave the site a warmer look from pictures the student liked, after checking each idea (docs/07-look-and-home-page-study.md): cream page, serif headings, bigger photos with the heart on top, three recipe cards fanned out on the home page, and a link for each category.
+- A category link opens `/recipes?category=Lunch`. The day 4 filters should use the same address.
 - Still to do: find out where the photos came from and credit them in the README.
