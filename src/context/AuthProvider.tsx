@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { authService } from '../services/authService'
+import { useFavouritesStore } from '../store/favouritesStore'
 import { AuthContext } from './AuthContext'
 
 interface AuthProviderProps {
@@ -16,6 +17,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   function logout() {
     authService.logout()
+    useFavouritesStore.getState().clearFavourites()
     setSession(null)
   }
 
