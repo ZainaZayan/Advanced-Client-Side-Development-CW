@@ -1,0 +1,376 @@
+[
+  {
+    "id": 1,
+    "title": "Chocolate Pancakes",
+    "description": "A tall stack of cocoa pancakes with sliced banana and warm chocolate sauce.",
+    "category": "Breakfast",
+    "difficulty": "Easy",
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "servings": 4,
+    "ingredients": [
+      "200 g plain flour",
+      "40 g cocoa powder",
+      "2 tsp baking powder",
+      "3 tbsp caster sugar",
+      "1 pinch of salt",
+      "2 eggs",
+      "300 ml milk",
+      "30 g butter, melted, plus extra for the pan",
+      "100 g dark chocolate, chopped",
+      "100 ml double cream",
+      "2 bananas, sliced"
+    ],
+    "steps": [
+      "Mix the flour, cocoa, baking powder, sugar and salt in a large bowl.",
+      "Whisk the eggs, milk and melted butter together, then stir into the dry ingredients until just combined.",
+      "Melt a little butter in a non-stick pan over a medium heat.",
+      "Cook small ladles of batter for 2 minutes on each side, until puffed up and cooked through.",
+      "Warm the cream until it steams, take it off the heat and stir in the chocolate until smooth.",
+      "Stack the pancakes, add the banana and pour over the chocolate sauce."
+    ],
+    "image": "images/chocolate-pancakes.webp"
+  },
+  {
+    "id": 2,
+    "title": "Berry Waffles",
+    "description": "Crisp golden waffles piled with fresh berries and maple syrup.",
+    "category": "Breakfast",
+    "difficulty": "Easy",
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "servings": 4,
+    "ingredients": [
+      "250 g plain flour",
+      "2 tsp baking powder",
+      "2 tbsp caster sugar",
+      "1 pinch of salt",
+      "2 eggs",
+      "350 ml milk",
+      "80 g butter, melted",
+      "200 g mixed strawberries, blueberries and blackberries",
+      "Maple syrup, to serve"
+    ],
+    "steps": [
+      "Heat the waffle maker.",
+      "Mix the flour, baking powder, sugar and salt in a large bowl.",
+      "Whisk in the eggs, milk and melted butter until you have a thick batter.",
+      "Pour some batter into the waffle maker, close it and cook for about 5 minutes, until crisp and golden.",
+      "Repeat with the rest of the batter.",
+      "Top with the berries and maple syrup."
+    ],
+    "image": "images/berry-waffles.webp"
+  },
+  {
+    "id": 3,
+    "title": "Sweet Corn Soup",
+    "description": "A thick, comforting soup with sweet corn, shredded chicken and spring onions.",
+    "category": "Lunch",
+    "difficulty": "Easy",
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "servings": 4,
+    "ingredients": [
+      "1 tbsp sunflower oil",
+      "2 garlic cloves, crushed",
+      "1 tsp grated ginger",
+      "1 litre chicken stock",
+      "400 g tin of creamed sweet corn",
+      "150 g sweet corn kernels",
+      "200 g cooked chicken, shredded",
+      "2 tbsp cornflour",
+      "1 egg, beaten",
+      "3 spring onions, sliced",
+      "Salt and white pepper"
+    ],
+    "steps": [
+      "Heat the oil in a large pan and cook the garlic and ginger for 1 minute.",
+      "Add the stock, creamed corn and corn kernels, and simmer for 10 minutes.",
+      "Mix the cornflour with 3 tbsp of cold water and stir it in until the soup thickens.",
+      "Add the chicken and heat for 3 minutes, until piping hot.",
+      "Pour in the egg slowly while stirring, so that it cooks in thin ribbons.",
+      "Season with salt and white pepper, then top with the spring onions."
+    ],
+    "image": "images/sweet-corn-soup.webp"
+  },
+  {
+    "id": 4,
+    "title": "Prawn Fried Noodles",
+    "description": "Stir-fried egg noodles with juicy prawns, crunchy vegetables and a savoury soy sauce.",
+    "category": "Lunch",
+    "difficulty": "Easy",
+    "prepMinutes": 15,
+    "cookMinutes": 10,
+    "servings": 2,
+    "ingredients": [
+      "200 g dried thin egg noodles",
+      "2 tbsp sunflower oil",
+      "200 g raw king prawns, peeled",
+      "2 garlic cloves, crushed",
+      "1 red onion, sliced",
+      "100 g white cabbage, shredded",
+      "1 handful of greens, chopped",
+      "2 tbsp soy sauce",
+      "1 tbsp oyster sauce",
+      "1 tsp sesame oil"
+    ],
+    "steps": [
+      "Cook the noodles following the packet, then drain and rinse them in cold water.",
+      "Mix the soy sauce, oyster sauce and sesame oil in a small bowl.",
+      "Heat half the sunflower oil in a wok and fry the prawns for 3 minutes, until pink all the way through. Take them out.",
+      "Add the rest of the oil and stir-fry the onion, cabbage and garlic for 3 minutes.",
+      "Add the noodles, greens and sauce and toss over a high heat for 2 minutes.",
+      "Put the prawns back in, toss for 1 minute until hot, and serve straight away."
+    ],
+    "image": "images/prawn-fried-noodles.webp"
+  },
+  {
+    "id": 5,
+    "title": "Nasi Goreng",
+    "description": "Indonesian fried rice with sweet soy sauce, chilli and a fried egg on top.",
+    "category": "Lunch",
+    "difficulty": "Medium",
+    "prepMinutes": 15,
+    "cookMinutes": 15,
+    "servings": 2,
+    "ingredients": [
+      "2 tbsp sunflower oil",
+      "4 shallots, sliced",
+      "2 garlic cloves, crushed",
+      "1 red chilli, sliced",
+      "1 tsp shrimp paste",
+      "400 g cooked rice, chilled",
+      "2 tbsp sweet soy sauce",
+      "1 tbsp soy sauce",
+      "2 eggs",
+      "2 spring onions, sliced",
+      "Cucumber and tomato, sliced, to serve"
+    ],
+    "steps": [
+      "Heat half the oil in a wok and fry the shallots for 5 minutes, until golden.",
+      "Add the garlic, chilli and shrimp paste and cook for 1 minute.",
+      "Turn up the heat, add the rice and break up any lumps.",
+      "Pour in both soy sauces and stir-fry for 4 minutes, until the rice is piping hot.",
+      "Fry the eggs in the rest of the oil in a separate pan.",
+      "Serve the rice with an egg on top, the spring onions, cucumber and tomato."
+    ],
+    "image": "images/nasi-goreng.webp"
+  },
+  {
+    "id": 6,
+    "title": "Naan Roti with Prawn Masala",
+    "description": "Soft homemade naan with juicy prawns in a rich, spicy tomato sauce.",
+    "category": "Dinner",
+    "difficulty": "Hard",
+    "prepMinutes": 90,
+    "cookMinutes": 35,
+    "servings": 4,
+    "ingredients": [
+      "300 g strong white flour",
+      "1 tsp dried yeast",
+      "1 tsp sugar",
+      "150 g natural yogurt",
+      "100 ml warm water",
+      "3 tbsp sunflower oil",
+      "2 onions, finely chopped",
+      "3 garlic cloves, crushed",
+      "1 tbsp grated ginger",
+      "2 tsp garam masala",
+      "1 tsp chilli powder",
+      "1 tsp turmeric",
+      "400 g tin of chopped tomatoes",
+      "400 g raw prawns, peeled",
+      "100 ml double cream",
+      "1 handful of coriander, chopped",
+      "Salt"
+    ],
+    "steps": [
+      "Mix the flour, yeast, sugar, 1 tsp of salt, yogurt and water into a soft dough and knead for 8 minutes.",
+      "Cover the dough and leave it for 1 hour, until doubled in size.",
+      "Heat the oil in a large pan and cook the onions for 10 minutes, until golden.",
+      "Stir in the garlic, ginger and spices and cook for 1 minute.",
+      "Add the tomatoes and simmer for 12 minutes, until thick.",
+      "Divide the dough into 4, roll into ovals and cook in a very hot dry pan for 2 minutes on each side.",
+      "Add the prawns to the sauce and cook for 4 minutes, until pink all the way through.",
+      "Stir in the cream, season with salt and top with the coriander. Serve with the naan."
+    ],
+    "image": "images/naan-roti-with-prawn-masala.webp"
+  },
+  {
+    "id": 7,
+    "title": "Cheesy Baked Pasta",
+    "description": "Pasta in a creamy tomato sauce, baked until the cheese bubbles and browns.",
+    "category": "Dinner",
+    "difficulty": "Medium",
+    "prepMinutes": 15,
+    "cookMinutes": 45,
+    "servings": 6,
+    "ingredients": [
+      "400 g penne",
+      "2 tbsp olive oil",
+      "1 onion, chopped",
+      "2 garlic cloves, crushed",
+      "2 x 400 g tins of chopped tomatoes",
+      "1 tsp dried oregano",
+      "150 ml double cream",
+      "200 g mozzarella, torn",
+      "50 g hard cheese, grated",
+      "Salt and black pepper"
+    ],
+    "steps": [
+      "Heat the oven to 200°C.",
+      "Heat the oil in a large pan, soften the onion for 8 minutes, then add the garlic for 1 minute.",
+      "Add the tomatoes and oregano and simmer for 10 minutes.",
+      "Boil the pasta for 2 minutes less than the packet says, then drain.",
+      "Stir the cream and pasta into the sauce and season with salt and pepper.",
+      "Tip into a baking dish, cover with both cheeses and bake for 20 minutes, until golden."
+    ],
+    "image": "images/cheesy-baked-pasta.webp"
+  },
+  {
+    "id": 8,
+    "title": "BBQ Chicken",
+    "description": "Juicy grilled chicken breasts with a sticky, smoky barbecue glaze.",
+    "category": "Dinner",
+    "difficulty": "Medium",
+    "prepMinutes": 40,
+    "cookMinutes": 20,
+    "servings": 4,
+    "ingredients": [
+      "4 chicken breasts",
+      "150 ml tomato ketchup",
+      "3 tbsp brown sugar",
+      "2 tbsp cider vinegar",
+      "1 tbsp Worcestershire sauce",
+      "2 tsp smoked paprika",
+      "1 garlic clove, crushed",
+      "1 tbsp sunflower oil",
+      "Lettuce leaves, to serve"
+    ],
+    "steps": [
+      "Mix the ketchup, sugar, vinegar, Worcestershire sauce, paprika and garlic to make the sauce.",
+      "Put half the sauce in a small pan for later. Coat the chicken in the other half and chill for 30 minutes.",
+      "Heat the barbecue or a griddle pan to medium-high and brush it with the oil.",
+      "Cook the chicken for 7 to 8 minutes on each side, until the thickest part reaches 75°C.",
+      "Simmer the saved sauce for 3 minutes and brush it over the cooked chicken.",
+      "Rest for 5 minutes, then serve with the lettuce."
+    ],
+    "image": "images/bbq-chicken.webp"
+  },
+  {
+    "id": 9,
+    "title": "Tres Leches Cake",
+    "description": "A light sponge soaked in three kinds of milk, topped with cream and cinnamon.",
+    "category": "Dessert",
+    "difficulty": "Hard",
+    "prepMinutes": 270,
+    "cookMinutes": 30,
+    "servings": 12,
+    "ingredients": [
+      "5 eggs, separated",
+      "200 g caster sugar",
+      "150 g plain flour",
+      "2 tsp baking powder",
+      "80 ml milk",
+      "1 tsp vanilla extract",
+      "400 g tin of condensed milk",
+      "350 ml evaporated milk",
+      "150 ml whole milk",
+      "400 ml double cream",
+      "1 tsp ground cinnamon",
+      "Strawberries, to serve"
+    ],
+    "steps": [
+      "Heat the oven to 180°C and grease a 23 x 33 cm baking dish.",
+      "Beat the egg yolks with 150 g of the sugar until pale, then stir in the 80 ml of milk and the vanilla.",
+      "Fold in the flour and baking powder.",
+      "Whisk the egg whites with the rest of the sugar to soft peaks and fold them in gently.",
+      "Bake for 30 minutes, until springy, then leave to cool.",
+      "Prick the cake all over with a fork. Mix the three milks together and pour them over slowly.",
+      "Chill for at least 3 hours, so the cake soaks up the milk.",
+      "Whip the cream, spread it on top, and finish with the cinnamon and strawberries."
+    ],
+    "image": "images/tres-leches-cake.webp"
+  },
+  {
+    "id": 10,
+    "title": "Custard Jelly Pudding",
+    "description": "Strawberry jelly and smooth custard set at an angle in little glasses.",
+    "category": "Dessert",
+    "difficulty": "Medium",
+    "prepMinutes": 260,
+    "cookMinutes": 10,
+    "servings": 4,
+    "ingredients": [
+      "1 packet of strawberry jelly",
+      "500 ml milk",
+      "3 tbsp custard powder",
+      "2 tbsp caster sugar",
+      "4 strawberries, sliced"
+    ],
+    "steps": [
+      "Make the jelly with boiling water, following the packet, then leave it to cool.",
+      "Lean 4 glasses at an angle in a muffin tin and pour in the jelly.",
+      "Chill for about 3 hours, until the jelly is firm.",
+      "Mix the custard powder and sugar with a little of the milk to make a smooth paste.",
+      "Heat the rest of the milk, whisk in the paste and stir over a low heat until thick.",
+      "Leave the custard to cool, stirring now and then so that it doesn't form a skin.",
+      "Stand the glasses upright, pour in the custard and chill for 1 hour. Top with the strawberries."
+    ],
+    "image": "images/custard-jelly-pudding.webp"
+  },
+  {
+    "id": 11,
+    "title": "Chocolate Milkshake",
+    "description": "A thick, cold shake topped with whipped cream and crushed chocolate biscuits.",
+    "category": "Snack",
+    "difficulty": "Easy",
+    "prepMinutes": 10,
+    "cookMinutes": 0,
+    "servings": 2,
+    "ingredients": [
+      "500 ml chocolate ice cream",
+      "250 ml cold milk",
+      "2 tbsp chocolate sauce, plus extra for the glasses",
+      "100 ml double cream, whipped",
+      "4 chocolate biscuits, crushed"
+    ],
+    "steps": [
+      "Drizzle a little chocolate sauce inside two tall glasses.",
+      "Blend the ice cream, milk and chocolate sauce until smooth and thick.",
+      "Pour into the glasses and top with the whipped cream.",
+      "Sprinkle over the crushed biscuits and serve straight away."
+    ],
+    "image": "images/chocolate-milkshake.webp"
+  },
+  {
+    "id": 12,
+    "title": "Chocolate Chip Cookies",
+    "description": "Cookies with crisp edges, soft middles and plenty of chocolate chips.",
+    "category": "Snack",
+    "difficulty": "Easy",
+    "prepMinutes": 15,
+    "cookMinutes": 12,
+    "servings": 16,
+    "ingredients": [
+      "120 g butter, softened",
+      "100 g light brown sugar",
+      "75 g caster sugar",
+      "1 egg",
+      "1 tsp vanilla extract",
+      "200 g plain flour",
+      "Half a tsp of bicarbonate of soda",
+      "1 pinch of salt",
+      "200 g chocolate chips"
+    ],
+    "steps": [
+      "Heat the oven to 180°C and line two baking trays with baking paper.",
+      "Beat the butter and both sugars until creamy, then beat in the egg and vanilla.",
+      "Stir in the flour, bicarbonate of soda and salt, then the chocolate chips.",
+      "Roll into 16 balls and space them well apart on the trays.",
+      "Bake for 10 to 12 minutes, until golden at the edges but still soft in the middle.",
+      "Leave on the trays for 5 minutes to firm up, then move to a wire rack."
+    ],
+    "image": "images/chocolate-chip-cookies.webp"
+  }
+]
