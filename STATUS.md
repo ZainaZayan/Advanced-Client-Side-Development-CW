@@ -181,5 +181,5 @@ On day 5, once `develop` is merged into `main`, remove `-b develop` from the REA
 - Check against the marking scheme (criteria 6 and 7): token storage, XSS risk and the choice of state explained in the README.
 - For day 3: the service should refuse to add, edit or delete without a valid session, deleting a recipe should also take it out of the favourites, and the add and edit routes go inside `RequireAuth`.
 
-- Later the same day: swapped 11 recipes for dishes the student chose, with their photos (11 photos). Only the chickpea salad still uses a drawing.
+- Later the same day: swapped all 12 recipes for dishes the student chose, each with its own photo.
 - Still to do: find out where the photos came from and credit them in the README.

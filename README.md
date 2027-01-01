@@ -62,16 +62,16 @@ The recipes are in `public/data/recipes.json`, which is a list of 12 recipes. Th
 ```json
 {
   "id": 4,
-  "title": "Chickpea and Herb Salad",
-  "description": "A fresh salad with crunchy vegetables and a lemon dressing. No cooking needed.",
+  "title": "Prawn Fried Noodles",
+  "description": "Stir-fried egg noodles with juicy prawns, crunchy vegetables and a savoury soy sauce.",
   "category": "Lunch",
   "difficulty": "Easy",
   "prepMinutes": 15,
-  "cookMinutes": 0,
+  "cookMinutes": 10,
   "servings": 2,
-  "ingredients": ["400 g tin of chickpeas, drained", "Half a cucumber, diced"],
-  "steps": ["Put the chickpeas and vegetables in a large bowl.", "Add the dressing and toss well."],
-  "image": "images/chickpea-and-herb-salad.svg"
+  "ingredients": ["200 g dried thin egg noodles", "2 tbsp sunflower oil"],
+  "steps": ["Cook the noodles following the packet.", "Mix the sauces in a small bowl."],
+  "image": "images/prawn-fried-noodles.webp"
 }
 ```
 
