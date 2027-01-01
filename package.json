@@ -17,6 +17,7 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@fontsource/young-serif": "^6.0.2",
     "@hookform/resolvers": "^7.1.2",
     "@tanstack/react-query": "^5.109.0",
     "bootstrap": "^5.3.9",
