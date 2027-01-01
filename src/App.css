@@ -132,8 +132,8 @@ main:focus {
 }
 
 .card-fan li {
-  width: 36%;
-  margin-inline: -2%;
+  width: 34%;
+  margin-inline: -0.5%;
   transform: translateY(1rem) rotate(-8deg);
 }
 
@@ -166,8 +166,9 @@ main:focus {
 
 .card-fan span {
   display: block;
-  padding-top: 0.5rem;
+  padding: 0.5rem 0.25rem 0;
   font-family: var(--heading-font);
+  font-size: 0.9375rem;
   line-height: 1.2;
 }
 
