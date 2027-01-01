@@ -26,7 +26,7 @@ function RecipeImage({ recipe }: RecipeImageProps) {
   }
 
   return (
-    <img src={src} alt={alt} width={400} height={225} loading="lazy" className="recipe-image" />
+    <img src={src} alt={alt} width={400} height={300} loading="lazy" className="recipe-image" />
   )
 }
 
