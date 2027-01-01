@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
-
-const APP_NAME = 'Recipe Collection'
+import { APP_NAME } from '../utils/appName'
 
 /** Sets the browser tab title, for example "Recipes | Recipe Collection". */
 export function usePageTitle(title: string) {

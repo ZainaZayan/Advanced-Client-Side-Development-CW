@@ -2,6 +2,7 @@ import { startTransition, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { useFavouritesStore } from '../store/favouritesStore'
+import { APP_NAME } from '../utils/appName'
 
 function Navbar() {
   const [open, setOpen] = useState(false)
@@ -32,7 +33,7 @@ function Navbar() {
     <nav className="navbar navbar-expand-md app-navbar" aria-label="Main">
       <div className="container">
         <Link className="navbar-brand" to="/" onClick={closeMenu}>
-          Recipe Collection
+          {APP_NAME}
         </Link>
         <button
           type="button"
