@@ -1,14 +1,27 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { startTransition, useState } from 'react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth'
 
 const LINKS = [
   { to: '/', label: 'Home' },
   { to: '/recipes', label: 'Recipes' },
+  { to: '/favourites', label: 'Favourites' },
 ]
 
 function Navbar() {
   const [open, setOpen] = useState(false)
+  const { session, logout } = useAuth()
+  const navigate = useNavigate()
   const closeMenu = () => setOpen(false)
+
+  function handleLogout() {
+    closeMenu()
+    // Does both in one go, so a protected page can't redirect in between.
+    startTransition(() => {
+      logout()
+      navigate('/login', { state: { message: 'You are logged out.' } })
+    })
+  }
 
   return (
     <nav className="navbar navbar-expand-md app-navbar" aria-label="Main">
@@ -34,6 +47,17 @@ function Navbar() {
                 </NavLink>
               </li>
             ))}
+            <li className="nav-item">
+              {session ? (
+                <button type="button" className="nav-link" onClick={handleLogout}>
+                  Log out
+                </button>
+              ) : (
+                <NavLink className="nav-link" to="/login" onClick={closeMenu}>
+                  Log in
+                </NavLink>
+              )}
+            </li>
           </ul>
         </div>
       </div>

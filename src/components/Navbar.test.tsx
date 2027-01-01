@@ -1,12 +1,15 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
+import { AuthProvider } from '../context/AuthProvider'
 import Navbar from './Navbar'
 
 function renderNavbar(path = '/') {
   render(
     <MemoryRouter initialEntries={[path]}>
-      <Navbar />
+      <AuthProvider>
+        <Navbar />
+      </AuthProvider>
     </MemoryRouter>,
   )
 }
