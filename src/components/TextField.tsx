@@ -1,7 +1,9 @@
+import FormField from './FormField'
+
 interface TextFieldProps {
   id: string
   label: string
-  type?: 'text' | 'email' | 'password'
+  type?: 'text' | 'email' | 'password' | 'number'
   value: string
   error: string
   autoComplete?: string
@@ -9,7 +11,7 @@ interface TextFieldProps {
   onBlur: () => void
 }
 
-// a label, a text box and its error message, all together
+// a text box with its label and error message
 function TextField({
   id,
   label,
@@ -20,14 +22,8 @@ function TextField({
   onChange,
   onBlur,
 }: TextFieldProps) {
-  // links the error message to the input, so screen readers read it out
-  const errorId = `${id}-error`
-
   return (
-    <div className="mb-3">
-      <label htmlFor={id} className="form-label">
-        {label}
-      </label>
+    <FormField id={id} label={label} error={error}>
       <input
         id={id}
         type={type}
@@ -36,16 +32,12 @@ function TextField({
         autoComplete={autoComplete}
         required
         aria-invalid={error !== ''}
-        aria-describedby={error ? errorId : undefined}
+        // links the error to the box, so screen readers read it out
+        aria-describedby={error ? `${id}-error` : undefined}
         onChange={(event) => onChange(event.target.value)}
         onBlur={onBlur}
       />
-      {error && (
-        <p id={errorId} className="invalid-feedback">
-          {error}
-        </p>
-      )}
-    </div>
+    </FormField>
   )
 }
 
