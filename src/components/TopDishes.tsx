@@ -14,7 +14,7 @@ interface TopDishesProps {
 // one big dish at a time, moving in a circle: after the last one it starts again
 function TopDishes({ recipes }: TopDishesProps) {
   const [current, setCurrent] = useState(0) // the position of the dish we see now
-  const [paused, setPaused] = useState(false)
+  const [moving, setMoving] = useState(true)
 
   // % brings us back to 0 after the last dish
   const count = TOP_DISHES.length
@@ -22,13 +22,19 @@ function TopDishes({ recipes }: TopDishesProps) {
   const previous = (current + count - 1) % count
   const recipe = recipes.find((item) => item.id === TOP_DISHES[current].recipeId)
 
-  // go to the next dish after 5 seconds, unless the user pressed pause
+  // go to the next dish after 5 seconds, until the user picks one
   useEffect(() => {
-    if (!paused) {
+    if (moving) {
       const timer = setTimeout(() => setCurrent(next), SHOW_TIME)
       return () => clearTimeout(timer)
     }
-  }, [next, paused])
+  }, [next, moving])
+
+  // pressing a dot shows that dish and stops the moving, so they can look at it
+  function chooseDish(index: number) {
+    setCurrent(index)
+    setMoving(false)
+  }
 
   // App.css puts "before" on the left, "now" in the middle and "after" on the right
   function getPlace(index: number) {
@@ -52,23 +58,21 @@ function TopDishes({ recipes }: TopDishesProps) {
           </>
         )}
       </div>
-      <div className="dish-buttons">
-        <button type="button" className="btn btn-outline-dark" onClick={() => setCurrent(previous)}>
-          <span className="fs-4 lh-1" aria-hidden="true">←</span>
-          <span className="visually-hidden">Previous dish</span>
-        </button>
-        <button type="button" className="btn btn-outline-dark" onClick={() => setPaused(!paused)}>
-          {paused ? 'Play' : 'Pause'}
-        </button>
-        <button type="button" className="btn btn-outline-dark" onClick={() => setCurrent(next)}>
-          <span className="fs-4 lh-1" aria-hidden="true">→</span>
-          <span className="visually-hidden">Next dish</span>
-        </button>
-      </div>
       {/* the name is already in the text, so the pictures have an empty alt */}
       <div className="dish-pictures">
         {TOP_DISHES.map((dish, index) => (
           <img key={dish.recipeId} src={dish.picture} alt="" className={getPlace(index)} />
+        ))}
+      </div>
+      <div className="dish-dots">
+        {TOP_DISHES.map((dish, index) => (
+          <button
+            key={dish.recipeId}
+            type="button"
+            aria-label={`Show dish ${index + 1}`}
+            aria-current={index === current}
+            onClick={() => chooseDish(index)}
+          />
         ))}
       </div>
     </section>

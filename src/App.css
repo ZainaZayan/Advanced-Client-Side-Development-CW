@@ -138,7 +138,7 @@ main:focus {
 .data-notice {
   background-color: var(--ink);
   color: #fff;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 .data-notice .btn-close {
@@ -156,15 +156,15 @@ main:focus {
   --bs-navbar-toggler-border-color: var(--ink);
   --bs-navbar-toggler-font-size: 1rem;
   --bs-navbar-toggler-border-radius: var(--corner);
-  padding-block: 0.75rem;
+  padding-block: 0.375rem;
 }
 
 .app-name {
-  font-size: 1.625rem;
+  font-size: 1.375rem;
 }
 
 .app-navbar .navbar-toggler {
-  min-height: 2.75rem;
+  min-height: 2.5rem;
   font-weight: 600;
 }
 
@@ -249,7 +249,7 @@ main:focus {
    off at the top and bottom */
 .home-top {
   margin-top: -2rem;
-  padding-top: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(1.5rem, 3vw, 2.25rem);
   background-color: var(--pale);
   box-shadow: 0 0 0 100vmax var(--pale);
   clip-path: inset(0 -100vmax);
@@ -259,8 +259,15 @@ main:focus {
 .home-title {
   max-width: 8em;
   margin-inline: auto;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
   line-height: 1.05;
+}
+
+/* fits on one line from tablets up */
+@media (min-width: 768px) {
+  .home-title {
+    max-width: none;
+  }
 }
 
 /* a line behind the words, like a marker pen */
@@ -280,28 +287,15 @@ main:focus {
 /* the dishes that move in a circle */
 .top-dishes {
   position: relative;
-  margin-top: 1.5rem;
-}
-
-.dish-notes,
-.dish-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.dish-buttons .btn {
-  min-width: 4.75rem;
-  background-color: var(--pale);
-}
-
-.dish-buttons .btn:hover {
-  background-color: var(--ink);
+  margin-top: 1rem;
 }
 
 .dish-notes {
-  min-height: 2.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  margin-bottom: 0.25rem;
   font-size: 1.125rem;
 }
 
@@ -336,16 +330,47 @@ main:focus {
   transform: translateX(60%) rotate(30deg);
 }
 
-/* on laptops there is room for the notes and buttons on both sides of the dish */
+/* one dot for each dish, in a white strip over the bottom of the picture */
+.dish-dots {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  display: flex;
+  padding-inline: 0.25rem;
+  border-radius: var(--corner);
+  background-color: #fff;
+  transform: translateX(-50%);
+}
+
+/* the button is bigger than the dot you see, so it is easy to press */
+.dish-dots button {
+  width: 2rem;
+  height: 2rem;
+  padding: 0.6875rem;
+  border: 0;
+  border-radius: var(--corner);
+  background: none;
+}
+
+.dish-dots button::before {
+  content: '';
+  display: block;
+  height: 0.625rem;
+  border-radius: 50%;
+  background-color: #7a8296;
+  transition: background-color var(--speed);
+}
+
+.dish-dots button:hover::before,
+.dish-dots button[aria-current='true']::before {
+  background-color: var(--tomato);
+}
+
+/* on laptops there is room for the notes on both sides of the dish */
 @media (min-width: 992px) {
-  .dish-notes,
-  .dish-buttons {
+  .dish-notes {
     position: absolute;
     z-index: 1;
-    margin: 0;
-  }
-
-  .dish-notes {
     top: 4rem;
     right: 0;
     left: 0;
@@ -359,11 +384,6 @@ main:focus {
 
   .dish-notes .marker:last-child {
     transform: rotate(4deg);
-  }
-
-  .dish-buttons {
-    right: 0;
-    bottom: 1.5rem;
   }
 }
 

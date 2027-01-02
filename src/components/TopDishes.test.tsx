@@ -7,7 +7,6 @@ import TopDishes from './TopDishes'
 const names = ['Noodles', 'Rice', 'Soup', 'Cookies']
 const recipes = [4, 5, 3, 12].map((id, index) => ({ ...testRecipes[0], id, title: names[index] }))
 
-const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
 const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms))
 
 beforeEach(() => {
@@ -33,20 +32,24 @@ describe('TopDishes', () => {
     expect(screen.getByRole('link', { name: 'Rice' })).toBeInTheDocument()
   })
 
-  it('goes round in a circle with the buttons', () => {
-    press('Previous dish')
+  it('starts again after the last dish', () => {
+    wait(5000)
+    wait(5000)
+    wait(5000)
     expect(screen.getByRole('link', { name: 'Cookies' })).toBeInTheDocument()
-    press('Next dish')
+    wait(5000)
     expect(screen.getByRole('link', { name: 'Noodles' })).toBeInTheDocument()
   })
 
-  it('stops when paused and carries on after play', () => {
-    press('Pause')
-    wait(20000)
-    expect(screen.getByRole('link', { name: 'Noodles' })).toBeInTheDocument()
+  it('shows the dish of the dot you press and stays on it', () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Show dish 3' }))
+    expect(screen.getByRole('link', { name: 'Soup' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Show dish 3' })).toHaveAttribute(
+      'aria-current',
+      'true',
+    )
 
-    press('Play')
-    wait(5000)
-    expect(screen.getByRole('link', { name: 'Rice' })).toBeInTheDocument()
+    wait(20000)
+    expect(screen.getByRole('link', { name: 'Soup' })).toBeInTheDocument()
   })
 })
