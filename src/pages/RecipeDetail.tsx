@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
+import RecipeActions from '../components/RecipeActions'
 import RecipeFacts from '../components/RecipeFacts'
 import RecipePhoto from '../components/RecipePhoto'
 import RecipeStatus from '../components/RecipeStatus'
@@ -27,6 +28,9 @@ function RecipeDetail() {
         <div className="col-md-7">
           <PageHeader title={recipe.title} description={recipe.description} />
           <RecipeFacts recipe={recipe} detailed />
+          <div className="mt-4">
+            <RecipeActions recipe={recipe} />
+          </div>
         </div>
       </div>
       <div className="row g-4">
