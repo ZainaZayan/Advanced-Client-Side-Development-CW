@@ -116,6 +116,26 @@ main:focus {
   padding-bottom: 1rem;
 }
 
+/* the little message after adding, editing or deleting. it floats over the page */
+.success-message {
+  position: fixed;
+  z-index: 3;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 24rem;
+  margin-inline: auto;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background-color: var(--butter);
+  font-weight: 700;
+}
+
 /* home page */
 .home-title {
   max-width: 7em;

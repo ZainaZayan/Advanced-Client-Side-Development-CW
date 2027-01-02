@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth'
 import DataNotice from './DataNotice'
 import Footer from './Footer'
 import Navbar from './Navbar'
+import SuccessMessage from './SuccessMessage'
 
 function AppLayout() {
   const { pathname } = useLocation()
@@ -45,6 +46,7 @@ function AppLayout() {
         {/* the current page goes here */}
         <Outlet />
       </main>
+      <SuccessMessage />
       <Footer />
     </div>
   )
