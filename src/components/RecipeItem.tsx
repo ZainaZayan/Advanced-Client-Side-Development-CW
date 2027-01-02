@@ -8,7 +8,7 @@ interface RecipeItemProps {
   recipe: Recipe
 }
 
-// one recipe in the grid: its photo, with the name, category and time under it
+// one recipe in the grid: its photo, with the name, time and difficulty under it
 function RecipeItem({ recipe }: RecipeItemProps) {
   return (
     <article className="recipe-item">
@@ -20,7 +20,7 @@ function RecipeItem({ recipe }: RecipeItemProps) {
         </Link>
       </h3>
       <p>
-        {recipe.category}, {formatMinutes(totalMinutes(recipe))}
+        {formatMinutes(totalMinutes(recipe))}, {recipe.difficulty.toLowerCase()}
       </p>
     </article>
   )

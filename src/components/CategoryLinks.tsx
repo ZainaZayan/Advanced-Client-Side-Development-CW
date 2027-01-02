@@ -8,7 +8,10 @@ function CategoryLinks() {
     <ul className="category-links">
       {CATEGORIES.map((category) => (
         <li key={category}>
-          <Link to={`/recipes/category/${category}`}>
+          <Link
+            className={`tab-${category.toLowerCase()}`}
+            to={`/recipes/category/${category}`}
+          >
             <img src={CATEGORY_IMAGES[category].src} alt="" width={480} height={480} />
             {category}
           </Link>
