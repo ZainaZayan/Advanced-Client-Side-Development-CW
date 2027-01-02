@@ -36,3 +36,38 @@ Young Serif from Google Fonts, linked in `index.html`. Lecture 4 uses Google Fon
 ## Name
 
 Pinch & Simmer, chosen by the student on 1 January 2027. The app reads it from `src/utils/appName.ts`. `index.html` and the README title must be changed at the same time.
+
+---
+
+## New look, 2 January 2027
+
+The first look was called generic: the serif font, the cream background, and "literally everything is behind a card". The sections above describe that first look. This one replaces it.
+
+### What was wrong
+
+| Part | Problem |
+|---|---|
+| Cards | Every recipe, category, form and photo sat in a white box with a border and round corners. Nothing stood out |
+| Background | Cream with a serif heading is used by a lot of food websites |
+| Font | Young Serif for headings, and the computer's default font for everything else |
+
+### What replaces it
+
+The idea: the site is a table, and the recipes are plates on it.
+
+| Part | Now | Where it comes from |
+|---|---|---|
+| Recipes | Photos cut into circles with a white rim, like plates. The name and time are plain text under them | `border-radius` and `object-fit`, core CSS in Lecture 4 and flexible images in Lecture 8 |
+| Top of the home page | A checked tablecloth across the whole screen, with three plates | CSS gradients, Lecture 4 |
+| Categories | The five pictures with no background, on a yellow band | One colour and flexbox, Lecture 8 |
+| Recipe page, login and recipe form | No box. Spacing and headings keep things apart | Spacing and headings |
+| Headings | Shrikhand, a heavy slanted font like an old diner sign | Google Fonts, Lecture 4 |
+| Other text | Karla | Google Fonts, Lecture 4 |
+| Background | White, so the food brings the colour | |
+
+### Checked against the brief
+
+- The brief does not ask for cards or any other style. Bootstrap or custom CSS are both accepted (section 5).
+- Criterion 8: no sideways scrolling at 375 px or 1280 px, text contrast kept, `alt` text and keyboard focus unchanged. Names on the tablecloth have a white background so they are easy to read.
+- Criterion 1: still more than six reusable components. `RecipePlate` and `LaidTable` replace `RecipeCard` and `CardFan`. `CategoryTab` is not needed any more.
+- No new tools or React features.

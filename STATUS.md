@@ -11,7 +11,7 @@ Read this file first, whichever account or computer you are working from. It say
 5. Commit every change with a short, clear message. Update this log at the end of every session.
 6. Keep the code simple, close to the lecture style, so it is easy to learn from.
 7. Comment the code (Lecture 4). Keep comments short and casual, in lower case, and skip lines that explain themselves.
-8. Keep the recipe box look: cream page, white recipe cards with a coloured category tab, a red checked tablecloth strip, navy text, yellow highlights and Young Serif headings. Colours are at the top of `src/App.css`.
+8. Keep the laid table look: recipes are photos on round plates, with no boxes or cards around things. White page, red checked tablecloth, one yellow band, navy text, Shrikhand headings and Karla for the rest. Colours are at the top of `src/App.css`.
 
 ## Where we are
 
@@ -35,7 +35,7 @@ Read this file first, whichever account or computer you are working from. It say
 | D8 | Test runner: Vitest or Jest | **Decided: Vitest** (2026-12-31) | docs/05-taught-methods.md |
 | D9 | Package versions | **Decided: current releases, TypeScript 6.0** (2026-12-31) | docs/05-taught-methods.md |
 | D10 | Deployment method: gh-pages package or GitHub Actions | **Decided: gh-pages package** (2026-12-31) | docs/05-taught-methods.md |
-| D11 | Look of the site and home page | **Decided: warmer recipe box look, card fan and category links** (2027-01-01) | docs/07-look-and-home-page-study.md |
+| D11 | Look of the site and home page | **Changed: laid table look with plates, no cards** (2027-01-02). It replaces the recipe box look of 1 January | docs/07-look-and-home-page-study.md |
 | D12 | Name of the website | **Decided: Pinch & Simmer** (student, 2027-01-01). Set in `src/utils/appName.ts`, `index.html` and the README | docs/07-look-and-home-page-study.md |
 
 ## Plan
@@ -221,3 +221,11 @@ Days 1 and 2 were built on `develop`, which is no longer used.
 - Differences from the lecture guide and the reasons are in docs/05-taught-methods.md, section 5.
 - Found while testing: a failed save left the save button switched off. Fixed by keeping the error in `useState`.
 - To see an error on purpose, for the evidence screenshots: log in, open the edit page, clear the site's local storage in the browser tools, then press save.
+
+### 2027-01-02, new look
+
+- Feedback on the site: the font, the cream background and the cards made it look generic. Studied it first (docs/07-look-and-home-page-study.md, last section).
+- Recipes are now photos on round plates with the name under them. The home page has a checked tablecloth with three plates, then a yellow band with the categories.
+- Took the boxes off the recipe page, the login page and the recipe form. Only the "are you sure?" box is still a box, because it has to sit on top of the page.
+- Cut the category pictures out of their backgrounds, so they sit on any colour.
+- Less code than before: `CategoryTab` is gone, and the category is plain text.
