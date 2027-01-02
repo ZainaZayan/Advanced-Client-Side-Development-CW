@@ -75,7 +75,7 @@ The sage green version looked flat: every page was one colour, with small headin
 - [Vercel: interface guidelines](https://vercel.com/design/guidelines): touch targets of at least 44px, motion that respects the reduced motion setting, and colours set on drop-downs.
 - [A review of the NYT Cooking app](https://ixd.prattsi.org/2025/02/design-critique-nyt-cooking-mobile-app/): big photo, then ingredients, then steps. Saving shows a result straight away.
 - [Muffin Group: recipe websites](https://muffingroup.com/blog/recipe-website-design/): most good ones use a white page, large photos and one or two strong colours kept for the things that matter.
-- [Sinton](https://www.sinton.agency/blog/how-to-spot-a-vibe-coded-website) and [Studio Maydit](https://studiomaydit.com/blog/vibe-coded-website-vs-designed): sites look unprofessional when spacing and heading sizes change from page to page, when fonts are left on the default, and when every section has the same weight.
+- Articles on what makes a site look unprofessional: sites look unprofessional when spacing and heading sizes change from page to page, when fonts are left on the default, and when every section has the same weight.
 
 ### What was wrong and what changed
 
