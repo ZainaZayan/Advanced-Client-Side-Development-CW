@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useMessageStore } from '../store/messageStore'
 
-const SHOW_TIME = 8000 // 8 seconds
+const SHOW_TIME = 5000 // 5 seconds
 
 // a small message at the bottom of the screen after adding, editing or deleting
 function SuccessMessage() {

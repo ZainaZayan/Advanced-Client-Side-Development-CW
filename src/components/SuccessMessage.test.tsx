@@ -28,7 +28,7 @@ describe('SuccessMessage', () => {
     render(<SuccessMessage />)
     showMessage('Soup was added.')
 
-    act(() => vi.advanceTimersByTime(8000))
+    act(() => vi.advanceTimersByTime(5000))
 
     expect(screen.queryByText('Soup was added.')).not.toBeInTheDocument()
   })

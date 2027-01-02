@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
 import RecipeForm from '../components/RecipeForm'
 import { useCreateRecipe } from '../hooks/useRecipeChanges'
@@ -20,10 +20,13 @@ function RecipeNew() {
 
   return (
     <div className="form-page">
-      <PageHeader title="Add a recipe" description="Write a new card for the box.">
-        <Link to="/recipes">Cancel</Link>
-      </PageHeader>
-      <RecipeForm defaultValues={emptyForm} onSubmit={handleCreate} submitLabel="Add recipe" />
+      <PageHeader title="Add a recipe" description="Write a new card for the box." />
+      <RecipeForm
+        defaultValues={emptyForm}
+        onSubmit={handleCreate}
+        submitLabel="Add recipe"
+        cancelTo="/recipes"
+      />
     </div>
   )
 }

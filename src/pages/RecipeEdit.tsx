@@ -1,4 +1,4 @@
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
 import RecipeForm from '../components/RecipeForm'
 import RecipeStatus from '../components/RecipeStatus'
@@ -30,13 +30,12 @@ function RecipeEdit() {
 
   return (
     <div className="form-page">
-      <PageHeader title={`Edit ${recipe.title}`}>
-        <Link to={recipePage}>Cancel</Link>
-      </PageHeader>
+      <PageHeader title={`Edit ${recipe.title}`} />
       <RecipeForm
         defaultValues={toFormValues(recipe)}
         onSubmit={handleUpdate}
         submitLabel="Save changes"
+        cancelTo={recipePage}
       />
     </div>
   )

@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router-dom'
 import { testRecipes } from '../test/recipes'
 import { emptyForm, toFormValues } from '../utils/recipeForm'
 import RecipeForm from './RecipeForm'
@@ -7,9 +8,17 @@ import RecipeForm from './RecipeForm'
 const filledIn = toFormValues(testRecipes[0])
 const saveButton = () => screen.getByRole('button', { name: 'Save' })
 
-function renderForm(defaultValues = filledIn) {
-  const onSubmit = vi.fn(async () => {})
-  render(<RecipeForm defaultValues={defaultValues} onSubmit={onSubmit} submitLabel="Save" />)
+function renderForm(defaultValues = filledIn, onSubmit = vi.fn(async () => {})) {
+  render(
+    <MemoryRouter>
+      <RecipeForm
+        defaultValues={defaultValues}
+        onSubmit={onSubmit}
+        submitLabel="Save"
+        cancelTo="/recipes"
+      />
+    </MemoryRouter>,
+  )
   return onSubmit
 }
 
@@ -73,7 +82,7 @@ describe('RecipeForm', () => {
   it('cannot be sent twice while it is saving', async () => {
     const user = userEvent.setup()
     const onSubmit = vi.fn(() => new Promise<void>(() => {}))
-    render(<RecipeForm defaultValues={filledIn} onSubmit={onSubmit} submitLabel="Save" />)
+    renderForm(filledIn, onSubmit)
     await waitFor(() => expect(saveButton()).toBeEnabled())
 
     await user.click(saveButton())
@@ -85,7 +94,7 @@ describe('RecipeForm', () => {
   it('shows why saving failed, keeps the text and lets the user try again', async () => {
     const user = userEvent.setup()
     const onSubmit = vi.fn().mockRejectedValueOnce(new Error('Saving did not work.'))
-    render(<RecipeForm defaultValues={filledIn} onSubmit={onSubmit} submitLabel="Save" />)
+    renderForm(filledIn, onSubmit)
     await waitFor(() => expect(saveButton()).toBeEnabled())
 
     await user.click(saveButton())

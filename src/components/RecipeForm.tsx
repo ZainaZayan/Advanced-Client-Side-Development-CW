@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
+import { Link } from 'react-router-dom'
 import { CATEGORIES, DIFFICULTIES } from '../types/recipe'
 import type { RecipeDto } from '../types/recipeDto'
 import { recipeSchema, toRecipeDto, type RecipeFormValues } from '../utils/recipeForm'
@@ -12,10 +13,11 @@ interface RecipeFormProps {
   defaultValues: RecipeFormValues
   onSubmit: (dto: RecipeDto) => Promise<void>
   submitLabel: string
+  cancelTo: string // the page to go back to
 }
 
 // the same form for adding and editing. each Controller joins one box to react hook form
-function RecipeForm({ defaultValues, onSubmit, submitLabel }: RecipeFormProps) {
+function RecipeForm({ defaultValues, onSubmit, submitLabel, cancelTo }: RecipeFormProps) {
   // setError would also turn the button off, so they couldnt press save again
   const [saveError, setSaveError] = useState('')
   const {
@@ -195,10 +197,13 @@ function RecipeForm({ defaultValues, onSubmit, submitLabel }: RecipeFormProps) {
           {saveError}
         </p>
       )}
-      {!isValid && <p>Fill in every box to turn on the button.</p>}
-      <button type="submit" className="btn btn-primary" disabled={!isValid || isSubmitting}>
-        {isSubmitting ? 'Saving…' : submitLabel}
-      </button>
+      {!isValid && <p>Fill in every box correctly to turn on the button.</p>}
+      <div className="d-flex align-items-center gap-3">
+        <button type="submit" className="btn btn-primary" disabled={!isValid || isSubmitting}>
+          {isSubmitting ? 'Saving…' : submitLabel}
+        </button>
+        <Link to={cancelTo}>Cancel</Link>
+      </div>
     </form>
   )
 }
