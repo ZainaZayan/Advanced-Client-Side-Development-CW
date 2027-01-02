@@ -36,3 +36,26 @@ Young Serif from Google Fonts, linked in `index.html`. Lecture 4 uses Google Fon
 ## Name
 
 Pinch & Simmer, chosen by the student on 1 January 2027. The app reads it from `src/utils/appName.ts`. `index.html` and the README title must be changed at the same time.
+
+---
+
+## New look, 2 January 2027
+
+The sections above describe the first look. It was called generic because of the serif font, the cream background, and because every recipe, category and form sat inside a card. This section replaces it.
+
+| Design | Result |
+|---|---|
+| Round plates on a checked tablecloth, with a yellow band | Tried and not used. Too many strong things next to each other |
+| A list with small photos on pale blue | Drawn as a picture. Tidy, but the food is small |
+| A photo grid on white with one green | **Chosen by the student** |
+
+| Part | Now | Where it comes from |
+|---|---|---|
+| Recipes | Square photos in rows, with the name, category and time as plain text under them | Bootstrap grid (Lecture 4) and flexible images (Lecture 8) |
+| Home page | A plain heading, one photo, the five categories and four quick recipes | |
+| Categories | The five pictures with no background | CSS Grid, Lecture 8 |
+| Login and recipe form | No box around them | |
+| Font | Work Sans for everything | Google Fonts, Lecture 4 |
+| Colours | White, dark text, one green. Red only for errors and deleting | Custom properties, Lecture 8 |
+
+Checked against the brief: it does not ask for any style, and both Bootstrap and custom CSS are accepted (section 5). For criterion 8, there is no sideways scrolling at 375 px or 1280 px, and contrast, `alt` text and keyboard focus are kept. No new tools or React features were added.

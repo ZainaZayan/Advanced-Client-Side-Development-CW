@@ -11,7 +11,7 @@ Read this file first, whichever account or computer you are working from. It say
 5. Commit every change with a short, clear message. Update this log at the end of every session.
 6. Keep the code simple, close to the lecture style, so it is easy to learn from.
 7. Comment the code (Lecture 4). Keep comments short and casual, in lower case, and skip lines that explain themselves.
-8. Keep the recipe box look: cream page, white recipe cards with a coloured category tab, a red checked tablecloth strip, navy text, yellow highlights and Young Serif headings. Colours are at the top of `src/App.css`.
+8. Keep the calm look: white page, one green, one font (Work Sans), lots of space, plain headings. Recipes are photos in a grid with the name under them, and nothing sits in a box or card. Colours are at the top of `src/App.css`.
 
 ## Where we are
 
@@ -35,7 +35,7 @@ Read this file first, whichever account or computer you are working from. It say
 | D8 | Test runner: Vitest or Jest | **Decided: Vitest** (2026-12-31) | docs/05-taught-methods.md |
 | D9 | Package versions | **Decided: current releases, TypeScript 6.0** (2026-12-31) | docs/05-taught-methods.md |
 | D10 | Deployment method: gh-pages package or GitHub Actions | **Decided: gh-pages package** (2026-12-31) | docs/05-taught-methods.md |
-| D11 | Look of the site and home page | **Decided: warmer recipe box look, card fan and category links** (2027-01-01) | docs/07-look-and-home-page-study.md |
+| D11 | Look of the site and home page | **Changed: calm photo grid, white and green, no cards** (student, 2027-01-02) | docs/07-look-and-home-page-study.md |
 | D12 | Name of the website | **Decided: Pinch & Simmer** (student, 2027-01-01). Set in `src/utils/appName.ts`, `index.html` and the README | docs/07-look-and-home-page-study.md |
 
 ## Plan
@@ -221,3 +221,11 @@ Days 1 and 2 were built on `develop`, which is no longer used.
 - Differences from the lecture guide and the reasons are in docs/05-taught-methods.md, section 5.
 - Found while testing: a failed save left the save button switched off. Fixed by keeping the error in `useState`.
 - To see an error on purpose, for the evidence screenshots: log in, open the edit page, clear the site's local storage in the browser tools, then press save.
+
+### 2027-01-02, new look
+
+- Feedback on the site: the font, the cream background and the cards made it look generic.
+- Tried a design with round plates and a big tablecloth on the `new-look` branch. The student found it crowded, so it was not used.
+- The student then picked a calm photo grid from two pictures. It was built on the `calm-look` branch. The study is the last section of docs/07-look-and-home-page-study.md.
+- Took the boxes off the recipes, categories, login page and recipe form. `RecipeItem` replaces `RecipeCard`. `CardFan` and `CategoryTab` are not needed any more.
+- Cut the category pictures out of their backgrounds, so they sit on a white page.
