@@ -25,7 +25,7 @@ function Home() {
       <div className="home-top">
         <h1 className="home-title">What are you cooking today?</h1>
         <p className="lead">
-          {greeting}Easy to follow recipes for breakfast, lunch, dinner, dessert and snacks.
+          {greeting}Easy recipes for every meal.
         </p>
         <div className="d-flex flex-wrap justify-content-center gap-2">
           <Link className="btn btn-primary" to="/recipes">
