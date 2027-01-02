@@ -15,11 +15,11 @@ Read this file first, whichever account or computer you are working from. It say
 
 ## Where we are
 
-- **Stage:** 5, login, protected pages, logout and favourites: finished. This completes day 2, and it is merged into `main`. Day 3 happens on the `add-edit-delete` branch.
+- **Stage:** 6, add, edit and delete with validated forms: finished on the `add-edit-delete` branch. This completes day 3. It is waiting for the student to confirm, then it gets merged into `main` and published.
 - **Live site:** https://zainazayan.github.io/Advanced-Client-Side-Development-CW/ (publish with `npm run deploy`)
 - **Taught methods and tools:** docs/05-taught-methods.md. Follow it when writing code.
 - **Requirements and marking checklist:** docs/02-brief-in-full.md. Check work against Part D before calling any stage finished.
-- **Next step:** day 3, 2 January 2027: add, edit and delete recipes, with validated forms.
+- **Next step:** day 4, 3 January 2027, on a new `search-and-filters` branch: search, filters and pages of results, then "What's in your kitchen?".
 
 ## Decisions
 
@@ -70,16 +70,16 @@ For each part: build it and commit each change, check it against the brief and l
 | No. | Feature (brief, section 5) | Status |
 |---|---|---|
 | 1 | React and TypeScript | Done for the current pages, checked again each day |
-| 2 | Routing | Done. The add and edit pages on day 3 will be protected too |
+| 2 | Routing | Done. The add, edit and favourites pages are protected |
 | 3 | Data from JSON with `fetch` | Done |
-| 4 | Loading and error states | Done for reading. Saving and deleting on day 3 |
-| 5 | Create, read, update, delete | Read done. The rest on day 3, with a short delay in the service so saving can be seen |
-| 6 | Forms and validation | Login form done. Recipe form on day 3 |
+| 4 | Loading and error states | Done, for loading, adding, editing and deleting |
+| 5 | Create, read, update, delete | Done, with a short delay in the service so saving can be seen |
+| 6 | Forms and validation | Done. The recipe form has rules for all nine fields |
 | 7 | Login, protected routes, logout | Done, with the token storage explanation in the README |
 | 8 | `useState` and Zustand | Done. Explained in the README |
 | 9 | Responsive design | Done for the current pages, full check on day 4 |
 | 10 | Accessibility | Done for the current pages, full check on day 4 |
-| 11 | Reusable components in two or more places | Done: PageHeader, RecipeResults, RecipeFacts, RecipeImage, RecipePhoto, LoadingMessage, ErrorMessage |
+| 11 | Reusable components in two or more places | Done: PageHeader, RecipeResults, RecipeFacts, RecipeImage, RecipePhoto, RecipeStatus, RecipeForm, TextField, TextAreaField, SelectField, LoadingMessage, ErrorMessage |
 | 12 | Tests | Done for the current pages, added to each day |
 | 13 | Commit history | Ongoing |
 | 14 | GitHub Pages | Live, published again each day |
@@ -211,3 +211,13 @@ Days 1 and 2 were built on `develop`, which is no longer used.
 - Put all five category pictures on the same cream and pink background, with more space around the food and a mild outline around each card.
 - Full check of days 1 and 2 against the brief, lecture notes and marking scheme, on the `full-check` branch. Fixed a recipe page that said "Recipe not found" when the whole data file was missing, and added simple comments to the code.
 - Still to do: find out where the photos and category pictures came from and credit them in the README.
+
+### 2027-01-02, day 3
+
+- Added the recipe service rules: a short wait before each change, and a 401 error if the user is not logged in.
+- Added one recipe form for adding and editing, with controlled fields, nine rules in Zod, and a button that only works when everything is correct.
+- Added the add page, the edit page and the delete box. Each shows its own error, and a short message when it worked. Pages update without a refresh.
+- Editing keeps the recipe's picture. Deleting also takes the recipe out of the favourites.
+- Differences from the lecture guide and the reasons are in docs/05-taught-methods.md, section 5.
+- Found while testing: a failed save left the save button switched off. Fixed by keeping the error in `useState`.
+- To see an error on purpose, for the evidence screenshots: log in, open the edit page, clear the site's local storage in the browser tools, then press save.

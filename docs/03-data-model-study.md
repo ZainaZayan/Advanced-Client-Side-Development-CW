@@ -48,8 +48,8 @@ Anyone can browse. Signed-in users can add, edit and delete. Recording an owner 
 | `description` | string | Required, 10 to 200 characters |
 | `category` | Breakfast, Lunch, Dinner, Dessert or Snack | Must be chosen |
 | `difficulty` | Easy, Medium or Hard | Must be chosen |
-| `prepMinutes` | number | Whole number, 0 to 600 |
-| `cookMinutes` | number | Whole number, 0 to 600; preparation and cooking cannot both be 0 |
+| `prepMinutes` | number | Whole number, 1 to 600 |
+| `cookMinutes` | number | Whole number, 0 to 600 |
 | `servings` | number | Whole number, 1 to 50 |
 | `ingredients` | list of strings | At least one, none blank |
 | `steps` | list of strings | At least one, none blank |
@@ -58,6 +58,8 @@ Anyone can browse. Signed-in users can add, edit and delete. Recording an owner 
 **Change to question 2:** with one picture per category, some did not match the food, such as a bowl of soup on a salad. The 12 recipes in the file now each have their own drawing, made for this project. Recipes added by users have no `image` and show the picture for their category.
 
 **Change on 1 January 2027:** the student chose 12 dishes and their photos. These replaced the first 12 recipes.
+
+**Change on 2 January 2027:** preparation is now at least 1 minute. This replaces the rule that both times cannot be 0, so each box has its own simple check. Ingredients and steps are typed in one big text box each, one on each line, and the form turns them into lists. Add and remove buttons for every row would need `useFieldArray`, which the module does not teach.
 
 Total time is calculated from the two times, not stored, so the two can never disagree.
 

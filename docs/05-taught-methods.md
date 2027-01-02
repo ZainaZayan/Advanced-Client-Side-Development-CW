@@ -211,11 +211,18 @@ Checked on 1 January 2027 by searching every lecture, tutorial and example proje
 | `MemoryRouter` in tests | Lets a test open the app at one address |
 | Changes kept in memory in `recipeService` | The brief asks for create, edit and delete with a JSON file and no backend |
 | `document.title` in `usePageTitle` | Lecture 4 asks for a meaningful title on every page. In a single page app it has to change with the route |
+| The HTML `<dialog>` element for "are you sure?" | The brief asks for a delete confirmation. Lecture 8 and Week 12 say a dialog must hold the keyboard focus, close with Escape and give the focus back. The browser does all three for this element, so there is less code to write |
 | `aria-pressed` on the heart button | Tells screen reader users if a recipe is saved. The brief asks for ARIA where it is needed |
 | Small pieces of plain JavaScript (`find`, `sort`, `setTimeout`) and CSS (`transform`, counters) | Part of the languages the brief asks for, not extra tools |
 
 Moving focus after a page change uses a ref and `focus()`, as Lecture 8 advises. The heart and "Try again" buttons find the `main` element with `document.querySelector` instead, because the ref belongs to `AppLayout`.
 
 One small difference from the Week 05 guide: `request()` shows the error number in its message, but does not pass the status on. If the whole JSON file was missing, its 404 would look like a missing recipe. Only the services set a status (401 or 404), as a server would.
+
+The recipe form follows the Week 05 guide, with three small differences:
+
+- `Controller` and not `register()`, because the brief asks for controlled inputs.
+- The save button is off until the form is valid, because the brief asks for it. `setError('root.server')` also marks the form as not valid, so the button would stay off after a failed save. The save error is kept in `useState` instead, so people can press save again.
+- The edit page shows the form only after the recipe has loaded, so `reset()` and `useMemo` are not needed.
 
 Lecture 4 (Bootstrap, part 3) says to comment your code. Comments here are short, and say what a piece of code is for or why it is there. Lines that explain themselves have none.
