@@ -11,7 +11,7 @@ Read this file first, whichever account or computer you are working from. It say
 5. Commit every change with a short, clear message. Update this log at the end of every session.
 6. Keep the code simple, close to the lecture style, so it is easy to learn from.
 7. Comment the code (Lecture 4). Keep comments short and casual, in lower case, and skip lines that explain themselves.
-8. Keep to the sizes, colours, corners and timing at the top of `src/App.css`. White page, navy text and buttons, yellow for the top of the home page, Gabarito headings. Recipes are photos with a category tab and the name under them, with no box around them.
+8. Keep to the sizes, colours, corners and timing at the top of `src/App.css`. White page, navy text and buttons, yellow marker pen lines, Gabarito headings. Recipes are photos with a category tab and the name under them, with no box around them.
 
 ## Where we are
 
@@ -235,6 +235,8 @@ Days 1 and 2 were built on `develop`, which is no longer used.
 
 - The student said the sage green site looked worse than the first version, and asked for a proper study and a redesign of every part.
 - Studied recipe sites, form rules and what makes a site look unprofessional. Notes and the list of changes are in the last section of docs/07-look-and-home-page-study.md.
-- Built it on the `redesign` branch. `CategoryTab` is back, `HomePhotos` and `LoadingGrid` are new. No new packages.
-- All 158 tests pass. Adding, editing, deleting, login and favourites were checked in a browser on phone and laptop sizes.
+- Built it on the `redesign` branch. `CategoryTab` is back, `LoadingGrid` is new. No new packages.
+- The student wanted a different top for the home page, sent a picture of one they like, and picked the noodles out of three tries. `TopDishes` moves through four dishes in a circle. `HomePhotos` was taken out again.
+- The categories have no boxes now, only a marker pen line under each name.
+- All 162 tests pass. Adding, editing, deleting, login and favourites were checked in a browser on phone and laptop sizes.
 - Next: the student looks at the pictures. After a yes, merge into `main` and publish.
