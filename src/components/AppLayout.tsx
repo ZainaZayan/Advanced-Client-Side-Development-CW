@@ -38,11 +38,11 @@ function AppLayout() {
       >
         Skip to main content
       </button>
+      <DataNotice />
       <header>
         <Navbar />
       </header>
-      <DataNotice />
-      <main ref={mainRef} tabIndex={-1} className="container py-4">
+      <main ref={mainRef} tabIndex={-1} className="container page">
         {/* the current page goes here */}
         <Outlet />
       </main>

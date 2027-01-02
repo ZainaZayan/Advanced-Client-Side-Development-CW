@@ -1,26 +1,67 @@
-/* our colours and font, change them here and the whole site changes */
+/* our colours, fonts and sizes, change them here and the whole site changes */
 :root {
-  --ink: #22302a;
-  --sage: #c7d1b8;
-  --pale-sage: #e0e6d8;
-  --green: #1d5737;
-  --red: #a0172a;
-  --grey: #3f4a44;
-  --rule: #a5b295;
+  --ink: #1f2a44;
+  --grey: #535c70;
+  --line: #d9dce3;
+  --pale: #f3f4f7;
+  --butter: #ffd24d;
+  --tomato: #b81d37;
 
-  --bs-body-font-family: 'Work Sans', sans-serif;
-  --bs-body-bg: var(--sage);
+  --heading-font: 'Gabarito', sans-serif;
+  --corner: 8px;
+  --control-height: 3rem;
+  --section-space: clamp(2.5rem, 6vw, 4rem);
+  --speed: 0.15s;
+
+  --bs-body-font-family: 'Libre Franklin', sans-serif;
+  --bs-body-bg: #fff;
   --bs-body-color: var(--ink);
-  --bs-link-color-rgb: 29, 87, 55;
-  --bs-link-hover-color-rgb: 34, 48, 42;
+  --bs-link-color-rgb: 31, 42, 68;
+  --bs-link-hover-color-rgb: 184, 29, 55;
+}
+
+/* keeps the lines from getting too wide on big screens */
+.container {
+  max-width: 72rem;
+  padding-inline: 1.25rem;
 }
 
 h1,
 h2,
 h3,
 .h3,
-.h4 {
+.app-name {
+  font-family: var(--heading-font);
   font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+}
+
+/* everything that changes colour does it at the same speed */
+a,
+.btn,
+.btn-close,
+.nav-link,
+.form-control,
+.form-select,
+.favourite-button {
+  transition:
+    color var(--speed),
+    background-color var(--speed),
+    border-color var(--speed);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* bootstrap has its own faint outline for these, so they are listed here too */
@@ -28,7 +69,9 @@ h3,
 .btn:focus-visible,
 .btn-close:focus-visible,
 .nav-link:focus-visible,
-.navbar-toggler:focus-visible {
+.navbar-toggler:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
   box-shadow: none;
@@ -39,26 +82,48 @@ main:focus {
   outline: none;
 }
 
-/* buttons */
-.btn-primary {
-  --bs-btn-bg: var(--green);
-  --bs-btn-border-color: var(--green);
-  --bs-btn-hover-bg: var(--ink);
-  --bs-btn-hover-border-color: var(--ink);
-  --bs-btn-active-bg: var(--ink);
-  --bs-btn-active-border-color: var(--ink);
-  --bs-btn-disabled-bg: var(--green);
-  --bs-btn-disabled-border-color: var(--green);
+/* buttons, all the same height as the boxes in the forms */
+.btn {
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-border-radius: var(--corner);
+  --bs-btn-font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
 }
 
-/* bootstrap red is hard to read on sage, so delete uses our red */
+.btn-primary {
+  --bs-btn-bg: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-bg: #35446a;
+  --bs-btn-hover-border-color: #35446a;
+  --bs-btn-active-bg: #35446a;
+  --bs-btn-active-border-color: #35446a;
+  --bs-btn-disabled-bg: var(--grey);
+  --bs-btn-disabled-border-color: var(--grey);
+}
+
+.btn-outline-dark {
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-bg: var(--ink);
+  --bs-btn-hover-border-color: var(--ink);
+}
+
+.btn-danger,
 .btn-outline-danger {
-  --bs-btn-color: var(--red);
-  --bs-btn-border-color: var(--red);
-  --bs-btn-hover-bg: var(--red);
-  --bs-btn-hover-border-color: var(--red);
-  --bs-btn-active-bg: var(--red);
-  --bs-btn-active-border-color: var(--red);
+  --bs-btn-bg: var(--tomato);
+  --bs-btn-border-color: var(--tomato);
+  --bs-btn-hover-bg: #93142a;
+  --bs-btn-hover-border-color: #93142a;
+  --bs-btn-active-bg: #93142a;
+  --bs-btn-active-border-color: #93142a;
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--tomato);
+  --bs-btn-bg: transparent;
 }
 
 .skip-button:focus {
@@ -68,42 +133,84 @@ main:focus {
   left: 0.5rem;
 }
 
+/* the thin line of text above the menu */
+.data-notice {
+  background-color: var(--ink);
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+.data-notice .btn-close {
+  filter: invert(1);
+}
+
 /* menu */
 .app-navbar {
   --bs-navbar-color: var(--ink);
-  --bs-navbar-hover-color: var(--green);
-  --bs-navbar-active-color: var(--green);
-  --bs-navbar-brand-color: var(--green);
-  --bs-navbar-brand-hover-color: var(--green);
+  --bs-navbar-hover-color: var(--ink);
+  --bs-navbar-active-color: var(--ink);
+  --bs-navbar-brand-color: var(--ink);
+  --bs-navbar-brand-hover-color: var(--ink);
+  --bs-navbar-nav-link-padding-x: 0;
   --bs-navbar-toggler-border-color: var(--ink);
-  padding-block: 1rem;
+  --bs-navbar-toggler-font-size: 1rem;
+  --bs-navbar-toggler-border-radius: var(--corner);
+  padding-block: 0.75rem;
 }
 
-.app-navbar .navbar-brand {
-  font-size: 1.5rem;
+.app-name {
+  font-size: 1.625rem;
+}
+
+.app-navbar .navbar-toggler {
+  min-height: 2.75rem;
   font-weight: 600;
 }
 
 .app-navbar .nav-link {
-  width: fit-content;
-}
-
-.app-navbar .nav-link:hover {
-  text-decoration: underline;
+  width: 100%;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
 }
 
 .app-navbar .nav-link.active {
   font-weight: 600;
 }
 
-.data-notice {
-  background-color: var(--pale-sage);
-  font-size: 0.9375rem;
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link.active {
+  border-color: var(--ink);
+}
+
+/* from tablets up the menu is one row, with a yellow line under the current page */
+@media (min-width: 768px) {
+  .app-navbar .navbar-nav {
+    gap: 1.75rem;
+  }
+
+  .app-navbar .nav-link {
+    padding: 0.625rem 0;
+    border-bottom: 3px solid transparent;
+  }
+
+  .app-navbar .nav-link:hover {
+    border-color: var(--line);
+  }
+
+  .app-navbar .nav-link.active {
+    border-color: var(--butter);
+  }
+}
+
+.page {
+  padding-block: 2rem var(--section-space);
 }
 
 .app-footer {
   padding-block: 1.5rem;
-  border-top: 1px solid var(--rule);
+  background-color: var(--ink);
+  color: #fff;
 }
 
 /* the little message after adding, editing or deleting. it floats over the page */
@@ -117,30 +224,71 @@ main:focus {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: 24rem;
+  max-width: 26rem;
   margin-inline: auto;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--green);
-  border-radius: 6px;
-  background-color: #fff;
+  padding: 1rem;
+  border-radius: var(--corner);
+  background-color: var(--ink);
+  color: #fff;
+  animation: fade-in var(--speed);
+}
+
+.success-message .btn-close {
+  filter: invert(1);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* home page */
+/* the big shadow takes the yellow to both edges of the screen, and clip-path cuts it
+   off at the top and bottom */
 .home-top {
-  padding-block: 1.5rem;
+  margin-top: -2rem;
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+  background-color: var(--butter);
+  box-shadow: 0 0 0 100vmax var(--butter);
+  clip-path: inset(0 -100vmax);
 }
 
 .home-title {
-  max-width: 8em;
-  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  max-width: 7.5em;
+  font-size: clamp(2.5rem, 5.25vw, 4rem);
+  line-height: 1.05;
 }
 
-.home-top .recipe-image {
-  aspect-ratio: 4 / 3;
+.home-photos {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 0.75rem;
+  aspect-ratio: 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-photos li {
+  min-height: 0;
+}
+
+.home-photos li:first-child {
+  grid-row: span 2;
+}
+
+.home-photos a {
+  display: block;
+  height: 100%;
+}
+
+.home-photos .recipe-image {
+  height: 100%;
 }
 
 .home-section {
-  margin-top: 3rem;
+  margin-top: var(--section-space);
 }
 
 .home-section h2 {
@@ -149,23 +297,41 @@ main:focus {
 
 .category-links {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
-  text-align: center;
+}
+
+/* on phones, 2 in the first row and 3 in the second */
+.category-links li {
+  grid-column: span 2;
+}
+
+.category-links li:nth-child(-n + 2) {
+  grid-column: span 3;
 }
 
 @media (min-width: 768px) {
   .category-links {
     grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+  }
+
+  .category-links li,
+  .category-links li:nth-child(-n + 2) {
+    grid-column: auto;
   }
 }
 
 .category-links a {
   display: block;
+  padding: 0.75rem;
+  border-radius: var(--corner);
   color: var(--ink);
+  font-weight: 600;
+  text-align: center;
   text-decoration: none;
 }
 
@@ -175,31 +341,63 @@ main:focus {
 
 .category-links img {
   display: block;
-  width: 7rem;
+  width: 7.5rem;
   max-width: 100%;
   height: auto;
-  margin-inline: auto;
+  margin: 0 auto 0.25rem;
 }
 
-/* every photo is cropped to a square, so the rows line up */
+/* one colour for each category, used on the home page and on the photos */
+.tab-breakfast {
+  background-color: #ffe08a;
+}
+
+.tab-lunch {
+  background-color: #cfe5bf;
+}
+
+.tab-dinner {
+  background-color: #c5d8ec;
+}
+
+.tab-dessert {
+  background-color: #f6c9d5;
+}
+
+.tab-snack {
+  background-color: #e0cfee;
+}
+
+/* every photo is cropped to the same shape, so the rows line up */
 .recipe-image {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: var(--corner);
 }
 
-/* a recipe in the grid */
+/* recipes in the grid, less space between them on phones */
+.recipe-grid {
+  --bs-gutter-x: 1rem;
+  --bs-gutter-y: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .recipe-grid {
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 2.25rem;
+  }
+}
+
 .recipe-item {
   position: relative;
-  margin-bottom: 0.75rem;
 }
 
 .recipe-item h3 {
-  margin: 0.75rem 0 0.125rem;
-  font-size: 1.125rem;
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.25rem;
 }
 
 .recipe-item a {
@@ -211,13 +409,25 @@ main:focus {
   text-decoration: underline;
 }
 
-.recipe-item p {
+.recipe-item > p {
   margin: 0;
   color: var(--grey);
 }
 
 .recipe-photo {
   position: relative;
+}
+
+/* sits on the bottom of the photo */
+.category-tab {
+  position: absolute;
+  bottom: 0;
+  left: 0.75rem;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--corner) var(--corner) 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 /* sits above the link that covers the whole recipe, so it can be clicked */
@@ -228,28 +438,59 @@ main:focus {
   right: 0.5rem;
   width: 2.75rem;
   height: 2.75rem;
-  border: 0;
-  border-radius: 50%;
+  border: 1px solid var(--line);
+  border-radius: var(--corner);
   background-color: #fff;
-  color: var(--green);
+  color: var(--tomato);
+  font-variant-emoji: text;
   font-size: 1.5rem;
   line-height: 1;
 }
 
 .favourite-button:hover,
 .favourite-button[aria-pressed='true'] {
-  background-color: var(--green);
+  background-color: var(--tomato);
   color: #fff;
 }
 
-.recipe-facts {
+/* grey shapes while the recipes load */
+.loading-photo,
+.loading-text {
+  border-radius: var(--corner);
+  background-color: var(--line);
+}
+
+.loading-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.loading-text {
+  width: 70%;
+  height: 1.25rem;
+  margin: 0.75rem 0 1.75rem;
+}
+
+.results-top {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+/* recipe page */
+.recipe-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
   margin: 0;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
 }
 
 .recipe-facts dt {
+  color: var(--grey);
   font-size: 0.875rem;
   font-weight: 400;
 }
@@ -259,7 +500,6 @@ main:focus {
   font-weight: 600;
 }
 
-/* recipe page */
 .ingredient-list {
   margin: 0;
   padding: 0;
@@ -267,11 +507,13 @@ main:focus {
 }
 
 .ingredient-list li {
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .recipe-steps {
+  max-width: 40rem;
+  margin: 0;
   padding: 0;
   list-style: none;
   counter-reset: step;
@@ -287,37 +529,49 @@ main:focus {
 .recipe-steps li::before {
   content: counter(step);
   flex: 0 0 1.5rem;
-  color: var(--green);
+  color: var(--tomato);
+  font-family: var(--heading-font);
   font-weight: 600;
   font-size: 1.75rem;
   line-height: 1;
 }
 
-.form-page {
-  max-width: 48rem;
-  margin-inline: auto;
-}
-
 /* the "are you sure?" box */
 .confirm-dialog {
-  border: 0;
   max-width: min(28rem, calc(100% - 2rem));
+  border: 0;
+  border-radius: var(--corner);
   color: var(--ink);
 }
 
-.confirm-dialog::backdrop {
-  background-color: rgb(34 48 42 / 60%);
+.confirm-dialog[open] {
+  animation: fade-in var(--speed);
 }
 
-/* login page */
-.login-page {
-  max-width: 32rem;
+.confirm-dialog::backdrop {
+  background-color: rgb(31 42 68 / 60%);
+}
+
+/* login and recipe forms */
+.form-page {
+  max-width: 42rem;
   margin-inline: auto;
 }
 
+.login-page {
+  max-width: 27rem;
+  margin-inline: auto;
+}
+
+.login-message,
+.login-details {
+  padding: 1rem;
+  border-radius: var(--corner);
+  background-color: var(--pale);
+}
+
 .login-message {
-  padding: 0.5rem 1rem;
-  background-color: var(--pale-sage);
+  background-color: var(--butter);
 }
 
 .form-label {
@@ -328,25 +582,47 @@ main:focus {
 .form-control:focus,
 .form-select,
 .form-select:focus {
-  border: 1px solid var(--ink);
+  min-height: var(--control-height);
+  border: 1px solid #7a8296;
+  border-radius: var(--corner);
   background-color: #fff;
   color: var(--ink);
 }
 
-.form-control:focus-visible,
-.form-select:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-  box-shadow: none;
+.form-control:hover,
+.form-select:hover {
+  border-color: var(--ink);
+}
+
+textarea.form-control {
+  resize: vertical;
+}
+
+/* our own arrow on the drop-downs */
+.form-select {
+  --bs-form-select-bg-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%231f2a44' stroke-width='2.5' d='m3 5.5 5 5 5-5'/%3E%3C/svg%3E");
+  cursor: pointer;
 }
 
 .form-control.is-invalid,
 .form-control.is-invalid:focus,
 .form-select.is-invalid,
 .form-select.is-invalid:focus {
-  border-color: var(--red);
+  border-color: var(--tomato);
 }
 
 .invalid-feedback {
-  color: var(--red);
+  color: var(--tomato);
+}
+
+/* on phones the buttons are as wide as the boxes, so they are easy to press */
+.form-buttons {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 576px) {
+  .form-buttons {
+    display: flex;
+  }
 }

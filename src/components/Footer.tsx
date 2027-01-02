@@ -4,7 +4,7 @@ function Footer() {
   return (
     <footer className="app-footer mt-auto">
       <div className="container">
-        <p className="mb-0">{APP_NAME}</p>
+        <p className="app-name mb-0">{APP_NAME}</p>
       </div>
     </footer>
   )
