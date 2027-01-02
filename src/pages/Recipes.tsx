@@ -18,7 +18,11 @@ function Recipes() {
       <PageHeader
         title="Recipes"
         description="Everything in the box, from quick snacks to weekend projects."
-      />
+      >
+        <Link className="btn btn-primary" to="/recipes/new">
+          Add a recipe
+        </Link>
+      </PageHeader>
       <section aria-labelledby="results-heading">
         <h2 id="results-heading" className="h4 mb-3">
           {category ? `${category} recipes` : 'All recipes'}

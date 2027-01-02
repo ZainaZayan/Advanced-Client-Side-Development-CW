@@ -1,5 +1,6 @@
 import recipes from '../../public/data/recipes.json'
-import { CATEGORIES, DIFFICULTIES } from '../types/recipe'
+import { CATEGORIES, DIFFICULTIES, type Recipe } from '../types/recipe'
+import { recipeSchema, toFormValues } from '../utils/recipeForm'
 
 const FIELDS = [
   'id',
@@ -35,6 +36,10 @@ describe('recipes.json', () => {
 
   it.each(recipes)('has a picture file for $title', (recipe) => {
     expect(imageFiles).toContain(`../../public/${recipe.image}`)
+  })
+
+  it.each(recipes)('can be edited and saved with the form: $title', (recipe) => {
+    expect(recipeSchema.safeParse(toFormValues(recipe as Recipe)).success).toBe(true)
   })
 
   it.each(recipes)('follows the data model: $title', (recipe) => {

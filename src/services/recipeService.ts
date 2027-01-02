@@ -1,6 +1,8 @@
 import type { Recipe } from '../types/recipe'
 import type { RecipeDto } from '../types/recipeDto'
+import { wait } from '../utils/wait'
 import { ApiError, request } from './api'
+import { authService } from './authService'
 
 const RECIPES_PATH = 'data/recipes.json'
 
@@ -30,6 +32,15 @@ async function loadOnce() {
   }
 }
 
+// runs before every change. a real server would check the token here
+async function prepareChange() {
+  await wait()
+  if (!authService.getSession()) {
+    throw new ApiError('Your login has ended. Log in again to change recipes.', 401)
+  }
+  await loadOnce()
+}
+
 function findRecipe(id: number) {
   const recipe = recipes.find((item) => item.id === id)
   if (!recipe) {
@@ -50,7 +61,7 @@ export const recipeService = {
   },
 
   async create(dto: RecipeDto): Promise<Recipe> {
-    await loadOnce()
+    await prepareChange()
     const newRecipe = { ...dto, id: nextId }
     nextId = nextId + 1
     recipes = [...recipes, newRecipe]
@@ -58,7 +69,7 @@ export const recipeService = {
   },
 
   async update(id: number, dto: RecipeDto): Promise<Recipe> {
-    await loadOnce()
+    await prepareChange()
     findRecipe(id)
     const updatedRecipe = { ...dto, id }
     recipes = recipes.map((recipe) => (recipe.id === id ? updatedRecipe : recipe))
@@ -66,7 +77,7 @@ export const recipeService = {
   },
 
   async remove(id: number): Promise<void> {
-    await loadOnce()
+    await prepareChange()
     findRecipe(id)
     recipes = recipes.filter((recipe) => recipe.id !== id)
   },

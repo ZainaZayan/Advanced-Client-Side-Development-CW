@@ -25,6 +25,9 @@ Open the address shown in the terminal, normally http://localhost:5173/Advanced-
 - Pick a category on the home page to see only those recipes
 - Open a recipe to see its times, servings, ingredients and method
 - Log in and log out. Login lasts two hours and survives a refresh
+- Add, edit and delete recipes when logged in. Deleting asks first, and the pages update straight away
+- A recipe form that checks every box, explains mistakes and only turns on its button when everything is correct
+- A short message after each change, and a clear error if it didn't work
 - Save favourite recipes and see them on a page only logged-in users can open
 - Loading, error, empty and not-found messages, with a way to try again
 - Works on phones and laptops, and with only a keyboard
@@ -54,7 +57,8 @@ No, it only shows how logging in works. It does not protect anything real.
 | Recipes | TanStack Query | They are loaded from outside the app. It handles loading, errors and caching, so the same file isn't fetched on every page |
 | The logged-in user | `AuthContext` | The menu, protected pages and heart buttons all need it, and it rarely changes |
 | Favourites | Zustand | The cards, menu and favourites page share them. Only the recipe ids are kept, so recipes are never stored twice |
-| Form fields, the open menu, the closed notice | `useState` | Only one component needs each of them |
+| The "Soup was added" message | Zustand | One page sets it and the next page shows it |
+| Form fields, the open menu, the delete box, the closed notice | `useState` | Only one component needs each of them |
 
 ## Recipe data
 
@@ -88,6 +92,20 @@ The recipes are in `public/data/recipes.json`, which is a list of 12 recipes. Th
 | `image` | text | Optional. A picture in `public/images/`. Recipes without one show the picture for their category |
 
 The app can't write to this file, so changes are lost when the page is refreshed. The app tells the user this.
+
+### What the form checks
+
+| Field | Rule |
+|---|---|
+| Title | 3 to 80 characters |
+| Description | 10 to 200 characters |
+| Category, difficulty | One must be chosen |
+| Preparation time | Whole number from 1 to 600 |
+| Cooking time | Whole number from 0 to 600 |
+| Servings | Whole number from 1 to 50 |
+| Ingredients, method | At least one line each |
+
+The rules are in `src/utils/recipeForm.ts`, written with Zod. React Hook Form runs them.
 
 ## Commands
 

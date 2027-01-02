@@ -1,5 +1,9 @@
 import type { Recipe } from '../types/recipe'
 import type { RecipeDto } from '../types/recipeDto'
+import { logIn } from '../test/logIn'
+
+// skips the wait, so the tests stay fast
+vi.mock('../utils/wait', () => ({ wait: vi.fn() }))
 
 const soup: Recipe = {
   id: 1,
@@ -44,6 +48,7 @@ beforeEach(() => {
   fetchMock.mockReset()
   vi.stubGlobal('fetch', fetchMock)
   respondWith([soup, cake])
+  logIn()
 })
 
 afterEach(() => {
@@ -177,6 +182,16 @@ describe('recipeService', () => {
 
       await expect(service.remove(99)).rejects.toMatchObject({ status: 404 })
     })
+  })
+
+  it('refuses every change when the user is not logged in', async () => {
+    localStorage.clear()
+    const service = await loadService()
+
+    await expect(service.create(newRecipe)).rejects.toMatchObject({ status: 401 })
+    await expect(service.update(1, newRecipe)).rejects.toMatchObject({ status: 401 })
+    await expect(service.remove(1)).rejects.toMatchObject({ status: 401 })
+    expect(await service.list()).toEqual([soup, cake])
   })
 
   it('gives back a copy of the list', async () => {

@@ -55,6 +55,17 @@ main:focus {
   --bs-btn-font-weight: 700;
 }
 
+/* bootstrap red is too light to read on cream, so delete uses our red */
+.btn-outline-danger {
+  --bs-btn-color: var(--tomato);
+  --bs-btn-border-color: var(--tomato);
+  --bs-btn-hover-bg: var(--tomato);
+  --bs-btn-hover-border-color: var(--tomato);
+  --bs-btn-active-bg: var(--tomato);
+  --bs-btn-active-border-color: var(--tomato);
+  --bs-btn-border-width: 2px;
+}
+
 .skip-button:focus {
   position: absolute;
   z-index: 10;
@@ -114,6 +125,26 @@ main:focus {
   position: relative;
   padding-top: calc(24px + 1rem);
   padding-bottom: 1rem;
+}
+
+/* the little message after adding, editing or deleting. it floats over the page */
+.success-message {
+  position: fixed;
+  z-index: 3;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 24rem;
+  margin-inline: auto;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background-color: var(--butter);
+  font-weight: 700;
 }
 
 /* home page */
@@ -378,6 +409,21 @@ main:focus {
   line-height: 1;
 }
 
+.form-page {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+/* the "are you sure?" box */
+.confirm-dialog {
+  max-width: min(28rem, calc(100% - 2rem));
+  color: var(--ink);
+}
+
+.confirm-dialog::backdrop {
+  background-color: rgb(31 42 68 / 60%);
+}
+
 /* login page */
 .login-page {
   max-width: 32rem;
@@ -395,19 +441,24 @@ main:focus {
 }
 
 .form-control,
-.form-control:focus {
+.form-control:focus,
+.form-select,
+.form-select:focus {
   border: 1px solid var(--ink);
   color: var(--ink);
 }
 
-.form-control:focus-visible {
+.form-control:focus-visible,
+.form-select:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
   box-shadow: none;
 }
 
 .form-control.is-invalid,
-.form-control.is-invalid:focus {
+.form-control.is-invalid:focus,
+.form-select.is-invalid,
+.form-select.is-invalid:focus {
   border-color: var(--tomato);
 }
 

@@ -3,6 +3,7 @@ import { create } from 'zustand'
 interface FavouritesState {
   favouriteIds: number[]
   toggleFavourite: (id: number) => void
+  removeFavourite: (id: number) => void
   clearFavourites: () => void
 }
 
@@ -16,6 +17,12 @@ export const useFavouritesStore = create<FavouritesState>((set) => ({
       favouriteIds: state.favouriteIds.includes(id)
         ? state.favouriteIds.filter((favouriteId) => favouriteId !== id)
         : [...state.favouriteIds, id],
+    })),
+
+  // used when a recipe is deleted
+  removeFavourite: (id) =>
+    set((state) => ({
+      favouriteIds: state.favouriteIds.filter((favouriteId) => favouriteId !== id),
     })),
 
   clearFavourites: () => set({ favouriteIds: [] }),

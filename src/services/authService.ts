@@ -1,9 +1,9 @@
 import type { Session } from '../types/session'
+import { wait } from '../utils/wait'
 import { ApiError } from './api'
 
 const STORAGE_KEY = 'recipecollection.auth'
 const SESSION_LENGTH = 2 * 60 * 60 * 1000 // 2 hours, in milliseconds
-const LOGIN_DELAY = 500
 
 // this login is just pretend, a real app would check the password on a server
 export const DEMO_ACCOUNT = {
@@ -12,14 +12,9 @@ export const DEMO_ACCOUNT = {
   password: 'pancakes',
 }
 
-// waits a bit, so it feels like asking a real server
-function wait(milliseconds: number) {
-  return new Promise((resolve) => setTimeout(resolve, milliseconds))
-}
-
 export const authService = {
   async login(email: string, password: string): Promise<Session> {
-    await wait(LOGIN_DELAY)
+    await wait()
 
     const emailMatches = email.trim().toLowerCase() === DEMO_ACCOUNT.email
     if (!emailMatches || password !== DEMO_ACCOUNT.password) {
