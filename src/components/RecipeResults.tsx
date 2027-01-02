@@ -1,6 +1,6 @@
 import type { Recipe } from '../types/recipe'
 import ErrorMessage from './ErrorMessage'
-import LoadingMessage from './LoadingMessage'
+import LoadingGrid from './LoadingGrid'
 import RecipeGrid from './RecipeGrid'
 
 interface RecipeResultsProps {
@@ -20,7 +20,7 @@ function RecipeResults({
   emptyMessage = 'There are no recipes yet.',
 }: RecipeResultsProps) {
   if (loading) {
-    return <LoadingMessage text="Loading recipes…" />
+    return <LoadingGrid />
   }
   if (error) {
     return <ErrorMessage message={error} onRetry={onRetry} />
