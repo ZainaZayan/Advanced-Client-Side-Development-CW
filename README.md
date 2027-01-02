@@ -21,7 +21,7 @@ Open the address shown in the terminal, normally http://localhost:5173/Advanced-
 
 ## Features so far
 
-- Browse all the recipes as cards, and see the three quickest on the home page
+- Browse all the recipes, and see the four quickest on the home page
 - Pick a category on the home page to see only those recipes
 - Open a recipe to see its times, servings, ingredients and method
 - Log in and log out. Login lasts two hours and survives a refresh

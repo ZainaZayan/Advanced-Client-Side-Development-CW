@@ -20,7 +20,7 @@ function RecipeNew() {
 
   return (
     <div className="form-page">
-      <PageHeader title="Add a recipe" description="Write a new card for the box." />
+      <PageHeader title="Add a recipe" description="Put your own dish on the table." />
       <RecipeForm
         defaultValues={emptyForm}
         onSubmit={handleCreate}

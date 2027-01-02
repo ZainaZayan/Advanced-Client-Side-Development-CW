@@ -29,7 +29,7 @@ function AppLayout() {
   }, [pathname, setJustLoggedOut])
 
   return (
-    <div className="d-flex flex-column min-vh-100">
+    <div className="app-layout d-flex flex-column min-vh-100">
       {/* a button and not a link, because hashrouter would think #main is a page */}
       <button
         type="button"

@@ -3,11 +3,12 @@
   --ink: #1f2a44;
   --tomato: #c81e3a;
   --butter: #ffd84d;
-  --cream: #fff6e5;
-  --rule: #e6d5b5;
-  --heading-font: 'Young Serif', Georgia, serif;
+  --rule: #d5d9e3;
+  --heading-font: Shrikhand, Georgia, serif;
 
-  --bs-body-bg: var(--cream);
+  --bs-body-font-family: Karla, sans-serif;
+  --bs-body-font-size: 1.125rem;
+  --bs-body-bg: #fff;
   --bs-body-color: var(--ink);
   --bs-link-color-rgb: 31, 42, 68;
   --bs-link-hover-color-rgb: 200, 30, 58;
@@ -55,7 +56,7 @@ main:focus {
   --bs-btn-font-weight: 700;
 }
 
-/* bootstrap red is too light to read on cream, so delete uses our red */
+/* bootstrap red is too light to read, so delete uses our red */
 .btn-outline-danger {
   --bs-btn-color: var(--tomato);
   --bs-btn-border-color: var(--tomato);
@@ -73,19 +74,6 @@ main:focus {
   left: 0.5rem;
 }
 
-/* the red checked tablecloth at the top and bottom of every page */
-.app-navbar::before,
-.app-footer::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 24px;
-  background:
-    linear-gradient(90deg, rgb(200 30 58 / 55%) 50%, transparent 50%) 0 0 / 16px 16px,
-    linear-gradient(rgb(200 30 58 / 55%) 50%, transparent 50%) 0 0 / 16px 16px,
-    #fff;
-}
-
 /* menu */
 .app-navbar {
   --bs-navbar-color: var(--ink);
@@ -94,8 +82,7 @@ main:focus {
   --bs-navbar-brand-color: var(--ink);
   --bs-navbar-brand-hover-color: var(--ink);
   --bs-navbar-toggler-border-color: var(--ink);
-  padding-top: calc(24px + 0.75rem);
-  padding-bottom: 0.75rem;
+  padding-block: 0.75rem;
 }
 
 .app-navbar .navbar-brand {
@@ -122,9 +109,14 @@ main:focus {
 }
 
 .app-footer {
-  position: relative;
-  padding-top: calc(24px + 1rem);
-  padding-bottom: 1rem;
+  padding-block: 1.5rem;
+}
+
+/* white behind the name, so its easy to read on the checks */
+.app-footer p {
+  width: fit-content;
+  padding: 0.125rem 0.5rem;
+  background-color: #fff;
 }
 
 /* the little message after adding, editing or deleting. it floats over the page */
@@ -147,89 +139,100 @@ main:focus {
   font-weight: 700;
 }
 
+/* stretches something to both edges of the screen, past the normal page width */
+.app-layout {
+  overflow-x: clip;
+}
+
+.full-width {
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+}
+
+/* the red checked tablecloth */
+.laid-table,
+.app-footer {
+  background:
+    linear-gradient(90deg, rgb(200 30 58 / 55%) 50%, transparent 50%) 0 0 / 3rem 3rem,
+    linear-gradient(rgb(200 30 58 / 55%) 50%, transparent 50%) 0 0 / 3rem 3rem,
+    #fff;
+}
+
+/* a photo cut into a circle, with a white rim like a plate */
+.plate {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: clamp(0.375rem, 1vw, 0.75rem) solid #fff;
+  border-radius: 50%;
+  background-color: var(--butter);
+  box-shadow: 0 4px 14px rgb(31 42 68 / 35%);
+}
+
 /* home page */
 .home-title {
-  max-width: 7em;
-  font-size: 2.5rem;
+  font-size: clamp(3rem, 11vw, 8rem);
+  line-height: 1;
 }
 
-@media (min-width: 992px) {
-  .home-title {
-    font-size: 4rem;
-  }
-}
-
-/* 3 cards held out like playing cards */
-.card-fan {
+.laid-table {
   display: flex;
   justify-content: center;
-  min-height: 12rem;
-  margin: 0;
-  padding: 1.5rem 0;
+  gap: 4%;
+  margin-block: 2rem 0;
+  padding-block: 2.5rem;
   list-style: none;
 }
 
-.card-fan li {
-  width: 34%;
-  margin-inline: -0.5%;
-  transform: translateY(1rem) rotate(-8deg);
+.laid-table li {
+  flex: 0 1 18rem;
 }
 
-.card-fan li:nth-child(2) {
-  z-index: 1;
-  transform: none;
-}
-
-.card-fan li:nth-child(3) {
-  transform: translateY(1rem) rotate(8deg);
-}
-
-/* the card you point at comes to the front */
-.card-fan li:hover,
-.card-fan li:focus-within {
-  z-index: 2;
-}
-
-.card-fan a {
+.laid-table a {
   display: block;
-  padding: 4%;
-  box-shadow: 0 6px 16px rgb(31 42 68 / 20%);
   text-align: center;
   text-decoration: none;
 }
 
-.card-fan a:hover span {
-  text-decoration: underline;
-}
-
-.card-fan span {
-  display: block;
-  padding: 0.5rem 0.25rem 0;
-  font-family: var(--heading-font);
-  font-size: 0.9375rem;
+.laid-table span {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  background-color: #fff;
+  font-weight: 700;
   line-height: 1.2;
 }
 
-/* category pictures on the home page */
+.laid-table a:hover span {
+  background-color: var(--butter);
+}
+
+/* the yellow part of the home page, with a picture for each category */
+.categories {
+  margin-bottom: 3rem;
+  padding-block: 2rem;
+  background-color: var(--butter);
+}
+
 .category-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  justify-content: center;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .category-links li {
-  flex: 1 0 6.25rem;
+  flex: 0 1 clamp(6rem, 27vw, 11rem);
 }
 
 .category-links a {
   display: block;
-  overflow: hidden;
-  padding-bottom: 0.5rem;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
+  font-size: 1.25rem;
   font-weight: 700;
   text-align: center;
   text-decoration: none;
@@ -243,99 +246,41 @@ main:focus {
   display: block;
   width: 100%;
   height: auto;
-  margin-bottom: 0.5rem;
 }
 
-/* one colour for each category */
-.tab-breakfast {
-  background-color: #fbd58f;
-}
-
-.tab-lunch {
-  background-color: #cfe5bf;
-}
-
-.tab-dinner {
-  background-color: #c5d8ec;
-}
-
-.tab-dessert {
-  background-color: #f6c9d5;
-}
-
-.tab-snack {
-  background-color: #e3cdec;
-}
-
-/* cards that look like the ones in a recipe box */
-.index-card {
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  background-color: #fff;
-}
-
-/* keeps the facts at the bottom, so cards next to each other line up */
-.recipe-card,
-.card-text-area {
-  display: flex;
-  flex-direction: column;
-}
-
-.recipe-card {
+/* a recipe in a list */
+.recipe-plate {
   position: relative;
-  height: 100%;
+  text-align: center;
 }
 
-.card-text-area {
-  flex: 1;
+.recipe-plate h3 {
+  margin: 1rem 0 0.25rem;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
-.card-text-area .recipe-facts {
-  margin-top: auto;
-}
-
-.recipe-card:hover {
-  box-shadow: 0 6px 16px rgb(31 42 68 / 20%);
-}
-
-.recipe-card a {
+.recipe-plate a {
   text-decoration: none;
 }
 
-.recipe-card:hover a {
+.recipe-plate:hover a {
   text-decoration: underline;
 }
 
 .recipe-photo {
   position: relative;
+  max-width: 22rem;
+  margin-inline: auto;
 }
 
-/* crops every photo to the same shape */
-.recipe-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-/* the category tab, sitting on the bottom of the photo */
-.card-tab {
-  position: absolute;
-  bottom: 0;
-  left: 1rem;
-  padding: 0.25rem 1rem;
-  border-radius: 8px 8px 0 0;
-  font-weight: 700;
-}
-
-/* sits above the link that covers the whole card, so it can be clicked */
+/* sits above the link that covers the whole plate, so it can be clicked */
 .favourite-button {
   position: absolute;
   z-index: 2;
-  top: 0.75rem;
-  right: 0.75rem;
+  top: 4%;
+  right: 4%;
   width: 2.75rem;
   height: 2.75rem;
   border: 0;
@@ -350,12 +295,6 @@ main:focus {
 .favourite-button:hover,
 .favourite-button[aria-pressed='true'] {
   background-color: var(--butter);
-}
-
-/* the red line under the title, like a real index card */
-.card-heading {
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--tomato);
 }
 
 .recipe-facts {
@@ -416,6 +355,7 @@ main:focus {
 
 /* the "are you sure?" box */
 .confirm-dialog {
+  border: 0;
   max-width: min(28rem, calc(100% - 2rem));
   color: var(--ink);
 }
@@ -432,8 +372,7 @@ main:focus {
 
 .login-message {
   padding: 0.5rem 1rem;
-  border-left: 6px solid var(--butter);
-  background-color: #fff;
+  background-color: var(--butter);
 }
 
 .form-label {
