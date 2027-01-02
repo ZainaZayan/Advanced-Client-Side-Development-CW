@@ -236,7 +236,7 @@ Days 1 and 2 were built on `develop`, which is no longer used.
 - The student said the sage green site looked worse than the first version, and asked for a proper study and a redesign of every part.
 - Studied recipe sites, form rules and what makes a site look unprofessional. Notes and the list of changes are in the last section of docs/07-look-and-home-page-study.md.
 - Built it on the `redesign` branch. `CategoryTab` is back, `LoadingGrid` is new. No new packages.
-- The student wanted a different top for the home page, sent a picture of one they like, and picked the noodles out of three tries. `TopDishes` moves through four dishes in a circle. `HomePhotos` was taken out again.
+- The student wanted a different top for the home page, sent a picture of one they like, and picked the noodles out of three tries. `TopDishes` moves through four dishes in a circle. `HomePhotos` was taken out again. Dots choose the dish, and the header is slimmer.
 - The categories have no boxes now, only a marker pen line under each name.
 - All 162 tests pass. Adding, editing, deleting, login and favourites were checked in a browser on phone and laptop sizes.
 - Next: the student looks at the pictures. After a yes, merge into `main` and publish.

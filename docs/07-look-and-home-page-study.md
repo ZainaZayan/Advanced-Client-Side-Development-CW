@@ -113,5 +113,6 @@ The student picked the big bowl of noodles from three pictures, and asked for it
 
 - `TOP_DISHES` in `src/utils/topDishes.ts` is a list of recipe ids and pictures. The name, time and difficulty come from the recipe itself.
 - The position goes up by one every 5 seconds. `%` takes it back to 0 after the last dish.
-- There are buttons for previous, next and pause, so the movement can be stopped, and everything works with a keyboard. With reduced motion turned on, the dish changes without sliding (Lecture 8).
+- There is one dot for each dish. Pressing a dot shows that dish and stops the movement, so nobody has to chase a moving page (things that move by themselves need a way to stop). The dots work with a keyboard. With reduced motion turned on, the dish changes without sliding (Lecture 8).
+- It first had previous, pause and next buttons. The student found them crowded on a phone, so the dots replaced them, and the header and the heading were made smaller.
 - The pictures were cut out of the student's own recipe photos.
