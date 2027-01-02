@@ -41,7 +41,7 @@ function RecipeForm({ defaultValues, onSubmit, submitLabel, cancelTo }: RecipeFo
   }
 
   return (
-    <form className="index-card p-4" onSubmit={handleSubmit(save)} noValidate>
+    <form onSubmit={handleSubmit(save)} noValidate>
       <Controller
         name="title"
         control={control}

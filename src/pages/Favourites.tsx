@@ -24,7 +24,7 @@ function Favourites() {
           loading={loading}
           error={error}
           onRetry={retry}
-          emptyMessage="You haven't saved any recipes yet. Press the heart on a card to keep it here."
+          emptyMessage="You haven't saved any recipes yet. Press the heart on a plate to keep it here."
         />
       </section>
     </>
