@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import CategoryLinks from '../components/CategoryLinks'
-import RecipeImage from '../components/RecipeImage'
+import HomePhotos from '../components/HomePhotos'
 import RecipeResults from '../components/RecipeResults'
 import { useAuth } from '../hooks/useAuth'
 import { usePageTitle } from '../hooks/usePageTitle'
@@ -9,14 +9,15 @@ import { APP_NAME } from '../utils/appName'
 import { totalMinutes } from '../utils/totalMinutes'
 
 const QUICK_RECIPE_COUNT = 4
-const MAIN_RECIPE_ID = 5 // nasi goreng, the big photo at the top
+// the photos at the top: nasi goreng, naan roti and tres leches
+const TOP_RECIPE_IDS = [5, 6, 9]
 
 function Home() {
   usePageTitle(APP_NAME)
   const { recipes, loading, error, retry } = useRecipes()
   const { session } = useAuth()
   const greeting = session ? `Hi ${session.name}! ` : ''
-  const mainRecipe = recipes.find((recipe) => recipe.id === MAIN_RECIPE_ID)
+  const topRecipes = recipes.filter((recipe) => TOP_RECIPE_IDS.includes(recipe.id))
   // sort a copy by time, then take the quickest 4
   const quickRecipes = [...recipes]
     .sort((a, b) => totalMinutes(a) - totalMinutes(b))
@@ -24,22 +25,20 @@ function Home() {
 
   return (
     <>
-      <div className="home-top row align-items-center g-4">
-        <div className="col-md-7">
-          <h1 className="home-title">Find something to cook</h1>
-          <p className="lead">
-            {greeting}Simple recipes for breakfast, lunch, dinner, dessert and snacks.
-          </p>
-          <Link className="btn btn-primary" to="/recipes">
-            See all recipes
-          </Link>
-        </div>
-        <div className="col-md-5">
-          {mainRecipe && (
-            <Link to={`/recipes/${mainRecipe.id}`}>
-              <RecipeImage recipe={mainRecipe} />
+      <div className="home-top">
+        <div className="row align-items-center g-4">
+          <div className="col-md-5">
+            <h1 className="home-title">Find something to cook</h1>
+            <p className="lead">
+              {greeting}Simple recipes for breakfast, lunch, dinner, dessert and snacks.
+            </p>
+            <Link className="btn btn-primary" to="/recipes">
+              See all recipes
             </Link>
-          )}
+          </div>
+          <div className="col-md-7">
+            <HomePhotos recipes={topRecipes} />
+          </div>
         </div>
       </div>
 
