@@ -1,39 +1,16 @@
 import { Link, useParams } from 'react-router-dom'
-import ErrorMessage from '../components/ErrorMessage'
-import LoadingMessage from '../components/LoadingMessage'
 import PageHeader from '../components/PageHeader'
 import RecipeFacts from '../components/RecipeFacts'
 import RecipePhoto from '../components/RecipePhoto'
+import RecipeStatus from '../components/RecipeStatus'
 import { useRecipe } from '../hooks/useRecipe'
 
 function RecipeDetail() {
   const { id } = useParams()
   const { recipe, loading, notFound, error, retry } = useRecipe(id)
 
-  if (loading) {
-    return <LoadingMessage text="Loading recipe…" />
-  }
-
-  if (notFound) {
-    return (
-      <PageHeader
-        title="Recipe not found"
-        description="This recipe does not exist, or it has been deleted."
-      >
-        <Link className="btn btn-primary" to="/recipes">
-          Back to all recipes
-        </Link>
-      </PageHeader>
-    )
-  }
-
-  if (error || !recipe) {
-    return (
-      <>
-        <PageHeader title="Recipe unavailable" />
-        <ErrorMessage message={error} onRetry={retry} />
-      </>
-    )
+  if (!recipe) {
+    return <RecipeStatus loading={loading} notFound={notFound} error={error} onRetry={retry} />
   }
 
   return (
