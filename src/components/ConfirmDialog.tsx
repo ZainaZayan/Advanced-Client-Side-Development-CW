@@ -36,12 +36,12 @@ function ConfirmDialog({
   return (
     <dialog
       ref={dialogRef}
-      className="index-card confirm-dialog p-4"
+      className="confirm-dialog p-4"
       aria-labelledby="dialog-title"
       aria-describedby="dialog-text"
       onClose={onCancel}
     >
-      <h2 id="dialog-title" className="card-heading h4">
+      <h2 id="dialog-title" className="h3">
         {title}
       </h2>
       <p id="dialog-text">{text}</p>

@@ -4,23 +4,17 @@ import { totalMinutes } from '../utils/totalMinutes'
 
 interface RecipeFactsProps {
   recipe: Recipe
-  detailed?: boolean
 }
 
-function RecipeFacts({ recipe, detailed = false }: RecipeFactsProps) {
+function RecipeFacts({ recipe }: RecipeFactsProps) {
   const facts = [
+    { label: 'Category', value: recipe.category },
     { label: 'Difficulty', value: recipe.difficulty },
+    { label: 'Preparation', value: formatMinutes(recipe.prepMinutes) },
+    { label: 'Cooking', value: formatMinutes(recipe.cookMinutes) },
     { label: 'Total time', value: formatMinutes(totalMinutes(recipe)) },
+    { label: 'Servings', value: String(recipe.servings) },
   ]
-
-  // the recipe page shows a bit more than the cards
-  if (detailed) {
-    facts.push(
-      { label: 'Preparation', value: formatMinutes(recipe.prepMinutes) },
-      { label: 'Cooking', value: formatMinutes(recipe.cookMinutes) },
-      { label: 'Servings', value: String(recipe.servings) },
-    )
-  }
 
   return (
     <dl className="recipe-facts">

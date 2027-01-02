@@ -10,16 +10,16 @@ afterEach(() => {
 })
 
 describe('Recipes page', () => {
-  it('shows a loading message, then a card for every recipe', async () => {
+  it('shows a loading message, then a photo and name for every recipe', async () => {
     vi.spyOn(recipeService, 'list').mockResolvedValue(testRecipes)
     renderApp('/recipes')
     expect(screen.getByText('Loading recipes…')).toBeInTheDocument()
 
-    const cards = await screen.findAllByRole('article')
+    const items = await screen.findAllByRole('article')
 
-    expect(cards).toHaveLength(2)
-    expect(within(cards[0]).getByRole('link', { name: 'Test Soup' })).toBeInTheDocument()
-    expect(within(cards[0]).getByText('1 hr 15 min')).toBeInTheDocument()
+    expect(items).toHaveLength(2)
+    expect(within(items[0]).getByRole('link', { name: 'Test Soup' })).toBeInTheDocument()
+    expect(within(items[0]).getByText(/1 hr 15 min/)).toBeInTheDocument()
     expect(screen.queryByText('Loading recipes…')).not.toBeInTheDocument()
   })
 

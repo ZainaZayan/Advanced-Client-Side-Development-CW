@@ -18,7 +18,7 @@ describe('App routes', () => {
   it('shows the home page inside the shared layout', () => {
     renderApp('/')
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Pick a card, any card.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Find something to cook' })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()
     expect(document.title).toBe(APP_NAME)
@@ -42,7 +42,7 @@ describe('App routes', () => {
 
     await user.click(screen.getByRole('link', { name: 'Go to the home page' }))
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Pick a card, any card.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Find something to cook' })).toBeInTheDocument()
   })
 
   it('lets keyboard users skip the menu', async () => {
@@ -56,9 +56,9 @@ describe('App routes', () => {
     expect(screen.getByRole('main')).toHaveFocus()
   })
 
-  it('shows the three quickest recipes on the home page', async () => {
+  it('shows the four quickest recipes on the home page', async () => {
     vi.spyOn(recipeService, 'list').mockResolvedValue(
-      [50, 10, 40, 20].map((cookMinutes, index) => ({
+      [50, 10, 40, 20, 30].map((cookMinutes, index) => ({
         ...testRecipes[0],
         id: index + 1,
         title: `Recipe ${cookMinutes}`,
@@ -68,11 +68,12 @@ describe('App routes', () => {
     )
     renderApp('/')
 
-    const cards = await screen.findAllByRole('article')
+    const items = await screen.findAllByRole('article')
 
-    expect(cards.map((card) => within(card).getByRole('link').textContent)).toEqual([
+    expect(items.map((item) => within(item).getByRole('link').textContent)).toEqual([
       'Recipe 10',
       'Recipe 20',
+      'Recipe 30',
       'Recipe 40',
     ])
   })

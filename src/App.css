@@ -1,24 +1,26 @@
-/* our colours and heading font, change them here and the whole site changes */
+/* our colours and font, change them here and the whole site changes */
 :root {
-  --ink: #1f2a44;
-  --tomato: #c81e3a;
-  --butter: #ffd84d;
-  --cream: #fff6e5;
-  --rule: #e6d5b5;
-  --heading-font: 'Young Serif', Georgia, serif;
+  --ink: #22302a;
+  --sage: #c7d1b8;
+  --pale-sage: #e0e6d8;
+  --green: #1d5737;
+  --red: #a0172a;
+  --grey: #3f4a44;
+  --rule: #a5b295;
 
-  --bs-body-bg: var(--cream);
+  --bs-body-font-family: 'Work Sans', sans-serif;
+  --bs-body-bg: var(--sage);
   --bs-body-color: var(--ink);
-  --bs-link-color-rgb: 31, 42, 68;
-  --bs-link-hover-color-rgb: 200, 30, 58;
+  --bs-link-color-rgb: 29, 87, 55;
+  --bs-link-hover-color-rgb: 34, 48, 42;
 }
 
 h1,
 h2,
 h3,
-.navbar-brand {
-  font-family: var(--heading-font);
-  font-weight: 400;
+.h3,
+.h4 {
+  font-weight: 600;
 }
 
 /* bootstrap has its own faint outline for these, so they are listed here too */
@@ -39,31 +41,24 @@ main:focus {
 
 /* buttons */
 .btn-primary {
-  --bs-btn-bg: var(--butter);
-  --bs-btn-color: var(--ink);
-  --bs-btn-border-color: var(--ink);
+  --bs-btn-bg: var(--green);
+  --bs-btn-border-color: var(--green);
   --bs-btn-hover-bg: var(--ink);
-  --bs-btn-hover-color: #fff;
   --bs-btn-hover-border-color: var(--ink);
   --bs-btn-active-bg: var(--ink);
-  --bs-btn-active-color: #fff;
   --bs-btn-active-border-color: var(--ink);
-  --bs-btn-disabled-bg: var(--butter);
-  --bs-btn-disabled-color: var(--ink);
-  --bs-btn-disabled-border-color: var(--ink);
-  --bs-btn-border-width: 2px;
-  --bs-btn-font-weight: 700;
+  --bs-btn-disabled-bg: var(--green);
+  --bs-btn-disabled-border-color: var(--green);
 }
 
-/* bootstrap red is too light to read on cream, so delete uses our red */
+/* bootstrap red is hard to read on sage, so delete uses our red */
 .btn-outline-danger {
-  --bs-btn-color: var(--tomato);
-  --bs-btn-border-color: var(--tomato);
-  --bs-btn-hover-bg: var(--tomato);
-  --bs-btn-hover-border-color: var(--tomato);
-  --bs-btn-active-bg: var(--tomato);
-  --bs-btn-active-border-color: var(--tomato);
-  --bs-btn-border-width: 2px;
+  --bs-btn-color: var(--red);
+  --bs-btn-border-color: var(--red);
+  --bs-btn-hover-bg: var(--red);
+  --bs-btn-hover-border-color: var(--red);
+  --bs-btn-active-bg: var(--red);
+  --bs-btn-active-border-color: var(--red);
 }
 
 .skip-button:focus {
@@ -73,33 +68,20 @@ main:focus {
   left: 0.5rem;
 }
 
-/* the red checked tablecloth at the top and bottom of every page */
-.app-navbar::before,
-.app-footer::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 24px;
-  background:
-    linear-gradient(90deg, rgb(200 30 58 / 55%) 50%, transparent 50%) 0 0 / 16px 16px,
-    linear-gradient(rgb(200 30 58 / 55%) 50%, transparent 50%) 0 0 / 16px 16px,
-    #fff;
-}
-
 /* menu */
 .app-navbar {
   --bs-navbar-color: var(--ink);
-  --bs-navbar-hover-color: var(--ink);
-  --bs-navbar-active-color: var(--ink);
-  --bs-navbar-brand-color: var(--ink);
-  --bs-navbar-brand-hover-color: var(--ink);
+  --bs-navbar-hover-color: var(--green);
+  --bs-navbar-active-color: var(--green);
+  --bs-navbar-brand-color: var(--green);
+  --bs-navbar-brand-hover-color: var(--green);
   --bs-navbar-toggler-border-color: var(--ink);
-  padding-top: calc(24px + 0.75rem);
-  padding-bottom: 0.75rem;
+  padding-block: 1rem;
 }
 
 .app-navbar .navbar-brand {
   font-size: 1.5rem;
+  font-weight: 600;
 }
 
 .app-navbar .nav-link {
@@ -110,21 +92,18 @@ main:focus {
   text-decoration: underline;
 }
 
-/* makes the current page look highlighted with a yellow pen */
 .app-navbar .nav-link.active {
-  font-weight: 700;
-  background: linear-gradient(transparent 45%, var(--butter) 45% 85%, transparent 85%);
+  font-weight: 600;
 }
 
 .data-notice {
-  border-block: 1px solid var(--rule);
+  background-color: var(--pale-sage);
   font-size: 0.9375rem;
 }
 
 .app-footer {
-  position: relative;
-  padding-top: calc(24px + 1rem);
-  padding-bottom: 1rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--rule);
 }
 
 /* the little message after adding, editing or deleting. it floats over the page */
@@ -141,97 +120,52 @@ main:focus {
   max-width: 24rem;
   margin-inline: auto;
   padding: 0.75rem 1rem;
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  background-color: var(--butter);
-  font-weight: 700;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  background-color: #fff;
 }
 
 /* home page */
+.home-top {
+  padding-block: 1.5rem;
+}
+
 .home-title {
-  max-width: 7em;
-  font-size: 2.5rem;
+  max-width: 8em;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
 }
 
-@media (min-width: 992px) {
-  .home-title {
-    font-size: 4rem;
-  }
+.home-top .recipe-image {
+  aspect-ratio: 4 / 3;
 }
 
-/* 3 cards held out like playing cards */
-.card-fan {
-  display: flex;
-  justify-content: center;
-  min-height: 12rem;
-  margin: 0;
-  padding: 1.5rem 0;
-  list-style: none;
+.home-section {
+  margin-top: 3rem;
 }
 
-.card-fan li {
-  width: 34%;
-  margin-inline: -0.5%;
-  transform: translateY(1rem) rotate(-8deg);
+.home-section h2 {
+  margin-bottom: 1.25rem;
 }
 
-.card-fan li:nth-child(2) {
-  z-index: 1;
-  transform: none;
-}
-
-.card-fan li:nth-child(3) {
-  transform: translateY(1rem) rotate(8deg);
-}
-
-/* the card you point at comes to the front */
-.card-fan li:hover,
-.card-fan li:focus-within {
-  z-index: 2;
-}
-
-.card-fan a {
-  display: block;
-  padding: 4%;
-  box-shadow: 0 6px 16px rgb(31 42 68 / 20%);
-  text-align: center;
-  text-decoration: none;
-}
-
-.card-fan a:hover span {
-  text-decoration: underline;
-}
-
-.card-fan span {
-  display: block;
-  padding: 0.5rem 0.25rem 0;
-  font-family: var(--heading-font);
-  font-size: 0.9375rem;
-  line-height: 1.2;
-}
-
-/* category pictures on the home page */
 .category-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
+  text-align: center;
 }
 
-.category-links li {
-  flex: 1 0 6.25rem;
+@media (min-width: 768px) {
+  .category-links {
+    grid-template-columns: repeat(5, 1fr);
+  }
 }
 
 .category-links a {
   display: block;
-  overflow: hidden;
-  padding-bottom: 0.5rem;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  font-weight: 700;
-  text-align: center;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -241,121 +175,71 @@ main:focus {
 
 .category-links img {
   display: block;
+  width: 7rem;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* every photo is cropped to a square, so the rows line up */
+.recipe-image {
+  display: block;
   width: 100%;
   height: auto;
-  margin-bottom: 0.5rem;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
 }
 
-/* one colour for each category */
-.tab-breakfast {
-  background-color: #fbd58f;
-}
-
-.tab-lunch {
-  background-color: #cfe5bf;
-}
-
-.tab-dinner {
-  background-color: #c5d8ec;
-}
-
-.tab-dessert {
-  background-color: #f6c9d5;
-}
-
-.tab-snack {
-  background-color: #e3cdec;
-}
-
-/* cards that look like the ones in a recipe box */
-.index-card {
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  background-color: #fff;
-}
-
-/* keeps the facts at the bottom, so cards next to each other line up */
-.recipe-card,
-.card-text-area {
-  display: flex;
-  flex-direction: column;
-}
-
-.recipe-card {
+/* a recipe in the grid */
+.recipe-item {
   position: relative;
-  height: 100%;
+  margin-bottom: 0.75rem;
 }
 
-.card-text-area {
-  flex: 1;
+.recipe-item h3 {
+  margin: 0.75rem 0 0.125rem;
+  font-size: 1.125rem;
 }
 
-.card-text-area .recipe-facts {
-  margin-top: auto;
-}
-
-.recipe-card:hover {
-  box-shadow: 0 6px 16px rgb(31 42 68 / 20%);
-}
-
-.recipe-card a {
+.recipe-item a {
+  color: var(--ink);
   text-decoration: none;
 }
 
-.recipe-card:hover a {
+.recipe-item:hover a {
   text-decoration: underline;
+}
+
+.recipe-item p {
+  margin: 0;
+  color: var(--grey);
 }
 
 .recipe-photo {
   position: relative;
 }
 
-/* crops every photo to the same shape */
-.recipe-image {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-/* the category tab, sitting on the bottom of the photo */
-.card-tab {
-  position: absolute;
-  bottom: 0;
-  left: 1rem;
-  padding: 0.25rem 1rem;
-  border-radius: 8px 8px 0 0;
-  font-weight: 700;
-}
-
-/* sits above the link that covers the whole card, so it can be clicked */
+/* sits above the link that covers the whole recipe, so it can be clicked */
 .favourite-button {
   position: absolute;
   z-index: 2;
-  top: 0.75rem;
-  right: 0.75rem;
+  top: 0.5rem;
+  right: 0.5rem;
   width: 2.75rem;
   height: 2.75rem;
   border: 0;
   border-radius: 50%;
   background-color: #fff;
-  box-shadow: 0 2px 6px rgb(31 42 68 / 30%);
-  color: var(--tomato);
+  color: var(--green);
   font-size: 1.5rem;
   line-height: 1;
 }
 
 .favourite-button:hover,
 .favourite-button[aria-pressed='true'] {
-  background-color: var(--butter);
-}
-
-/* the red line under the title, like a real index card */
-.card-heading {
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--tomato);
+  background-color: var(--green);
+  color: #fff;
 }
 
 .recipe-facts {
@@ -372,7 +256,7 @@ main:focus {
 
 .recipe-facts dd {
   margin: 0;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* recipe page */
@@ -403,8 +287,8 @@ main:focus {
 .recipe-steps li::before {
   content: counter(step);
   flex: 0 0 1.5rem;
-  color: var(--tomato);
-  font-family: var(--heading-font);
+  color: var(--green);
+  font-weight: 600;
   font-size: 1.75rem;
   line-height: 1;
 }
@@ -416,12 +300,13 @@ main:focus {
 
 /* the "are you sure?" box */
 .confirm-dialog {
+  border: 0;
   max-width: min(28rem, calc(100% - 2rem));
   color: var(--ink);
 }
 
 .confirm-dialog::backdrop {
-  background-color: rgb(31 42 68 / 60%);
+  background-color: rgb(34 48 42 / 60%);
 }
 
 /* login page */
@@ -432,12 +317,11 @@ main:focus {
 
 .login-message {
   padding: 0.5rem 1rem;
-  border-left: 6px solid var(--butter);
-  background-color: #fff;
+  background-color: var(--pale-sage);
 }
 
 .form-label {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .form-control,
@@ -445,6 +329,7 @@ main:focus {
 .form-select,
 .form-select:focus {
   border: 1px solid var(--ink);
+  background-color: #fff;
   color: var(--ink);
 }
 
@@ -459,9 +344,9 @@ main:focus {
 .form-control.is-invalid:focus,
 .form-select.is-invalid,
 .form-select.is-invalid:focus {
-  border-color: var(--tomato);
+  border-color: var(--red);
 }
 
 .invalid-feedback {
-  color: var(--tomato);
+  color: var(--red);
 }

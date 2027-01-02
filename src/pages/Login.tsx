@@ -64,46 +64,42 @@ function Login() {
         </p>
       )}
 
-      <div className="index-card p-4">
-        <div className="card-heading mb-3">
-          <p className="mb-2">This is a practice login, so don't use a real password. Use these:</p>
-          <p className="mb-0">
-            Email: <b>{DEMO_ACCOUNT.email}</b>
-            <br />
-            Password: <b>{DEMO_ACCOUNT.password}</b>
+      <p>This is a practice login, so don't use a real password. Use these:</p>
+      <p>
+        Email: <b>{DEMO_ACCOUNT.email}</b>
+        <br />
+        Password: <b>{DEMO_ACCOUNT.password}</b>
+      </p>
+      <form onSubmit={handleSubmit} noValidate>
+        <TextField
+          id="email"
+          label="Email"
+          type="email"
+          autoComplete="username"
+          value={email}
+          error={emailTouched ? emailError : ''}
+          onChange={setEmail}
+          onBlur={() => setEmailTouched(true)}
+        />
+        <TextField
+          id="password"
+          label="Password"
+          type="password"
+          autoComplete="current-password"
+          value={password}
+          error={passwordTouched ? passwordError : ''}
+          onChange={setPassword}
+          onBlur={() => setPasswordTouched(true)}
+        />
+        {loginError && (
+          <p className="alert alert-danger" role="alert">
+            {loginError}
           </p>
-        </div>
-        <form onSubmit={handleSubmit} noValidate>
-          <TextField
-            id="email"
-            label="Email"
-            type="email"
-            autoComplete="username"
-            value={email}
-            error={emailTouched ? emailError : ''}
-            onChange={setEmail}
-            onBlur={() => setEmailTouched(true)}
-          />
-          <TextField
-            id="password"
-            label="Password"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            error={passwordTouched ? passwordError : ''}
-            onChange={setPassword}
-            onBlur={() => setPasswordTouched(true)}
-          />
-          {loginError && (
-            <p className="alert alert-danger" role="alert">
-              {loginError}
-            </p>
-          )}
-          <button type="submit" className="btn btn-primary" disabled={!formIsValid || busy}>
-            {busy ? 'Logging in…' : 'Log in'}
-          </button>
-        </form>
-      </div>
+        )}
+        <button type="submit" className="btn btn-primary" disabled={!formIsValid || busy}>
+          {busy ? 'Logging in…' : 'Log in'}
+        </button>
+      </form>
     </div>
   )
 }

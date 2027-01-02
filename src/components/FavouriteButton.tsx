@@ -18,7 +18,7 @@ function FavouriteButton({ recipe }: FavouriteButtonProps) {
     if (session) {
       toggleFavourite(recipe.id)
       if (pathname === '/favourites') {
-        // the card goes away on this page, so move the keyboard focus to the page
+        // the recipe goes away on this page, so move the keyboard focus to the page
         document.querySelector('main')?.focus()
       }
     } else {
