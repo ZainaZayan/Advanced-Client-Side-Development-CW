@@ -55,6 +55,17 @@ main:focus {
   --bs-btn-font-weight: 700;
 }
 
+/* bootstrap red is too light to read on cream, so delete uses our red */
+.btn-outline-danger {
+  --bs-btn-color: var(--tomato);
+  --bs-btn-border-color: var(--tomato);
+  --bs-btn-hover-bg: var(--tomato);
+  --bs-btn-hover-border-color: var(--tomato);
+  --bs-btn-active-bg: var(--tomato);
+  --bs-btn-active-border-color: var(--tomato);
+  --bs-btn-border-width: 2px;
+}
+
 .skip-button:focus {
   position: absolute;
   z-index: 10;
