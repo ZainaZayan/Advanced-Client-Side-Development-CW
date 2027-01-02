@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import RecipeDetail from './pages/RecipeDetail'
+import RecipeNew from './pages/RecipeNew'
 import Recipes from './pages/Recipes'
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
         {/* only logged in users can open the pages in here */}
         <Route element={<RequireAuth />}>
           <Route path="favourites" element={<Favourites />} />
+          <Route path="recipes/new" element={<RecipeNew />} />
         </Route>
         {/* any other address */}
         <Route path="*" element={<NotFound />} />

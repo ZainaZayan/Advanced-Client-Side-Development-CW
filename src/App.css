@@ -398,6 +398,21 @@ main:focus {
   line-height: 1;
 }
 
+.form-page {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+/* the "are you sure?" box */
+.confirm-dialog {
+  max-width: min(28rem, calc(100% - 2rem));
+  color: var(--ink);
+}
+
+.confirm-dialog::backdrop {
+  background-color: rgb(31 42 68 / 60%);
+}
+
 /* login page */
 .login-page {
   max-width: 32rem;
