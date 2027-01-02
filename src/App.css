@@ -1,15 +1,17 @@
 /* our colours and font, change them here and the whole site changes */
 :root {
   --ink: #22302a;
-  --green: #1f6b45;
-  --pale-green: #e8f2ec;
-  --red: #b3202f;
-  --grey: #56645c;
-  --rule: #d5dfd9;
+  --sage: #c7d1b8;
+  --pale-sage: #e0e6d8;
+  --green: #1d5737;
+  --red: #a0172a;
+  --grey: #3f4a44;
+  --rule: #a5b295;
 
   --bs-body-font-family: 'Work Sans', sans-serif;
+  --bs-body-bg: var(--sage);
   --bs-body-color: var(--ink);
-  --bs-link-color-rgb: 31, 107, 69;
+  --bs-link-color-rgb: 29, 87, 55;
   --bs-link-hover-color-rgb: 34, 48, 42;
 }
 
@@ -49,7 +51,7 @@ main:focus {
   --bs-btn-disabled-border-color: var(--green);
 }
 
-/* bootstrap red is a bit bright, so delete uses our red */
+/* bootstrap red is hard to read on sage, so delete uses our red */
 .btn-outline-danger {
   --bs-btn-color: var(--red);
   --bs-btn-border-color: var(--red);
@@ -95,7 +97,7 @@ main:focus {
 }
 
 .data-notice {
-  background-color: var(--pale-green);
+  background-color: var(--pale-sage);
   font-size: 0.9375rem;
 }
 
@@ -120,7 +122,7 @@ main:focus {
   padding: 0.75rem 1rem;
   border: 1px solid var(--green);
   border-radius: 6px;
-  background-color: var(--pale-green);
+  background-color: #fff;
 }
 
 /* home page */
@@ -315,7 +317,7 @@ main:focus {
 
 .login-message {
   padding: 0.5rem 1rem;
-  background-color: var(--pale-green);
+  background-color: var(--pale-sage);
 }
 
 .form-label {
@@ -327,6 +329,7 @@ main:focus {
 .form-select,
 .form-select:focus {
   border: 1px solid var(--ink);
+  background-color: #fff;
   color: var(--ink);
 }
 
