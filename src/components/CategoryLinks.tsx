@@ -10,7 +10,7 @@ function CategoryLinks() {
         <li key={category}>
           <Link to={`/recipes/category/${category}`}>
             <img src={CATEGORY_IMAGES[category].src} alt="" width={480} height={480} />
-            {category}
+            <span className={`marker marker-${category.toLowerCase()}`}>{category}</span>
           </Link>
         </li>
       ))}

@@ -18,7 +18,7 @@ describe('App routes', () => {
   it('shows the home page inside the shared layout', () => {
     renderApp('/')
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Find something to cook' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'What are you cooking today?' })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()
     expect(document.title).toBe(APP_NAME)
@@ -42,7 +42,7 @@ describe('App routes', () => {
 
     await user.click(screen.getByRole('link', { name: 'Go to the home page' }))
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Find something to cook' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'What are you cooking today?' })).toBeInTheDocument()
   })
 
   it('lets keyboard users skip the menu', async () => {

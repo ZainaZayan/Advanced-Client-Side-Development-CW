@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import CategoryLinks from '../components/CategoryLinks'
-import RecipeImage from '../components/RecipeImage'
 import RecipeResults from '../components/RecipeResults'
+import TopDishes from '../components/TopDishes'
 import { useAuth } from '../hooks/useAuth'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { useRecipes } from '../hooks/useRecipes'
@@ -9,14 +9,12 @@ import { APP_NAME } from '../utils/appName'
 import { totalMinutes } from '../utils/totalMinutes'
 
 const QUICK_RECIPE_COUNT = 4
-const MAIN_RECIPE_ID = 5 // nasi goreng, the big photo at the top
 
 function Home() {
   usePageTitle(APP_NAME)
   const { recipes, loading, error, retry } = useRecipes()
   const { session } = useAuth()
   const greeting = session ? `Hi ${session.name}! ` : ''
-  const mainRecipe = recipes.find((recipe) => recipe.id === MAIN_RECIPE_ID)
   // sort a copy by time, then take the quickest 4
   const quickRecipes = [...recipes]
     .sort((a, b) => totalMinutes(a) - totalMinutes(b))
@@ -24,23 +22,20 @@ function Home() {
 
   return (
     <>
-      <div className="home-top row align-items-center g-4">
-        <div className="col-md-7">
-          <h1 className="home-title">Find something to cook</h1>
-          <p className="lead">
-            {greeting}Simple recipes for breakfast, lunch, dinner, dessert and snacks.
-          </p>
+      <div className="home-top">
+        <h1 className="home-title">What are you cooking today?</h1>
+        <p className="lead">
+          {greeting}Easy recipes for every meal.
+        </p>
+        <div className="d-flex flex-wrap justify-content-center gap-2">
           <Link className="btn btn-primary" to="/recipes">
             See all recipes
           </Link>
+          <Link className="btn btn-outline-dark" to="/recipes/new">
+            Add a recipe
+          </Link>
         </div>
-        <div className="col-md-5">
-          {mainRecipe && (
-            <Link to={`/recipes/${mainRecipe.id}`}>
-              <RecipeImage recipe={mainRecipe} />
-            </Link>
-          )}
-        </div>
+        <TopDishes recipes={recipes} />
       </div>
 
       <section className="home-section" aria-labelledby="categories-heading">

@@ -30,7 +30,7 @@ function Navbar() {
   return (
     <nav className="navbar navbar-expand-md app-navbar" aria-label="Main">
       <div className="container">
-        <Link className="navbar-brand" to="/" onClick={closeMenu}>
+        <Link className="navbar-brand app-name" to="/" onClick={closeMenu}>
           {APP_NAME}
         </Link>
         <button

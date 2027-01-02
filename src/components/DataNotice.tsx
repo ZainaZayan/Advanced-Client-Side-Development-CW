@@ -10,10 +10,8 @@ function DataNotice() {
 
   return (
     <aside className="data-notice" aria-label="About your changes">
-      <div className="container d-flex align-items-center justify-content-between gap-3 py-2">
-        <p className="mb-0">
-          Heads up: favourites and recipe changes are lost when you refresh the page.
-        </p>
+      <div className="container d-flex align-items-center justify-content-between gap-3 py-1">
+        <p className="mb-0">Your changes are lost when you refresh the page.</p>
         <button
           type="button"
           className="btn-close flex-shrink-0"

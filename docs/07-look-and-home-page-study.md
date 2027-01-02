@@ -61,3 +61,58 @@ The sections above describe the first look. It was called generic because of the
 The page was white at first. The student then tried four background colours on the real home page and picked sage green. Text contrast on sage: main text 8.7 to 1, small grey text 5.8, links 5.4, errors 5.0. Lecture 8 asks for at least 4.5.
 
 Checked against the brief: it does not ask for any style, and both Bootstrap and custom CSS are accepted (section 5). For criterion 8, there is no sideways scrolling at 375 px or 1280 px, and contrast, `alt` text and keyboard focus are kept. No new tools or React features were added.
+
+---
+
+## Redesign, 2 January 2027
+
+The sage green version looked flat: every page was one colour, with small headings and nothing leading the eye. This section replaces the one above.
+
+### What was read
+
+- [Baymard: list items](https://baymard.com/blog/list-item-design-ecommerce): every item in a list shows the same facts, in the same place.
+- [Baymard: forms](https://baymard.com/blog/form-design) and [web.dev: form design](https://web.dev/learn/forms/design-basics): one main column, labels above the boxes, text of at least 16px, big boxes that are easy to tap, and errors next to the box they are about.
+- [Vercel: interface guidelines](https://vercel.com/design/guidelines): touch targets of at least 44px, motion that respects the reduced motion setting, and colours set on drop-downs.
+- [A review of the NYT Cooking app](https://ixd.prattsi.org/2025/02/design-critique-nyt-cooking-mobile-app/): big photo, then ingredients, then steps. Saving shows a result straight away.
+- [Muffin Group: recipe websites](https://muffingroup.com/blog/recipe-website-design/): most good ones use a white page, large photos and one or two strong colours kept for the things that matter.
+- Articles on what makes a site look unprofessional: sites look unprofessional when spacing and heading sizes change from page to page, when fonts are left on the default, and when every section has the same weight.
+
+### What was wrong and what changed
+
+| Part | Problem | Now |
+|---|---|---|
+| Colours | One green over everything | White page, navy text and buttons, yellow for marker pen lines. Red only for hearts, errors, deleting and step numbers |
+| Fonts | One plain font, small headings | Gabarito for headings, Libre Franklin for text, both from Google Fonts |
+| Corners | 6px, 50% and Bootstrap sizes mixed | 8px on photos, buttons, boxes and messages |
+| Buttons and boxes | 38px high | 48px high, all the same |
+| Timing | Some things changed at once, others slowly | Everything takes 0.15 seconds. Nothing moves if the user turned motion off |
+| Loading | A spinner, then the page jumped | Grey shapes the size of the recipes |
+| Notice about changes | A wide strip under the menu | A thin line above the menu, still on every page |
+| Home page | One photo, categories floating on the green | One big dish at a time, moving in a circle (see below). Bigger category pictures with a marker pen line in their own colour |
+| Recipes | Square crops, category only as text | The photos' own 4:3 shape and a coloured category tab. Time and difficulty under the name |
+| Recipe page | Six small facts in an uneven row | An even grid of facts between two lines |
+| Forms | Long labels pushed the boxes out of line | Short labels, boxes in line, our own arrow on the drop-downs. Buttons fill the width on phones |
+| Tablets | One recipe left alone on a second row | Two in a row on phones, four from 768px |
+
+### Where the methods come from
+
+Custom properties, CSS Grid, `clamp()`, media queries, hover and focus states, reduced motion and loading shapes are in Lecture 8. Google Fonts and the Bootstrap grid and buttons are in Lecture 4. The drop-downs are normal `<select>` elements with Bootstrap's `form-select`, so the keyboard and phones work as usual. No new packages.
+
+### Checks
+
+Contrast: navy on white 14.3 to 1, navy on yellow 9.9 to 1, grey text on white 6.7 to 1, red on white 6.4 to 1. Lecture 8 asks for at least 4.5 to 1. At 375px and 1280px there is no sideways scrolling and the accessibility checker (axe) finds nothing. Lighthouse gives the home page 100 for accessibility.
+
+### The moving dishes
+
+The student picked the big bowl of noodles from three pictures, and asked for it to move through a few top dishes, as long as the code stays simple.
+
+| Option | Decision | Why |
+|---|---|---|
+| Bootstrap carousel | Not used | Lecture 4 lists it, but it needs Bootstrap's JavaScript, which changes the page behind React's back |
+| `useState` and a timer in `useEffect` | **Used** | The same method as the message that closes by itself. The slide is a CSS `transition` |
+
+- `TOP_DISHES` in `src/utils/topDishes.ts` is a list of recipe ids and pictures. The name, time and difficulty come from the recipe itself.
+- The position goes up by one every 5 seconds. `%` takes it back to 0 after the last dish.
+- There is one dot for each dish. Pressing a dot shows that dish and stops the movement, so nobody has to chase a moving page (things that move by themselves need a way to stop). The dots work with a keyboard. With reduced motion turned on, the dish changes without sliding (Lecture 8).
+- It first had previous, pause and next buttons. The student found them crowded on a phone, so the dots replaced them, and the header and the heading were made smaller.
+- The pictures were cut out of the student's own recipe photos.
