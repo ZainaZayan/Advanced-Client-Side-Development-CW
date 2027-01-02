@@ -56,6 +56,8 @@ The sections above describe the first look. It was called generic because of the
 | Categories | The five pictures with no background | CSS Grid, Lecture 8 |
 | Login and recipe form | No box around them | |
 | Font | Work Sans for everything | Google Fonts, Lecture 4 |
-| Colours | White, dark text, one green. Red only for errors and deleting | Custom properties, Lecture 8 |
+| Colours | Sage green page, dark text, dark green buttons and links. White boxes to type in. Red only for errors and deleting | Custom properties, Lecture 8 |
+
+The page was white at first. The student then tried four background colours on the real home page and picked sage green. Text contrast on sage: main text 8.7 to 1, small grey text 5.8, links 5.4, errors 5.0. Lecture 8 asks for at least 4.5.
 
 Checked against the brief: it does not ask for any style, and both Bootstrap and custom CSS are accepted (section 5). For criterion 8, there is no sideways scrolling at 375 px or 1280 px, and contrast, `alt` text and keyboard focus are kept. No new tools or React features were added.
