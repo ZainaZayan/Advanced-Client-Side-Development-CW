@@ -117,7 +117,7 @@ function RecipeForm({ defaultValues, onSubmit, submitLabel, cancelTo }: RecipeFo
             render={({ field, fieldState }) => (
               <TextField
                 id="prep-minutes"
-                label="Preparation time in minutes"
+                label="Preparation (minutes)"
                 type="number"
                 value={field.value}
                 error={fieldState.error?.message ?? ''}
@@ -134,7 +134,7 @@ function RecipeForm({ defaultValues, onSubmit, submitLabel, cancelTo }: RecipeFo
             render={({ field, fieldState }) => (
               <TextField
                 id="cook-minutes"
-                label="Cooking time in minutes"
+                label="Cooking (minutes)"
                 type="number"
                 value={field.value}
                 error={fieldState.error?.message ?? ''}
@@ -198,11 +198,13 @@ function RecipeForm({ defaultValues, onSubmit, submitLabel, cancelTo }: RecipeFo
         </p>
       )}
       {!isValid && <p>Fill in every box correctly to turn on the button.</p>}
-      <div className="d-flex align-items-center gap-3">
+      <div className="form-buttons">
         <button type="submit" className="btn btn-primary" disabled={!isValid || isSubmitting}>
           {isSubmitting ? 'Saving…' : submitLabel}
         </button>
-        <Link to={cancelTo}>Cancel</Link>
+        <Link className="btn btn-outline-dark" to={cancelTo}>
+          Cancel
+        </Link>
       </div>
     </form>
   )

@@ -64,8 +64,9 @@ function Login() {
         </p>
       )}
 
-      <p>This is a practice login, so don't use a real password. Use these:</p>
-      <p>
+      <p className="login-details">
+        This is a practice login, so don't use a real password. Use these:
+        <br />
         Email: <b>{DEMO_ACCOUNT.email}</b>
         <br />
         Password: <b>{DEMO_ACCOUNT.password}</b>
@@ -96,7 +97,7 @@ function Login() {
             {loginError}
           </p>
         )}
-        <button type="submit" className="btn btn-primary" disabled={!formIsValid || busy}>
+        <button type="submit" className="btn btn-primary w-100" disabled={!formIsValid || busy}>
           {busy ? 'Logging in…' : 'Log in'}
         </button>
       </form>
