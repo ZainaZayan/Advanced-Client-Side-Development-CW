@@ -15,18 +15,16 @@ function Recipes() {
 
   return (
     <>
-      <PageHeader
-        title="Recipes"
-        description="Pick one to cook, or add your own."
-      >
-        <Link className="btn btn-primary" to="/recipes/new">
-          Add a recipe
-        </Link>
-      </PageHeader>
+      <PageHeader title="Recipes" description="Pick one to cook, or add your own." />
       <section aria-labelledby="results-heading">
-        <h2 id="results-heading" className="h4 mb-3">
-          {category ? `${category} recipes` : 'All recipes'}
-        </h2>
+        <div className="results-top">
+          <h2 id="results-heading" className="h3 mb-0">
+            {category ? `${category} recipes` : 'All recipes'}
+          </h2>
+          <Link className="btn btn-primary" to="/recipes/new">
+            Add a recipe
+          </Link>
+        </div>
         {category && (
           <p>
             <Link to="/recipes">Show all recipes</Link>
