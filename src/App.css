@@ -395,19 +395,24 @@ main:focus {
 }
 
 .form-control,
-.form-control:focus {
+.form-control:focus,
+.form-select,
+.form-select:focus {
   border: 1px solid var(--ink);
   color: var(--ink);
 }
 
-.form-control:focus-visible {
+.form-control:focus-visible,
+.form-select:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
   box-shadow: none;
 }
 
 .form-control.is-invalid,
-.form-control.is-invalid:focus {
+.form-control.is-invalid:focus,
+.form-select.is-invalid,
+.form-select.is-invalid:focus {
   border-color: var(--tomato);
 }
 
