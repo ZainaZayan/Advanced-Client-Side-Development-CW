@@ -1,25 +1,24 @@
-/* our colours and heading font, change them here and the whole site changes */
+/* our colours and font, change them here and the whole site changes */
 :root {
-  --ink: #1f2a44;
-  --tomato: #c81e3a;
-  --butter: #ffd84d;
-  --rule: #d5d9e3;
-  --heading-font: Shrikhand, Georgia, serif;
+  --ink: #22302a;
+  --green: #1f6b45;
+  --pale-green: #e8f2ec;
+  --red: #b3202f;
+  --grey: #56645c;
+  --rule: #d5dfd9;
 
-  --bs-body-font-family: Karla, sans-serif;
-  --bs-body-font-size: 1.125rem;
-  --bs-body-bg: #fff;
+  --bs-body-font-family: 'Work Sans', sans-serif;
   --bs-body-color: var(--ink);
-  --bs-link-color-rgb: 31, 42, 68;
-  --bs-link-hover-color-rgb: 200, 30, 58;
+  --bs-link-color-rgb: 31, 107, 69;
+  --bs-link-hover-color-rgb: 34, 48, 42;
 }
 
 h1,
 h2,
 h3,
-.navbar-brand {
-  font-family: var(--heading-font);
-  font-weight: 400;
+.h3,
+.h4 {
+  font-weight: 600;
 }
 
 /* bootstrap has its own faint outline for these, so they are listed here too */
@@ -40,31 +39,24 @@ main:focus {
 
 /* buttons */
 .btn-primary {
-  --bs-btn-bg: var(--butter);
-  --bs-btn-color: var(--ink);
-  --bs-btn-border-color: var(--ink);
+  --bs-btn-bg: var(--green);
+  --bs-btn-border-color: var(--green);
   --bs-btn-hover-bg: var(--ink);
-  --bs-btn-hover-color: #fff;
   --bs-btn-hover-border-color: var(--ink);
   --bs-btn-active-bg: var(--ink);
-  --bs-btn-active-color: #fff;
   --bs-btn-active-border-color: var(--ink);
-  --bs-btn-disabled-bg: var(--butter);
-  --bs-btn-disabled-color: var(--ink);
-  --bs-btn-disabled-border-color: var(--ink);
-  --bs-btn-border-width: 2px;
-  --bs-btn-font-weight: 700;
+  --bs-btn-disabled-bg: var(--green);
+  --bs-btn-disabled-border-color: var(--green);
 }
 
-/* bootstrap red is too light to read, so delete uses our red */
+/* bootstrap red is a bit bright, so delete uses our red */
 .btn-outline-danger {
-  --bs-btn-color: var(--tomato);
-  --bs-btn-border-color: var(--tomato);
-  --bs-btn-hover-bg: var(--tomato);
-  --bs-btn-hover-border-color: var(--tomato);
-  --bs-btn-active-bg: var(--tomato);
-  --bs-btn-active-border-color: var(--tomato);
-  --bs-btn-border-width: 2px;
+  --bs-btn-color: var(--red);
+  --bs-btn-border-color: var(--red);
+  --bs-btn-hover-bg: var(--red);
+  --bs-btn-hover-border-color: var(--red);
+  --bs-btn-active-bg: var(--red);
+  --bs-btn-active-border-color: var(--red);
 }
 
 .skip-button:focus {
@@ -77,16 +69,17 @@ main:focus {
 /* menu */
 .app-navbar {
   --bs-navbar-color: var(--ink);
-  --bs-navbar-hover-color: var(--ink);
-  --bs-navbar-active-color: var(--ink);
-  --bs-navbar-brand-color: var(--ink);
-  --bs-navbar-brand-hover-color: var(--ink);
+  --bs-navbar-hover-color: var(--green);
+  --bs-navbar-active-color: var(--green);
+  --bs-navbar-brand-color: var(--green);
+  --bs-navbar-brand-hover-color: var(--green);
   --bs-navbar-toggler-border-color: var(--ink);
-  padding-block: 0.75rem;
+  padding-block: 1rem;
 }
 
 .app-navbar .navbar-brand {
   font-size: 1.5rem;
+  font-weight: 600;
 }
 
 .app-navbar .nav-link {
@@ -97,26 +90,18 @@ main:focus {
   text-decoration: underline;
 }
 
-/* makes the current page look highlighted with a yellow pen */
 .app-navbar .nav-link.active {
-  font-weight: 700;
-  background: linear-gradient(transparent 45%, var(--butter) 45% 85%, transparent 85%);
+  font-weight: 600;
 }
 
 .data-notice {
-  border-block: 1px solid var(--rule);
+  background-color: var(--pale-green);
   font-size: 0.9375rem;
 }
 
 .app-footer {
   padding-block: 1.5rem;
-}
-
-/* white behind the name, so its easy to read on the checks */
-.app-footer p {
-  width: fit-content;
-  padding: 0.125rem 0.5rem;
-  background-color: #fff;
+  border-top: 1px solid var(--rule);
 }
 
 /* the little message after adding, editing or deleting. it floats over the page */
@@ -133,108 +118,52 @@ main:focus {
   max-width: 24rem;
   margin-inline: auto;
   padding: 0.75rem 1rem;
-  border: 2px solid var(--ink);
-  border-radius: 12px;
-  background-color: var(--butter);
-  font-weight: 700;
-}
-
-/* stretches something to both edges of the screen, past the normal page width */
-.app-layout {
-  overflow-x: clip;
-}
-
-.full-width {
-  margin-inline: calc(50% - 50vw);
-  padding-inline: calc(50vw - 50%);
-}
-
-/* the red checked tablecloth */
-.laid-table,
-.app-footer {
-  background:
-    linear-gradient(90deg, rgb(200 30 58 / 55%) 50%, transparent 50%) 0 0 / 3rem 3rem,
-    linear-gradient(rgb(200 30 58 / 55%) 50%, transparent 50%) 0 0 / 3rem 3rem,
-    #fff;
-}
-
-/* a photo cut into a circle, with a white rim like a plate */
-.plate {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border: clamp(0.375rem, 1vw, 0.75rem) solid #fff;
-  border-radius: 50%;
-  background-color: var(--butter);
-  box-shadow: 0 4px 14px rgb(31 42 68 / 35%);
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  background-color: var(--pale-green);
 }
 
 /* home page */
+.home-top {
+  padding-block: 1.5rem;
+}
+
 .home-title {
-  font-size: clamp(3rem, 11vw, 8rem);
-  line-height: 1;
+  max-width: 8em;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
 }
 
-.laid-table {
-  display: flex;
-  justify-content: center;
-  gap: 4%;
-  margin-block: 2rem 0;
-  padding-block: 2.5rem;
-  list-style: none;
+.home-top .recipe-image {
+  aspect-ratio: 4 / 3;
 }
 
-.laid-table li {
-  flex: 0 1 18rem;
+.home-section {
+  margin-top: 3rem;
 }
 
-.laid-table a {
-  display: block;
-  text-align: center;
-  text-decoration: none;
-}
-
-.laid-table span {
-  display: inline-block;
-  margin-top: 0.75rem;
-  padding: 0.125rem 0.5rem;
-  background-color: #fff;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.laid-table a:hover span {
-  background-color: var(--butter);
-}
-
-/* the yellow part of the home page, with a picture for each category */
-.categories {
-  margin-bottom: 3rem;
-  padding-block: 2rem;
-  background-color: var(--butter);
+.home-section h2 {
+  margin-bottom: 1.25rem;
 }
 
 .category-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
+  text-align: center;
 }
 
-.category-links li {
-  flex: 0 1 clamp(6rem, 27vw, 11rem);
+@media (min-width: 768px) {
+  .category-links {
+    grid-template-columns: repeat(5, 1fr);
+  }
 }
 
 .category-links a {
   display: block;
-  font-size: 1.25rem;
-  font-weight: 700;
-  text-align: center;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -244,57 +173,71 @@ main:focus {
 
 .category-links img {
   display: block;
+  width: 7rem;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* every photo is cropped to a square, so the rows line up */
+.recipe-image {
+  display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
 }
 
-/* a recipe in a list */
-.recipe-plate {
+/* a recipe in the grid */
+.recipe-item {
   position: relative;
-  text-align: center;
+  margin-bottom: 0.75rem;
 }
 
-.recipe-plate h3 {
-  margin: 1rem 0 0.25rem;
-  font-family: inherit;
-  font-size: 1.25rem;
-  font-weight: 700;
+.recipe-item h3 {
+  margin: 0.75rem 0 0.125rem;
+  font-size: 1.125rem;
 }
 
-.recipe-plate a {
+.recipe-item a {
+  color: var(--ink);
   text-decoration: none;
 }
 
-.recipe-plate:hover a {
+.recipe-item:hover a {
   text-decoration: underline;
+}
+
+.recipe-item p {
+  margin: 0;
+  color: var(--grey);
 }
 
 .recipe-photo {
   position: relative;
-  max-width: 22rem;
-  margin-inline: auto;
 }
 
-/* sits above the link that covers the whole plate, so it can be clicked */
+/* sits above the link that covers the whole recipe, so it can be clicked */
 .favourite-button {
   position: absolute;
   z-index: 2;
-  top: 4%;
-  right: 4%;
+  top: 0.5rem;
+  right: 0.5rem;
   width: 2.75rem;
   height: 2.75rem;
   border: 0;
   border-radius: 50%;
   background-color: #fff;
-  box-shadow: 0 2px 6px rgb(31 42 68 / 30%);
-  color: var(--tomato);
+  color: var(--green);
   font-size: 1.5rem;
   line-height: 1;
 }
 
 .favourite-button:hover,
 .favourite-button[aria-pressed='true'] {
-  background-color: var(--butter);
+  background-color: var(--green);
+  color: #fff;
 }
 
 .recipe-facts {
@@ -311,7 +254,7 @@ main:focus {
 
 .recipe-facts dd {
   margin: 0;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* recipe page */
@@ -342,8 +285,8 @@ main:focus {
 .recipe-steps li::before {
   content: counter(step);
   flex: 0 0 1.5rem;
-  color: var(--tomato);
-  font-family: var(--heading-font);
+  color: var(--green);
+  font-weight: 600;
   font-size: 1.75rem;
   line-height: 1;
 }
@@ -361,7 +304,7 @@ main:focus {
 }
 
 .confirm-dialog::backdrop {
-  background-color: rgb(31 42 68 / 60%);
+  background-color: rgb(34 48 42 / 60%);
 }
 
 /* login page */
@@ -372,11 +315,11 @@ main:focus {
 
 .login-message {
   padding: 0.5rem 1rem;
-  background-color: var(--butter);
+  background-color: var(--pale-green);
 }
 
 .form-label {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .form-control,
@@ -398,9 +341,9 @@ main:focus {
 .form-control.is-invalid:focus,
 .form-select.is-invalid,
 .form-select.is-invalid:focus {
-  border-color: var(--tomato);
+  border-color: var(--red);
 }
 
 .invalid-feedback {
-  color: var(--tomato);
+  color: var(--red);
 }

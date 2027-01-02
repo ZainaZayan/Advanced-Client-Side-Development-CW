@@ -1,5 +1,5 @@
 import type { Recipe } from '../types/recipe'
-import RecipePlate from './RecipePlate'
+import RecipeItem from './RecipeItem'
 
 interface RecipeGridProps {
   recipes: Recipe[]
@@ -10,7 +10,7 @@ function RecipeGrid({ recipes }: RecipeGridProps) {
     <ul className="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4 list-unstyled">
       {recipes.map((recipe) => (
         <li key={recipe.id} className="col">
-          <RecipePlate recipe={recipe} />
+          <RecipeItem recipe={recipe} />
         </li>
       ))}
     </ul>

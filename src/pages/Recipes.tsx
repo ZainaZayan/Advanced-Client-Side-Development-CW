@@ -17,7 +17,7 @@ function Recipes() {
     <>
       <PageHeader
         title="Recipes"
-        description="Everything on the menu, from quick snacks to weekend projects."
+        description="Pick one to cook, or add your own."
       >
         <Link className="btn btn-primary" to="/recipes/new">
           Add a recipe

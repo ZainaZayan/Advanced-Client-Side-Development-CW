@@ -6,7 +6,7 @@ interface RecipePhotoProps {
   recipe: Recipe
 }
 
-// the recipe picture, with the heart button on its edge
+// the recipe picture, with the heart button on top
 function RecipePhoto({ recipe }: RecipePhotoProps) {
   return (
     <div className="recipe-photo">

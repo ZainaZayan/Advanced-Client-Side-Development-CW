@@ -4,28 +4,26 @@ import { formatMinutes } from '../utils/formatMinutes'
 import { totalMinutes } from '../utils/totalMinutes'
 import RecipePhoto from './RecipePhoto'
 
-interface RecipePlateProps {
+interface RecipeItemProps {
   recipe: Recipe
 }
 
-// one recipe in a list: its photo on a plate, with the name and a few facts under it
-function RecipePlate({ recipe }: RecipePlateProps) {
+// one recipe in the grid: its photo, with the name, category and time under it
+function RecipeItem({ recipe }: RecipeItemProps) {
   return (
-    <article className="recipe-plate">
+    <article className="recipe-item">
       <RecipePhoto recipe={recipe} />
       <h3>
-        {/* stretched-link makes the whole plate clickable */}
+        {/* stretched-link makes the photo clickable too */}
         <Link className="stretched-link" to={`/recipes/${recipe.id}`}>
           {recipe.title}
         </Link>
       </h3>
       <p>
-        {recipe.category}, {recipe.difficulty.toLowerCase()}
-        <br />
-        {formatMinutes(totalMinutes(recipe))}
+        {recipe.category}, {formatMinutes(totalMinutes(recipe))}
       </p>
     </article>
   )
 }
 
-export default RecipePlate
+export default RecipeItem

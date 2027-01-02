@@ -28,9 +28,9 @@ describe('Favourites', () => {
     expect(button).toHaveAttribute('aria-pressed', 'true')
 
     await user.click(screen.getByRole('link', { name: 'Favourites (1)' }))
-    const plates = screen.getAllByRole('article')
-    expect(plates).toHaveLength(1)
-    expect(within(plates[0]).getByRole('link', { name: 'Test Soup' })).toBeInTheDocument()
+    const items = screen.getAllByRole('article')
+    expect(items).toHaveLength(1)
+    expect(within(items[0]).getByRole('link', { name: 'Test Soup' })).toBeInTheDocument()
   })
 
   it('shows a message after the last favourite is taken out', async () => {
