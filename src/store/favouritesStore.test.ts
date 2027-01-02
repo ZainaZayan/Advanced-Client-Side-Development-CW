@@ -20,6 +20,16 @@ describe('favouritesStore', () => {
     expect(store().favouriteIds).toEqual([2])
   })
 
+  it('takes out a deleted recipe and leaves the others', () => {
+    store().toggleFavourite(1)
+    store().toggleFavourite(2)
+
+    store().removeFavourite(1)
+    store().removeFavourite(99)
+
+    expect(store().favouriteIds).toEqual([2])
+  })
+
   it('makes a new list instead of changing the old one', () => {
     const before = store().favouriteIds
 
