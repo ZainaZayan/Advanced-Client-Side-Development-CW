@@ -35,7 +35,7 @@ Read this file first, whichever account or computer you are working from. It say
 | D8 | Test runner: Vitest or Jest | **Decided: Vitest** (2026-12-31) | docs/05-taught-methods.md |
 | D9 | Package versions | **Decided: current releases, TypeScript 6.0** (2026-12-31) | docs/05-taught-methods.md |
 | D10 | Deployment method: gh-pages package or GitHub Actions | **Decided: gh-pages package** (2026-12-31) | docs/05-taught-methods.md |
-| D11 | Look of the site and home page | **Redesign on the `redesign` branch, waiting for the student to confirm it** (2027-01-02). The live site still has the sage green look | docs/07-look-and-home-page-study.md |
+| D11 | Look of the site and home page | **Changed: white page, navy text, moving dishes at the top, category tabs on the photos** (student, 2027-01-02) | docs/07-look-and-home-page-study.md |
 | D12 | Name of the website | **Decided: Pinch & Simmer** (student, 2027-01-01). Set in `src/utils/appName.ts`, `index.html` and the README | docs/07-look-and-home-page-study.md |
 
 ## Plan
@@ -239,4 +239,5 @@ Days 1 and 2 were built on `develop`, which is no longer used.
 - The student wanted a different top for the home page, sent a picture of one they like, and picked the noodles out of three tries. `TopDishes` moves through four dishes in a circle. `HomePhotos` was taken out again. Dots choose the dish, and the header is slimmer.
 - The categories have no boxes now, only a marker pen line under each name.
 - All 162 tests pass. Adding, editing, deleting, login and favourites were checked in a browser on phone and laptop sizes.
-- Next: the student looks at the pictures. After a yes, merge into `main` and publish.
+- The student said yes. Merged into `main` and published on 2 January.
+- Next: day 4, search and filters, on a new `search-and-filters` branch.
