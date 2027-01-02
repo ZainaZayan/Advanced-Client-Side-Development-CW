@@ -15,7 +15,7 @@ Read this file first, whichever account or computer you are working from. It say
 
 ## Where we are
 
-- **Stage:** 6, add, edit and delete with validated forms: finished on the `add-edit-delete` branch. This completes day 3. It is waiting for the student to confirm, then it gets merged into `main` and published.
+- **Stage:** 6, add, edit and delete with validated forms: finished. This completes day 3, and it is merged into `main` and published.
 - **Live site:** https://zainazayan.github.io/Advanced-Client-Side-Development-CW/ (publish with `npm run deploy`)
 - **Taught methods and tools:** docs/05-taught-methods.md. Follow it when writing code.
 - **Requirements and marking checklist:** docs/02-brief-in-full.md. Check work against Part D before calling any stage finished.
