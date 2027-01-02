@@ -3,7 +3,7 @@
   --ink: #1f2a44;
   --grey: #535c70;
   --line: #d9dce3;
-  --pale: #f3f4f7;
+  --pale: #f4f4f4;
   --butter: #ffd24d;
   --tomato: #b81d37;
 
@@ -12,6 +12,7 @@
   --control-height: 3rem;
   --section-space: clamp(2.5rem, 6vw, 4rem);
   --speed: 0.15s;
+  --slide-speed: 0.7s;
 
   --bs-body-font-family: 'Libre Franklin', sans-serif;
   --bs-body-bg: #fff;
@@ -244,47 +245,126 @@ main:focus {
 }
 
 /* home page */
-/* the big shadow takes the yellow to both edges of the screen, and clip-path cuts it
+/* the big shadow takes the grey to both edges of the screen, and clip-path cuts it
    off at the top and bottom */
 .home-top {
   margin-top: -2rem;
-  padding-block: clamp(2rem, 5vw, 3.5rem);
-  background-color: var(--butter);
-  box-shadow: 0 0 0 100vmax var(--butter);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  background-color: var(--pale);
+  box-shadow: 0 0 0 100vmax var(--pale);
   clip-path: inset(0 -100vmax);
+  text-align: center;
 }
 
 .home-title {
-  max-width: 7.5em;
-  font-size: clamp(2.5rem, 5.25vw, 4rem);
+  max-width: 8em;
+  margin-inline: auto;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
   line-height: 1.05;
 }
 
-.home-photos {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 0.75rem;
-  aspect-ratio: 2;
+/* a line behind the words, like a marker pen */
+.marker {
+  --pen: var(--butter);
   margin: 0;
-  padding: 0;
-  list-style: none;
+  padding: 0.25rem 0.5rem;
+  background: linear-gradient(175deg, transparent 52%, var(--pen) 54% 88%, transparent 90%);
+  font-family: var(--heading-font);
+  font-weight: 600;
 }
 
-.home-photos li {
-  min-height: 0;
+.marker a {
+  color: var(--ink);
 }
 
-.home-photos li:first-child {
-  grid-row: span 2;
+/* the dishes that move in a circle */
+.top-dishes {
+  position: relative;
+  margin-top: 1.5rem;
 }
 
-.home-photos a {
-  display: block;
-  height: 100%;
+.dish-notes,
+.dish-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
 }
 
-.home-photos .recipe-image {
-  height: 100%;
+.dish-buttons .btn {
+  min-width: 4.75rem;
+  background-color: var(--pale);
+}
+
+.dish-buttons .btn:hover {
+  background-color: var(--ink);
+}
+
+.dish-notes {
+  min-height: 2.5rem;
+  font-size: 1.125rem;
+}
+
+/* only the top part of the dish shows, the rest is cut off */
+.dish-pictures {
+  position: relative;
+  overflow: hidden;
+  height: clamp(12rem, 25vw, 20rem);
+  margin-inline: -1.25rem; /* as wide as the phone screen */
+}
+
+.dish-pictures img {
+  position: absolute;
+  top: 0.75rem;
+  right: 0;
+  left: 0;
+  width: min(32rem, calc(100% - 2.5rem));
+  margin-inline: auto;
+  filter: drop-shadow(0 12px 24px rgb(31 42 68 / 25%));
+  transition:
+    transform var(--slide-speed),
+    opacity var(--slide-speed);
+}
+
+.dish-pictures .before {
+  opacity: 0;
+  transform: translateX(-60%) rotate(-30deg);
+}
+
+.dish-pictures .after {
+  opacity: 0;
+  transform: translateX(60%) rotate(30deg);
+}
+
+/* on laptops there is room for the notes and buttons on both sides of the dish */
+@media (min-width: 992px) {
+  .dish-notes,
+  .dish-buttons {
+    position: absolute;
+    z-index: 1;
+    margin: 0;
+  }
+
+  .dish-notes {
+    top: 4rem;
+    right: 0;
+    left: 0;
+    justify-content: space-between;
+    font-size: 1.375rem;
+  }
+
+  .dish-notes .marker:first-child {
+    transform: rotate(-4deg);
+  }
+
+  .dish-notes .marker:last-child {
+    transform: rotate(4deg);
+  }
+
+  .dish-buttons {
+    right: 0;
+    bottom: 1.5rem;
+  }
 }
 
 .home-section {
@@ -298,7 +378,7 @@ main:focus {
 .category-links {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 0.75rem;
+  gap: 1.5rem 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -316,7 +396,6 @@ main:focus {
 @media (min-width: 768px) {
   .category-links {
     grid-template-columns: repeat(5, 1fr);
-    gap: 1.25rem;
   }
 
   .category-links li,
@@ -327,27 +406,49 @@ main:focus {
 
 .category-links a {
   display: block;
-  padding: 0.75rem;
-  border-radius: var(--corner);
   color: var(--ink);
-  font-weight: 600;
+  font-size: 1.25rem;
   text-align: center;
   text-decoration: none;
 }
 
-.category-links a:hover {
-  text-decoration: underline;
-}
-
 .category-links img {
   display: block;
-  width: 7.5rem;
-  max-width: 100%;
+  width: 100%;
+  max-width: 8rem;
   height: auto;
-  margin: 0 auto 0.25rem;
+  margin: 0 auto 0.5rem;
+  transition: transform var(--speed);
 }
 
-/* one colour for each category, used on the home page and on the photos */
+@media (min-width: 768px) {
+  .category-links img {
+    max-width: 11rem;
+  }
+}
+
+.category-links a:hover img {
+  transform: rotate(-6deg);
+}
+
+/* the marker pen colours, a bit stronger than the tabs because the line is thin */
+.marker-lunch {
+  --pen: #a9d48d;
+}
+
+.marker-dinner {
+  --pen: #9cc3ea;
+}
+
+.marker-dessert {
+  --pen: #f5a3b7;
+}
+
+.marker-snack {
+  --pen: #cdaee6;
+}
+
+/* one colour for each category tab */
 .tab-breakfast {
   background-color: #ffe08a;
 }
